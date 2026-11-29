@@ -1,5 +1,5 @@
 // 通用练习面板（exercise-panel）：从 steps/practice.js 提取的可复用面板，
-// 供训练第一步「听力理解」（steps/listening.js）与阅读训练页（mode='reading'）共用。
+// 供训练第一步「听力理解」（steps/listening.js）使用。
 // 职责：极简播放器（showTransport 时）+ 题目列表渲染 + 统一提交判分 + 完成回调。
 // 题型（跨批数据契约）：
 //   choice        options: string[]（单选互斥可改选）
@@ -12,14 +12,11 @@
 // 逐题跳过：题号旁「跳过」按钮可切换/撤销（撤销恢复草稿不丢答案），跳过卡即时显示徽标；
 // 提交门控 = 「已作答（未跳过）+已跳过」覆盖全部题（全跳过也能提交）；跳过题提交空答案、
 // 不计正确数，提交后正常显示结果与答案并额外标「已跳过」；提交成功后锁定作答与跳过切换。
-// instant 即时判分（opts.instant，默认 false；精读页启用）：choice 单击即选定并判分、
-// 填空/文本类逐题「提交」、跳过立即终结该题（无撤销）；无底部 foot 行（统一提交/完成按钮），
-// 每题判分成功锁该卡并渐进回调 onDone；全局锁仅在全部题判完后置位。
 // 字号/主题：全站级控件（顶栏，见 global-ui.js + app.css html[data-theme] 组），本面板不再
 // 渲染控件、也不再装载/恢复持久值；EX_THEMES 与遗留键名保留供 global-ui.js 复用，
 // 字号档位纯函数（normalizeExSize/webSizeSteps/mobileSizeSteps/snapToStep）已收敛到
 // global-ui.js（双套设备档位 + 吸附），本模块不再定义。
-// 题干中文提示可用 opts.hideQuestionZh 隐藏（听力步隐藏、精读页保留）。
+// 题干中文提示可用 opts.hideQuestionZh 隐藏（听力步隐藏）。
 // 引擎（player/audio/range）由调用方注入；cleanup 摘 audio 监听 / onTick=null / range.stop，
 // 题目区监听均挂在 host 内元素上随 host 卸载，无 document 级残留。
 
@@ -120,8 +117,8 @@ export function isAnswerFilled(ans) {
   return Boolean(String(ans.text).trim());
 }
 
-/** 单题草稿 → 提交 answer：parts 打包 JSON 数组字符串、text 取 trim，未填/空白 → ''（统一提交与
- * instant 即时判分共用打包规则；未填也允许提交空答案，相当于直接看答案）。不修改入参。 */
+/** 单题草稿 → 提交 answer：parts 打包 JSON 数组字符串、text 取 trim，未填/空白 → ''
+ * （未填也允许提交空答案，相当于直接看答案）。不修改入参。 */
 export function draftToAnswer(ans) {
   return isAnswerFilled(ans)
     ? (ans.parts ? packBlankAnswer(ans.parts) : String(ans.text ?? '').trim())
@@ -269,11 +266,8 @@ export function shortAnswerResultHtml(res) {
  *   showTransport       是否渲染极简播放器（默认 true；false 时不触碰 player/audio/range）
  *   stepId              完成回调里的 step 标识（默认 'listening'）
  *   onDone              完成按钮回调 ({stepId,count,total,correct,answered,skipped})；count=已处理数
- *                       （instant 模式无完成按钮，改为每题判分成功后渐进回调一次）
  *   doneLabel           完成按钮文本（缺省按 stepId 取默认文案）
  *   emptyText           空题组提示文本
- *   instant             即时判分模式（默认 false）：choice 单击即判 / 填空类逐题「提交」/
- *                       跳过立即终结；无统一提交与完成按钮；逐卡锁定 + onDone 渐进回调
  *   onSubmitted         统一提交成功后回调 ({correct,total})（供听力步揭示文稿；形状不变）
  *   hideQuestionZh      隐藏题干中文提示 question_zh（默认 false；听力理解步传 true）
  * 返回 cleanup()。
@@ -283,7 +277,6 @@ export function mountExercisePanel(host, opts = {}) {
 
   const { player, audio, range, api } = opts;
   const stepId = typeof opts.stepId === 'string' && opts.stepId ? opts.stepId : 'listening';
-  const instant = Boolean(opts.instant);   // 即时判分模式（精读页启用；听力步保持统一提交）
   const hideQuestionZh = Boolean(opts.hideQuestionZh);   // 听力步隐藏题干中文提示
   const exercises = Array.isArray(opts.questions) ? opts.questions : [];
   const N = exercises.length;
@@ -292,8 +285,6 @@ export function mountExercisePanel(host, opts = {}) {
   const answers = new Map();
   // eid → 跳过集合（撤销仅从集合移除，草稿保留在 answers 里不丢）
   const skipped = new Set();
-  // eid → 已判分集合（instant 专用：逐卡锁定；全部判完才置全局 locked）
-  const graded = new Set();
   let locked = false;          // 提交成功后锁定作答与跳过切换
   let submitting = false;
   let correctCount = 0;        // 提交成功后的答对数（跳过题不计入，完成回调里上报）
@@ -338,10 +329,6 @@ export function mountExercisePanel(host, opts = {}) {
       body = `<input type="text" class="tr-input tr-ex-input" data-eid="${Number(ex.id)}"
                 placeholder="输入答案" autocomplete="off">`;
     }
-    // instant：填空类/文本兜底题在 body 之后、verdict 之前渲染逐题提交按钮（choice 单击即判，无按钮）
-    const submitOneHtml = instant && ex.type !== 'choice'
-      ? `<button class="btn btn-sm tr-ex-submit-one" type="button" data-eid="${Number(ex.id)}">提交</button>`
-      : '';
     return `
       <div class="tr-row tr-ex-card" data-eid="${Number(ex.id)}">
         <div class="tr-row-head">
@@ -352,12 +339,11 @@ export function mountExercisePanel(host, opts = {}) {
           <span class="tr-ex-q">${esc(stemText)}${qzh}</span>
         </div>
         ${body}
-        ${submitOneHtml}
         <div class="tr-ex-verdict" hidden></div>
       </div>`;
   }
 
-  const transportHint = instant ? '点击选项或「提交」即时判分' : '先听后答 · 提交前可改答案';
+  const transportHint = '先听后答 · 提交前可改答案';
   const transportHtml = opts.showTransport === false ? '' : `
       <div class="tr-transport">
         <button class="btn ctrl ctrl-main" data-role="play" type="button" title="播放/暂停（空格）">▶</button>
@@ -378,8 +364,7 @@ export function mountExercisePanel(host, opts = {}) {
         </select>
       </div>`;
 
-  // 底部 foot 行（统一提交 + score + 完成按钮）：默认模式照旧；instant 模式整体不渲染
-  //（逐题判分 + onDone 渐进回调接管，完成按钮不存在），空题组也只渲染 tr-empty。
+  // 底部 foot 行（统一提交 + score + 完成按钮）；空题组也渲染完成按钮（不计成绩）。
   const emptyFootHtml = `
         <div class="row-between tr-step-foot tr-ex-foot">
           <span class="small muted">本组无题目，不计成绩</span>
@@ -396,13 +381,13 @@ export function mountExercisePanel(host, opts = {}) {
     <div class="tr-ex">
       ${transportHtml}
       ${N === 0 ? `
-        <div class="tr-empty">${esc(emptyText)}</div>${instant ? '' : emptyFootHtml}` : `
+        <div class="tr-empty">${esc(emptyText)}</div>${emptyFootHtml}` : `
         <div class="row-between tr-ex-head">
           <span class="tr-count" data-role="count">已答 0 / ${N}</span>
         </div>
         <div class="tr-list" data-role="list">
           ${exercises.map(renderCard).join('')}
-        </div>${instant ? '' : submitFootHtml}`}
+        </div>${submitFootHtml}`}
     </div>
   `;
 
@@ -556,87 +541,13 @@ export function mountExercisePanel(host, opts = {}) {
     }
   }
 
-  // ---- instant 即时判分（默认模式不进入本节任何函数） ----
-  /** 锁定单卡：禁用并隐藏逐题提交按钮、禁用跳过按钮（作答输入已由 showVerdict 禁用，双保险
-   * 再靠 graded 集合忽略后续 click/input）。 */
-  function lockCard(eid) {
-    const cardEl = listEl.querySelector(`.tr-ex-card[data-eid="${eid}"]`);
-    if (!cardEl) return;
-    const oneBtn = cardEl.querySelector('.tr-ex-submit-one');
-    if (oneBtn) { oneBtn.disabled = true; oneBtn.hidden = true; }
-    const skipBtn = cardEl.querySelector('.tr-ex-skip');
-    if (skipBtn) {
-      skipBtn.disabled = true;
-      skipBtn.textContent = '跳过';   // 已判题无撤销：跳过卡的「撤销跳过」文案复位，避免误导
-    }
-  }
-
-  /** 单题判分成功后的公共收尾：累计正确数（跳过不计）→ 刷新计数 → 全部判完置全局锁 →
-   * onDone 渐进回调（reading 页用它更新页内摘要，无完成按钮）。 */
-  function afterGraded(ok) {
-    if (ok) correctCount += 1;
-    updateAnswered();
-    if (graded.size >= N) locked = true;
-    if (typeof opts.onDone === 'function') {
-      try { opts.onDone(donePayload()); } catch (err) { console.error(err); }
-    }
-  }
-
-  /** instant 逐题判分公共路径：api.submitExercise → 回显结果并锁卡；失败 toastErr 可重试
-   *（跳过失败额外走 onFail 回滚跳过态）；草稿/选中态失败时原样保留。 */
-  async function gradeOne(eid, answer, wasSkipped, onFail) {
-    if (locked || submitting || graded.has(eid) || !exById.has(eid)) return;
-    if (!wasSkipped && skipped.has(eid)) return;   // 跳过卡不接受作答判分
-    const ex = exById.get(eid);
-    submitting = true;
-    try {
-      const res = await api.submitExercise(ex.id, answer);
-      graded.add(eid);
-      const ok = !wasSkipped && Boolean(res && res.correct);   // 跳过不计正确数（与统一提交一致）
-      showVerdict(ex, ok, String((res && res.expected) ?? ''), res || {}, wasSkipped);
-      lockCard(eid);
-      afterGraded(ok);
-    } catch (err) {
-      if (typeof onFail === 'function') onFail(err);
-      toastErr(err);
-    } finally {
-      submitting = false;
-    }
-  }
-
-  /** instant：按当前草稿判分单题（choice 单击即判与填空类逐题「提交」共用；草稿未填提交 ''，
-   * 相当于直接看答案，与统一提交打包规则一致）。 */
-  function gradeDraft(eid) {
-    if (!exById.has(eid)) return;
-    gradeOne(eid, draftToAnswer(answers.get(eid)), false);
-  }
-
-  /** instant：跳过 = 立即以空答案判分终结该题（无撤销）；失败回滚跳过态恢复可作答/可重跳。 */
-  function gradeSkip(eid) {
-    if (!exById.has(eid)) return;
-    skipped.add(eid);
-    setCardSkippedUi(eid, true);
-    updateAnswered();
-    gradeOne(eid, '', true, () => {
-      skipped.delete(eid);
-      setCardSkippedUi(eid, false);
-      updateAnswered();
-    });
-  }
-
   const onListClick = (event) => {
     if (locked || submitting) return;
     const target = event.target instanceof Element ? event.target : null;
     if (!target) return;
     const skipBtn = target.closest('.tr-ex-skip');
     if (skipBtn) {
-      if (instant) gradeSkip(Number(skipBtn.dataset.eid));   // instant：跳过立即终结该题（无撤销）
-      else toggleSkip(Number(skipBtn.dataset.eid));
-      return;
-    }
-    const oneBtn = target.closest('.tr-ex-submit-one');
-    if (oneBtn) {
-      gradeDraft(Number(oneBtn.dataset.eid));   // instant：填空类逐题提交
+      toggleSkip(Number(skipBtn.dataset.eid));
       return;
     }
     const optBtn = target.closest('.tr-ex-opt');
@@ -644,7 +555,6 @@ export function mountExercisePanel(host, opts = {}) {
     const eid = Number(optBtn.dataset.eid);
     const ex = exById.get(eid);
     if (!ex || ex.type !== 'choice') return;
-    if (instant && graded.has(eid)) return;   // 已判卡忽略后续点击（输入已 disabled，双保险）
     if (skipped.has(eid)) return;   // 跳过卡不接受作答（撤销后草稿原样恢复）
     const oi = Number(optBtn.dataset.oi);
     const text = String((ex.options || [])[oi] ?? '');
@@ -655,7 +565,6 @@ export function mountExercisePanel(host, opts = {}) {
     optBtn.classList.add('picked');
     answers.set(eid, { text, oi });
     updateAnswered();
-    if (instant) gradeDraft(eid);   // instant：单击即选定并判分（失败保留 picked 与草稿可重试）
   };
 
   const onListInput = (event) => {
@@ -665,7 +574,6 @@ export function mountExercisePanel(host, opts = {}) {
     const eid = Number(target.dataset.eid);
     const ex = exById.get(eid);
     if (!ex) return;
-    if (instant && graded.has(eid)) return;   // 已判卡忽略输入（输入已 disabled，双保险）
     if (skipped.has(eid)) return;   // 跳过卡输入冻结（草稿保留，撤销即恢复）
     if (target.classList.contains('tr-ex-input')) {
       // short_answer / 未知类型：整题一个文本框

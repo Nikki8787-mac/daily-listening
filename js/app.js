@@ -1,4 +1,4 @@
-// 应用入口：hash 路由（#/today #/library #/study/:id #/dictation/:episodeId[单句练习] #/training/:id/:step[五步训练] #/reading[/:episodeId][精读练习] #/review #/vocab[生词本] #/recite[背词] #/stats #/teacher[教师学情] #/manage），
+// 应用入口：hash 路由（#/today #/library #/study/:id #/dictation/:episodeId[单句练习] #/training/:id/:step[五步训练] #/review #/vocab[生词本] #/recite[背词] #/stats #/teacher[教师学情] #/manage），
 // 导航高亮，切页前执行上一页的清理（暂停音频、停定时器）。
 
 import { initUiControls } from './global-ui.js';
@@ -17,7 +17,6 @@ const routes = [
   { re: /^#\/study\/([\w-]+)$/, nav: 'study', view: () => import('./views/study.js') },
   { re: /^#\/dictation\/([\w-]+)$/, nav: 'training', view: () => import('./views/dictation.js') },
   { re: /^#\/training\/([\w-]+)(?:\/(listening|listen|cloze|shadow|recall))?$/, nav: 'training', view: () => import('./training/training.js') },
-  { re: /^#\/reading(?:\/([\w-]+))?$/, nav: 'reading', view: () => import('./views/reading.js') },
   { re: /^#\/review$/, nav: 'review', view: () => import('./views/review.js') },
   { re: /^#\/vocab$/, nav: 'vocab', view: () => import('./views/vocab.js') },
   { re: /^#\/recite$/, nav: 'recite', view: () => import('./views/recite.js') },

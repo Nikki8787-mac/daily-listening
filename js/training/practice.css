@@ -400,14 +400,6 @@
 
 .tr-ex-card .tr-ex-skip-badge { flex: none; }
 
-/* instant 即时判分：填空/文本类逐题「提交」按钮（卡片 body 之后，右对齐紧凑小按钮） */
-.tr-ex-card .tr-ex-submit-one {
-  align-self: flex-end;
-  margin-top: 6px;
-}
-
-.tr-ex-card .tr-ex-submit-one[hidden] { display: none; }
-
 .tr-ex-opts {
   display: flex;
   gap: 6px;
