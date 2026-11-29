@@ -1,0 +1,6 @@
+/* 已收藏生词标记（vocab-mark）：轻量虚线下划线，不用背景色、不改变行高；
+   span 不改动文本节点内容与布局，点词查词（caretRangeFromPoint）与点句播放不受影响。
+   主题色用现有 --purple（无 --accent 变量，fallback 按 #7c6ff0）。 */
+.vocab-mark {
+  border-bottom: 2px dotted var(--purple, #7c6ff0);
+}

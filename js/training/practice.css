@@ -1,0 +1,650 @@
+/* ============================================================
+   训练页（听写 / 跟读 / 复述）步骤样式。
+   由本批步骤模块动态注入（见 steps/*.js 的 ensurePracticeCss），
+   不进 core.css / index.html；类名统一 tr- 前缀避免与旧页冲突。
+   复用 app.css 的贴纸风变量：--ink / --paper / --purple / --teal / --red。
+   ============================================================ */
+
+/* ---------------- 通用：步骤卡片列表 ---------------- */
+.tr-step-head {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.tr-step-title {
+  font-size: 15px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.tr-count {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--purple-deep);
+  background: #efe9ff;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 2px 10px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.tr-spring { flex: 1; }
+
+.tr-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tr-row {
+  background: var(--surface);
+  border: 2.5px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tr-row.current { outline: 3px solid var(--purple); outline-offset: 2px; }
+
+.tr-row-head {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.tr-idx {
+  font-size: 11px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--purple);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  padding: 1px 7px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.tr-zh {
+  font-size: calc(var(--size) - 3px);
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.tr-en {
+  font-size: calc(var(--size) - 3px);
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.tr-muted { color: var(--muted); font-size: 12px; }
+
+.tr-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* ---------------- 听写挖空（cloze） ---------------- */
+.tr-cloze-card {
+  cursor: pointer;
+}
+
+.tr-cloze-text {
+  font-size: calc(var(--size) - 1px);
+  line-height: 2.1;
+  letter-spacing: .3px;
+}
+
+.tr-tok { white-space: pre-wrap; }
+
+/* 挖空位：下划线 + 最小宽度，判分后按状态着色 */
+.tr-blank {
+  display: inline-block;
+  min-width: 72px;
+  margin: 0 3px;
+  padding: 0 6px;
+  border-bottom: 3px solid var(--ink);
+  font-weight: 800;
+  text-align: center;
+  color: var(--purple-deep);
+  background: linear-gradient(transparent 70%, rgba(108, 92, 231, .12) 70%);
+}
+
+.tr-blank.ok,
+.tr-blank.correct { border-bottom-color: var(--ok); color: var(--ok); }
+
+.tr-blank.wrong { border-bottom-color: var(--red); color: var(--red); }
+
+.tr-blank.missing { border-bottom-color: var(--yellow); color: #9a7b0a; }
+
+.tr-blank .tr-blank-word { font-style: normal; }
+
+/* 输入行：单一连续输入框 */
+.tr-input-line {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.tr-input {
+  flex: 1;
+  min-width: 200px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 9px 12px;
+  border: var(--line);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.tr-input:focus {
+  outline: 3px solid var(--purple);
+  outline-offset: 1px;
+}
+
+.tr-input:disabled { opacity: .6; }
+
+/* 判分结果区 */
+.tr-result {
+  border: 2px dashed var(--ink);
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: #fffdf6;
+  font-size: 13px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.tr-chip {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 1px 8px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+}
+
+.tr-chip.correct,
+.tr-chip.ok { background: #d9f2e4; color: var(--ok); }
+
+.tr-chip.wrong { background: #ffe1e9; color: var(--red); }
+
+.tr-chip.missing { background: #fff3cd; color: #9a7b0a; }
+
+.tr-chip.extra { text-decoration: line-through; color: var(--muted); background: #eee; }
+
+/* 低分 → 建议加入难句 */
+.tr-hard-hint {
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: #fff3cd;
+  box-shadow: var(--shadow-sm);
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* ---------------- 录音相关（shadow / recall 复用） ---------------- */
+.tr-rec.recording {
+  background: var(--red);
+  color: #fff;
+  animation: tr-pulse 1.1s ease-in-out infinite;
+}
+
+@keyframes tr-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .55; }
+}
+
+.tr-take-info {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--purple-deep);
+  background: #efe9ff;
+  border: 2px dashed var(--purple-deep);
+  border-radius: 8px;
+  padding: 3px 9px;
+}
+
+.tr-comparing {
+  font-size: 12px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--teal);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.tr-star {
+  background: var(--yellow);
+}
+
+/* ---------------- 听写卡中文提示遮罩（仅 cloze 卡内生效） ----------------
+   默认 blur 遮罩态：保留版式不跳动，点击该区域切换清晰/模糊（每句重置）。 */
+.tr-cloze-card .tr-zh-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tr-cloze-card .tr-zh-hint {
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.tr-cloze-card .tr-zh-mask {
+  filter: blur(5px);
+  user-select: none;
+  cursor: pointer;
+  transition: filter .15s ease;
+}
+
+.tr-cloze-card .tr-zh-mask.revealed {
+  filter: none;
+  user-select: auto;
+}
+
+/* ---------------- 复述（recall） ---------------- */
+.tr-para {
+  position: relative;
+}
+
+.tr-para-zh {
+  font-size: calc(var(--size) - 2px);
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.tr-para-en {
+  margin-top: 6px;
+  font-size: calc(var(--size) - 4px);
+  line-height: 1.7;
+  color: var(--purple-deep);
+  background: #efe9ff;
+  border: 2px dashed var(--purple-deep);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+
+.tr-para-en[hidden] { display: none; }
+
+.tr-grade-btns {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tr-graded {
+  font-size: 12px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--ok);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.tr-self-btns {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.tr-self-on {
+  outline: 3px solid var(--teal);
+  outline-offset: 1px;
+}
+
+/* 步骤底部：完成 / 返回操作条 */
+.tr-footer {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 14px;
+}
+
+/* 空态 */
+.tr-empty {
+  text-align: center;
+  color: var(--muted);
+  border: 2px dashed var(--muted);
+  border-radius: var(--radius);
+  padding: 24px 12px;
+  font-size: 13px;
+}
+
+/* ---------------- 练习（practice，tr-ex- 前缀） ---------------- */
+
+/* ---------------- 题组字号与主题（全站级：--size + html[data-theme]，见 app.css / global-ui.js） ----------------
+   原题组局部变量体系（局部字号变量 + 容器级六组主题变量）已升级为全站：字号唯一真值 --size
+   （14-26 整数 px，默认 17，顶栏控件写入）——题干 var(--size)，选项/输入/表行标签
+   calc(var(--size) - 2px)；主题经 html[data-theme] 的全站变量组（--brand/--accent 系）消费。
+   错误红/警示黄等语义色不随主题（与参考项目一致）。
+   计数徽标：.tr-count 为通用类（其余步骤保持紫系现状色），作用域收在 .tr-ex 内改走全站主题。 */
+.tr-ex .tr-count {
+  color: var(--brand-text);
+  background: var(--brand-soft);
+}
+
+.tr-ex-head {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 2px 2px 10px;
+}
+
+.tr-ex-q {
+  font-size: var(--size);
+  font-weight: 700;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+/* 题头：跳过按钮改为题号旁的轻量文字链接，与题干同一行不换行 */
+.tr-ex-card .tr-row-head {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+}
+
+.tr-ex-card .tr-ex-q {
+  flex: 1;
+  min-width: 0;
+}
+
+.tr-ex-card .tr-ex-skip {
+  appearance: none;
+  flex: none;
+  height: auto;
+  min-height: 0;
+  padding: 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--muted);
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  white-space: nowrap;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.tr-ex-card .tr-ex-skip:active { transform: none; box-shadow: none; }
+
+.tr-ex-card .tr-ex-skip:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+.tr-ex-card .tr-ex-skip-badge { flex: none; }
+
+/* instant 即时判分：填空/文本类逐题「提交」按钮（卡片 body 之后，右对齐紧凑小按钮） */
+.tr-ex-card .tr-ex-submit-one {
+  align-self: flex-end;
+  margin-top: 6px;
+}
+
+.tr-ex-card .tr-ex-submit-one[hidden] { display: none; }
+
+.tr-ex-opts {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tr-ex-opt {
+  padding: 6px 12px;
+  font-size: calc(var(--size) - 2px);
+  font-weight: 700;
+  text-align: left;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+
+.tr-ex-opt:hover { background: var(--brand-soft); }
+
+.tr-ex-opt:active { transform: translate(1px, 1px); box-shadow: 0 0 0 var(--ink); }
+
+.tr-ex-opt.picked {
+  color: #fff;
+  background: var(--brand);
+}
+
+.tr-ex-opt.picked b { color: inherit; }
+
+/* 判分锁定后的选项态：绿 = 正确项（含选中且正确），红 = 选中且答错 */
+.tr-ex-opt:disabled { cursor: default; }
+
+.tr-ex-opt.correct {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.tr-ex-opt.wrong {
+  color: var(--red);
+  background: #ffe1e9;
+  border-color: var(--red);
+}
+
+.tr-ex-input {
+  min-width: 220px;
+  font-size: calc(var(--size) - 2px);
+}
+
+.tr-ex-verdict {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tr-ex-verdict[hidden] { display: none; }
+
+.tr-ex-chip {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 1px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+}
+
+.tr-ex-chip.ok { color: var(--accent-text); background: var(--accent-soft); border-color: var(--accent); }
+
+.tr-ex-chip.wrong { color: var(--red); background: #ffe1e9; border-color: var(--red); }
+
+.tr-ex-expected b { color: var(--brand-text); }
+
+/* short_answer 词级判分：逐词状态 chips（flex-basis:100% 独占一行，不与 ✔/✘ 挤同一行） */
+.tr-ex-words {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  flex-basis: 100%;
+}
+
+.tr-ex-word {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 1px 8px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+}
+
+/* 绿 = 写对；橙（--yellow 底）= 写错附用户词；灰 = 漏写/多写（复用 .tr-chip.extra 配色） */
+.tr-ex-word.ok { color: var(--accent-text); background: var(--accent-soft); border-color: var(--accent); }
+
+.tr-ex-word.wrong { color: var(--ink); background: var(--yellow); }
+
+.tr-ex-word.missing { color: var(--muted); background: #eee; border-color: var(--muted); }
+
+/* 服务端切分灰字，独占一行 */
+.tr-ex-seg {
+  flex-basis: 100%;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* foot 行（最后一题下方）：texSubmit + texScore + texGo，空间不足自动换行 */
+.tr-ex-foot {
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+/* 练习统一提交：foot 行左侧红胶囊（页内静态位置，不再悬浮 fixed）；
+   locked 后 JS 置 hidden 隐藏 */
+.tr-ex-submit {
+  padding: .7rem 1.4rem;
+  font-size: .95rem;
+  font-family: inherit;
+  font-weight: 800;
+  color: #fff;
+  background: var(--brand);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer;
+}
+
+.tr-ex-submit:disabled {
+  background: #b9b3c4;
+  cursor: default;
+}
+
+.tr-ex-submit[hidden] { display: none; }
+
+/* ---------------- 听力理解（exercise-panel）：bank_fill 词库 ---------------- */
+.tr-ex-bank {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.tr-ex-bank-chip {
+  display: inline-block;
+  font-size: var(--size);
+  font-weight: 800;
+  padding: 4px 14px;
+  color: var(--brand-text);
+  background: var(--brand-soft);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+/* 逐空输入行（bank_fill）：窄输入框横排，空间不足自动换行 */
+.tr-ex-blanks {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.tr-ex-blank-input {
+  flex: 0 1 140px;
+  min-width: 110px;
+  font-size: calc(var(--size) - 2px);
+}
+
+/* ---------------- 听力理解（exercise-panel）：table_fill 表格行 ---------------- */
+.tr-ex-trows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.tr-ex-trow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.tr-ex-tlabel {
+  flex: 1 1 auto;
+  min-width: 260px;
+  max-width: 68%;
+  font-size: calc(var(--size) - 2px);
+  font-weight: 800;
+  color: var(--brand-text);
+  background: var(--brand-soft);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  padding: 3px 9px;
+  overflow-wrap: break-word;
+}
+
+.tr-ex-trow .tr-ex-blank-input {
+  flex: 0 0 200px;
+  min-width: 160px;
+}
+
+/* ---------------- 听力理解：原文对照（提交成功后揭示） ---------------- */
+.tr-script {
+  margin-top: 16px;
+  border: 2px dashed var(--purple-deep);
+  border-radius: var(--radius);
+  background: #fffdf6;
+  padding: 12px 14px;
+}
+
+/* 揭示按钮行（提交成功后先出现这里，点击才渲染 rows） */
+.tr-script-reveal {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.tr-script-head {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.tr-script-title {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.tr-script-rows .tr-row {
+  background: #fff;
+}

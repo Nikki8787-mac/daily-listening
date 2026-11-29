@@ -1,0 +1,110 @@
+// 应用入口：hash 路由（#/today #/library #/study/:id #/dictation/:episodeId[单句练习] #/training/:id/:step[五步训练] #/reading[/:episodeId][精读练习] #/review #/vocab[生词本] #/recite[背词] #/stats #/teacher[教师学情] #/manage），
+// 导航高亮，切页前执行上一页的清理（暂停音频、停定时器）。
+
+import { initUiControls } from './global-ui.js';
+import { initCheckinReporter } from './checkin-reporter.js';
+import { runDestroy, lastEpisode } from './state.js';
+import { esc } from './util.js';
+import { getCachedToken } from './class-cloud.js';
+import * as today from './views/today.js';
+import * as library from './views/library.js';
+import * as study from './views/study.js';
+import * as dictation from './views/dictation.js';
+import * as review from './views/review.js';
+import * as vocab from './views/vocab.js';
+import * as recite from './views/recite.js';
+import * as stats from './views/stats.js';
+import * as manage from './views/manage.js';
+import * as reading from './views/reading.js';
+import * as studentHome from './views/student-home.js';
+import * as teacherDashboard from './views/teacher-dashboard.js';
+import * as training from './training/training.js';
+
+const routes = [
+  { re: /^#\/today$/, nav: 'today', view: today },
+  { re: /^#\/student(?:\/)?$/, nav: 'student', view: studentHome },
+  { re: /^#\/teacher$/, nav: 'teacher', view: teacherDashboard },
+  { re: /^#\/library$/, nav: 'library', view: library },
+  { re: /^#\/study\/([\w-]+)$/, nav: 'study', view: study },
+  { re: /^#\/dictation\/([\w-]+)$/, nav: 'training', view: dictation },
+  { re: /^#\/training\/([\w-]+)(?:\/(listening|listen|cloze|shadow|recall))?$/, nav: 'training', view: training },
+  { re: /^#\/reading(?:\/([\w-]+))?$/, nav: 'reading', view: reading },
+  { re: /^#\/review$/, nav: 'review', view: review },
+  { re: /^#\/vocab$/, nav: 'vocab', view: vocab },
+  { re: /^#\/recite$/, nav: 'recite', view: recite },
+  { re: /^#\/stats$/, nav: 'stats', view: stats },
+  { re: /^#\/manage$/, nav: 'manage', view: manage },
+];
+
+const viewEl = document.getElementById('view');
+
+function setActiveNav(name) {
+  document.querySelectorAll('#nav a').forEach((a) => {
+    a.classList.toggle('active', a.dataset.nav === name);
+  });
+}
+
+// 学生模式导航裁剪：有学生 token 时隐藏教师向入口（文库/统计/内容管理，保留训练/生词本/背词/复习），
+// token 清除后恢复。每次 route() 开头按 token 现状刷新（含 hashchange 与首次装载）。
+const STUDENT_HIDDEN_NAVS = new Set(['library', 'stats', 'manage']);
+
+function applyStudentNavMode() {
+  const student = Boolean(getCachedToken());
+  document.querySelectorAll('#nav a').forEach((a) => {
+    if (STUDENT_HIDDEN_NAVS.has(a.dataset.nav)) a.style.display = student ? 'none' : '';
+  });
+}
+
+async function route() {
+  applyStudentNavMode();
+
+  // 默认路由：无 hash 或 '#/' 时，有学生身份则进学生首页，否则维持今日页
+  if (!location.hash || location.hash === '#/') {
+    if (getCachedToken()) {
+      location.replace('#/student');
+      return;
+    }
+  }
+
+  let hash = location.hash || '#/today';
+
+  // #/study 无 id：回到上次精听或今日
+  if (hash === '#/study') {
+    const last = lastEpisode();
+    location.replace(last ? `#/study/${last}` : '#/today');
+    return;
+  }
+
+  // #/training 无参（顶栏「训练」）：回到上次训练集或今日
+  if (hash === '#/training') {
+    const last = lastEpisode();
+    location.replace(last ? `#/training/${last}` : '#/today');
+    return;
+  }
+
+  const matched = routes.map((r) => ({ r, m: hash.match(r.re) })).find((x) => x.m);
+
+  runDestroy();
+  window.scrollTo({ top: 0 });
+
+  if (!matched) {
+    setActiveNav('');
+    viewEl.innerHTML = `<section class="card"><p class="empty">页面不存在：${esc(hash)}
+      <br><a href="#/today">回今日</a></p></section>`;
+    return;
+  }
+
+  setActiveNav(matched.r.nav);
+  viewEl.innerHTML = '<section class="card"><p class="muted">正在加载…</p></section>';
+  try {
+    await matched.r.view.render(viewEl, matched.m[1]);
+  } catch (err) {
+    console.error(err);
+    viewEl.innerHTML = `<section class="card"><p>页面渲染出错：${esc(err.message)}</p></section>`;
+  }
+}
+
+initUiControls();   // 全站字号/主题：装载持久值并渲染顶栏控件（路由初始化前完成，避免首屏闪默认值）
+initCheckinReporter();   // 学生打卡打点：监听共享音频计时心跳上报（无学生身份时内部静默不启用）
+window.addEventListener('hashchange', route);
+route();

@@ -1,0 +1,255 @@
+/* ============================================================
+   波形字幕编辑组件（独立挂载，样式与贴纸风共用 app.css 变量）
+   由 views/waveform-editor.js 动态注入 <link data-dl-waveform>，
+   全部类名 wv- 前缀，不污染其它页面。
+   ============================================================ */
+
+/* ---------------- 卡片与工具条 ---------------- */
+.wv-card { min-width: 0; }
+
+.wv-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 10px 0 0;
+  min-width: 0;
+}
+
+.wv-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.wv-error {
+  color: var(--red);
+  margin: 8px 0 0;
+  word-break: break-all;
+}
+
+.wv-note {
+  color: #9a6b00;
+  margin: 8px 0 0;
+  word-break: break-all;
+}
+
+/* ---------------- 波形画布 ---------------- */
+.wv-wave-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 10px;
+  background: #fff;
+  border: var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  /* 触屏拖柄：阻止浏览器把 pointermove 当成页面滚动 */
+  touch-action: none;
+}
+
+.wv-wave-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 120px;
+  min-width: 0;
+}
+
+.wv-wave-overlay {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+
+.wv-wave-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.wv-hint {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 8px 0 0;
+}
+
+/* ---------------- 当前行编辑区 ---------------- */
+.wv-edit-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.wv-edit-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.wv-time-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+  min-width: 0;
+}
+
+.wv-time-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.wv-time-cell label {
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.wv-time-cell input {
+  width: 74px;
+  padding: 5px 8px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 拆分面板 */
+.wv-split {
+  border-top: 2px dashed var(--ink);
+  margin-top: 12px;
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.wv-split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  min-width: 0;
+}
+
+.wv-split-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.wv-split-col b { font-size: 12px; }
+
+.wv-split-col textarea {
+  width: 100%;
+  min-width: 0;
+  font-size: 13px;
+  min-height: 44px;
+}
+
+.wv-split-at {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.wv-split-at input {
+  width: 90px;
+  padding: 5px 8px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------- 行列表 ---------------- */
+.wv-list {
+  margin-top: 10px;
+  max-height: 340px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.wv-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  background: #fff;
+  border: 2px solid rgba(43, 38, 51, 0.35);
+  border-radius: 10px;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.wv-row:active { transform: translate(1px, 1px); }
+
+.wv-row.selected {
+  border-color: var(--ink);
+  background: #efeaff;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.wv-row.dirty { border-color: var(--yellow); }
+.wv-row.new { border-color: var(--teal); }
+
+.wv-row-idx {
+  flex: 0 0 auto;
+  min-width: 26px;
+  font-weight: 800;
+  font-size: 12px;
+  color: var(--purple-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+.wv-row-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.wv-row-en { overflow-wrap: anywhere; font-size: 13px; }
+.wv-row-zh { overflow-wrap: anywhere; font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+.wv-row-time {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--purple-deep);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.wv-row-time .derived { color: var(--muted); font-weight: 600; }
+
+/* ---------------- 保存结果 / 警告 ---------------- */
+.wv-result { margin-top: 8px; min-width: 0; }
+.wv-result p { margin: 4px 0; }
+
+/* ---------------- 窄屏 ---------------- */
+@media (max-width: 620px) {
+  .wv-split-grid { grid-template-columns: 1fr; }
+  .wv-time-row { gap: 6px; }
+  .wv-time-cell input { width: 64px; }
+  .wv-wave-wrap canvas { height: 104px; }
+  .wv-row-time { white-space: normal; }
+}

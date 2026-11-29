@@ -1,0 +1,343 @@
+/* ============================================================
+   查词浮窗（批次C）· 米色纸卡 / 黑描边 / 硬投影
+   参考项目核心体验：词头大字、释义与例句分层、拖动词头、箭头指位。
+   字号与宽度跟随投屏缩放变量 --dl-proj-scale（未设置时回退 1）。
+   dict.js 首次弹窗时按需挂载本文件，index.html 无需改动。
+   ============================================================ */
+
+.dict-popover {
+  /* 本模块内部别名：所有尺寸统一走投屏缩放 */
+  --dict-scale: var(--dl-proj-scale, 1);
+  --dict-ink: #171426;
+  --dict-ink-2: #3b3852;
+  --dict-paper: #fffdf4;
+  --dict-paper-2: #f7f3e6;
+  --dict-green: #0f8a72;
+  --dict-green-bg: #dff3ec;
+  --dict-purple: #4a1fb8;
+  --dict-muted: #4a4560;
+
+  position: fixed;
+  z-index: 3000;
+  width: calc(340px * var(--dict-scale));
+  max-width: calc(100vw - 16px);
+  max-height: none;               /* 滚动交给 .dict-content，箭头才能露出来 */
+  overflow: visible;
+  padding: calc(12px * var(--dict-scale)) calc(14px * var(--dict-scale)) calc(8px * var(--dict-scale));
+  background: var(--dict-paper);
+  border: 3px solid var(--dict-ink);
+  border-radius: calc(14px * var(--dict-scale));
+  box-shadow: calc(6px * var(--dict-scale)) calc(6px * var(--dict-scale)) 0 rgba(23, 20, 38, .9);
+  font-size: calc(16px * var(--dict-scale));
+  line-height: 1.5;
+  color: var(--dict-ink);
+  opacity: 0;
+  transform: translateY(6px) scale(.98);
+  pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease;
+}
+
+.dict-popover.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* 箭头：默认在卡片上沿指向下方目标；上翻时移到下沿并指向词。 */
+.dict-popover::before {
+  content: '';
+  position: absolute;
+  top: calc(-9px * var(--dict-scale));
+  left: 30px;
+  width: calc(14px * var(--dict-scale));
+  height: calc(14px * var(--dict-scale));
+  background: var(--dict-paper);
+  border-left: 3px solid var(--dict-ink);
+  border-top: 3px solid var(--dict-ink);
+  border-radius: 3px 0 0 0;
+  transform: rotate(45deg);
+}
+.dict-popover.arrow-up::before {
+  top: auto;
+  bottom: calc(-9px * var(--dict-scale));
+  border-left: none;
+  border-top: none;
+  border-right: 3px solid var(--dict-ink);
+  border-bottom: 3px solid var(--dict-ink);
+  border-radius: 0 0 3px 0;
+}
+.dict-popover.arrow-right::before {
+  left: auto;
+  right: 30px;
+}
+
+/* 内容区独立滚动，页脚常驻 */
+.dict-popover .dict-content {
+  max-height: min(70vh, calc(100vh - 150px), calc(520px * var(--dict-scale)));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.dict-popover .dict-close {
+  position: absolute;
+  top: calc(2px * var(--dict-scale));
+  right: calc(4px * var(--dict-scale));
+  z-index: 1;
+  width: calc(28px * var(--dict-scale));
+  height: calc(28px * var(--dict-scale));
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #5f5a4c;
+  font-size: calc(22px * var(--dict-scale));
+  line-height: 1;
+  cursor: pointer;
+}
+.dict-popover .dict-close:hover {
+  color: var(--dict-purple);
+  background: rgba(23, 20, 38, .1);
+}
+
+/* ---------- 词头：大字 + 音标 + 收藏 ---------- */
+.dict-popover .dict-head {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(8px * var(--dict-scale));
+  padding-right: calc(28px * var(--dict-scale));
+  margin-bottom: calc(4px * var(--dict-scale));
+}
+.dict-popover .cd-word {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: calc(4px * var(--dict-scale)) calc(8px * var(--dict-scale));
+  min-width: 0;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+.dict-popover .cd-word .dict-star { cursor: pointer; }
+.dict-popover.dragging { transition: none; }
+.dict-popover.dragging .cd-word { cursor: grabbing; }
+
+.dict-popover .cd-w {
+  font-size: calc(26px * var(--dict-scale));
+  font-weight: 800;
+  color: var(--dict-purple);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.dict-popover .cd-phon {
+  font-size: calc(15px * var(--dict-scale));
+  color: var(--dict-ink-2);
+  font-family: "Times New Roman", serif;
+  white-space: nowrap;
+}
+.dict-popover .cd-phon b {
+  margin-right: 2px;
+  color: #6b5ea8;
+  font-size: calc(12px * var(--dict-scale));
+}
+.dict-popover .cd-query {
+  font-size: calc(12px * var(--dict-scale));
+  color: #8a8194;
+}
+.dict-popover .dict-star {
+  flex: 0 0 auto;
+  margin-left: auto;
+  width: calc(30px * var(--dict-scale));
+  height: calc(30px * var(--dict-scale));
+  border: 2px solid var(--dict-ink);
+  border-radius: calc(8px * var(--dict-scale));
+  background: #fff;
+  font-size: calc(18px * var(--dict-scale));
+  line-height: 1;
+  cursor: pointer;
+}
+.dict-popover .dict-star.on { background: #fff2c2; }
+.dict-popover .dict-star:hover { background: #f7f3ff; }
+
+/* ---------- 释义分层 ---------- */
+.dict-popover .cd-pos {
+  display: inline-block;
+  margin: 2px 0 calc(6px * var(--dict-scale));
+  padding: 1px calc(8px * var(--dict-scale));
+  border-radius: 999px;
+  background: #f0eaff;
+  color: #5b48c7;
+  font-size: calc(13px * var(--dict-scale));
+  font-style: italic;
+}
+.dict-popover .cd-def {
+  margin: calc(6px * var(--dict-scale)) 0;
+  font-size: calc(17px * var(--dict-scale));
+  font-weight: 700;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.dict-popover .cd-en {
+  margin: calc(4px * var(--dict-scale)) 0;
+  font-size: calc(15px * var(--dict-scale));
+  font-style: italic;
+  color: var(--dict-ink-2);
+  overflow-wrap: anywhere;
+}
+.dict-popover .cd-lab {
+  display: inline-block;
+  margin-right: calc(5px * var(--dict-scale));
+  padding: 0 calc(4px * var(--dict-scale));
+  border-radius: calc(4px * var(--dict-scale));
+  background: #8a7bd0;
+  color: #fff;
+  font-size: calc(10px * var(--dict-scale));
+  font-style: normal;
+  font-weight: 700;
+  vertical-align: 1px;
+}
+
+/* ---------- 例句：浅绿底 + 目标词黄色加粗 ---------- */
+.dict-popover .cd-ex {
+  margin: calc(6px * var(--dict-scale)) 0;
+  padding: calc(5px * var(--dict-scale)) calc(9px * var(--dict-scale));
+  background: var(--dict-green-bg);
+  border-left: calc(4px * var(--dict-scale)) solid var(--dict-green);
+  border-radius: calc(5px * var(--dict-scale));
+  font-size: calc(15px * var(--dict-scale));
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.dict-popover .cd-ex b {
+  padding: 0 2px;
+  border-radius: 3px;
+  background: #ffe08a;
+  color: var(--dict-ink);
+  font-weight: 800;
+}
+.dict-popover .cd-exz {
+  margin: calc(3px * var(--dict-scale)) 0 0 calc(4px * var(--dict-scale));
+  color: var(--dict-ink-2);
+  font-size: calc(13px * var(--dict-scale));
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.dict-popover .cd-syn {
+  margin-top: calc(6px * var(--dict-scale));
+  padding-top: calc(5px * var(--dict-scale));
+  border-top: 2px dashed rgba(23, 20, 38, .18);
+  color: #0b6b4f;
+  font-size: calc(13px * var(--dict-scale));
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.dict-popover .cd-extra {
+  margin: calc(4px * var(--dict-scale)) 0;
+  color: var(--dict-muted);
+  font-size: calc(13px * var(--dict-scale));
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 折叠区 ---------- */
+.dict-popover .cd-more {
+  margin: calc(6px * var(--dict-scale)) 0 0;
+  color: var(--dict-muted);
+  font-size: calc(13px * var(--dict-scale));
+}
+.dict-popover .cd-more summary {
+  color: var(--dict-purple);
+  font-weight: 700;
+  cursor: pointer;
+}
+.dict-popover .cd-more p { margin: calc(4px * var(--dict-scale)) 0 0; }
+.dict-popover .cd-more pre {
+  margin: calc(4px * var(--dict-scale)) 0 0;
+  padding: calc(6px * var(--dict-scale));
+  border-radius: calc(6px * var(--dict-scale));
+  background: var(--dict-paper-2);
+  font-size: calc(12px * var(--dict-scale));
+  white-space: pre-wrap;
+}
+
+/* ---------- 短语：前 4 条直显 +「更多短语 (N)」 ---------- */
+.dict-popover .cd-ph {
+  margin: calc(8px * var(--dict-scale)) 0 0;
+  padding-top: calc(6px * var(--dict-scale));
+  border-top: 2px dashed rgba(23, 20, 38, .22);
+  color: #1d4a38;
+  font-size: calc(14px * var(--dict-scale));
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.dict-popover .cd-ph b {
+  color: #0b6b4f;
+  font-weight: 800;
+}
+.dict-popover .cd-ph-more {
+  margin-left: calc(6px * var(--dict-scale));
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #0b6b4f;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.dict-popover .cd-ph-more:hover { color: #14935f; }
+.dict-popover .cd-ph-full {
+  margin-top: calc(4px * var(--dict-scale));
+  max-height: calc(240px * var(--dict-scale));
+  overflow: auto;
+}
+.dict-popover .cd-ph-line {
+  margin-top: 2px;
+  font-size: calc(14px * var(--dict-scale));
+  line-height: 1.5;
+}
+
+/* ---------- 未收录 / 来源 ---------- */
+.dict-popover .dict-notfound {
+  padding: calc(8px * var(--dict-scale)) calc(4px * var(--dict-scale));
+  color: var(--dict-muted);
+  font-size: calc(15px * var(--dict-scale));
+  text-align: center;
+}
+.dict-popover .dict-foot {
+  margin-top: calc(8px * var(--dict-scale));
+  padding-top: calc(6px * var(--dict-scale));
+  border-top: 2px dashed rgba(23, 20, 38, .3);
+  color: #6b6555;
+  font-size: calc(11px * var(--dict-scale));
+}
+
+/* ---------- 拖动期间：全局禁止选中文本 ---------- */
+body.dict-dragging,
+body.dict-dragging * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+/* ---------- A− / A＋ 字号控制：点它们不关闭浮窗 ---------- */
+/* study.js 的投屏字号按钮是 #projMinus/#projPlus（文件禁改，id 作稳定锚点） */
+.font-ctrl,
+.font-size-ctrl,
+.dict-font-ctrl,
+[data-font-ctrl],
+#projMinus,
+#projPlus {
+  position: relative;
+  z-index: 3001;
+}
+
+/* ---------- 小屏：卡片贴边，内容区降高 ---------- */
+@media (max-width: 600px) {
+  .dict-popover {
+    width: min(calc(340px * var(--dict-scale)), calc(100vw - 16px));
+  }
+  .dict-popover .dict-content {
+    max-height: min(58vh, calc(420px * var(--dict-scale)));
+  }
+}

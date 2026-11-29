@@ -1,0 +1,7144 @@
+{
+  "assets": {
+    "audio": {
+      "mime": "audio/mpeg",
+      "size_bytes": 6116105,
+      "url": "audio.m4a"
+    },
+    "pdf": {
+      "mime": "application/pdf",
+      "size_bytes": 0,
+      "url": "https://downloads.bbc.co.uk/learningenglish/features/tae/bbc_tae_lots_of_lattes.pdf"
+    }
+  },
+  "difficult_sentence_ids": [],
+  "episode": {
+    "content_hash": "6017100c4441f55a61e87e70c5965befa3aa58ad32657ea743de7027b3546317",
+    "created_at": "2026-11-12T05:06:16+00:00",
+    "description": "Are you an espresso lover, or do you prefer sweet, colourful coffee drinks?",
+    "description_zh": "“Coffee（咖啡）”——这种发源于非洲的苦涩饮品，如今已经成为许多人的最爱。在世界许多地区，咖啡早已形成独特的传统和文化，并发展出数不胜数的品种和享用方式。随着一代代咖啡消费者观念和习惯的变化，人们享用咖啡的方式发生了哪些改变？又有哪些新元素在引领咖啡文化的潮流？阅读本文，了解这一古老饮品的当代 “进化史”。",
+    "id": "ep-7ebbc29d77",
+    "ingestion_status": "ready",
+    "is_original": 0,
+    "needs_review": 0,
+    "published_at": "2026-11-02",
+    "push_date": "2026-11-02",
+    "source": "bbc",
+    "source_url": "https://www.bbc.co.uk/learningenglish/chinese/features/take-away-english/ep-261102",
+    "title": "How is coffee culture evolving?",
+    "title_zh": "咖啡文化正在发生怎样的变化？",
+    "updated_at": "2026-11-13 15:36:12",
+    "version": 1
+  },
+  "exercises": [
+    {
+      "expected": "b",
+      "id": 30,
+      "idx": 0,
+      "mode": "listening",
+      "options": [
+        "How espresso is made in Italy",
+        "How coffee culture is rooted in tradition but also changing",
+        "Why coffee prices are rising to a record high"
+      ],
+      "question": "What is the episode mainly about?",
+      "question_zh": "这集主要讲什么？",
+      "type": "choice"
+    },
+    {
+      "expected": "b",
+      "id": 31,
+      "idx": 1,
+      "mode": "listening",
+      "options": [
+        "Italy",
+        "Ethiopia",
+        "The UK"
+      ],
+      "question": "In which country can drinking coffee last several hours?",
+      "question_zh": "在哪个国家喝咖啡可以持续几个小时？",
+      "type": "choice"
+    },
+    {
+      "expected": "b",
+      "id": 32,
+      "idx": 2,
+      "mode": "listening",
+      "options": [
+        "first",
+        "second",
+        "third"
+      ],
+      "question": "According to a BBC News headline, coffee is the world's ___ most traded commodity by volume.",
+      "question_zh": "据 BBC 新闻报道，按交易量计算，咖啡是全球第___大交易商品。",
+      "type": "choice"
+    },
+    {
+      "expected": "a",
+      "id": 33,
+      "idx": 3,
+      "mode": "listening",
+      "options": [
+        "True",
+        "False",
+        "Not given"
+      ],
+      "question": "According to BMJ, coffee drinkers may enjoy a lower risk of specific cancers and neurological, metabolic, and liver conditions.",
+      "question_zh": "据《英国医学杂志》（BMJ），喝咖啡的人患某些癌症及神经、代谢、肝脏疾病的风险可能更低。",
+      "type": "choice"
+    },
+    {
+      "expected": "b",
+      "id": 34,
+      "idx": 4,
+      "mode": "listening",
+      "options": [
+        "18%",
+        "38%",
+        "58%"
+      ],
+      "question": "According to Drink Ripples, what percentage of consumers will pay more for drinks with added health benefits?",
+      "question_zh": "据 Drink Ripples 报告，多少比例的消费者愿意为附加健康益处的饮品多付费？",
+      "type": "choice"
+    },
+    {
+      "expected": "[\"hand\", \"clay\", \"small\", \"three\"]",
+      "id": 35,
+      "idx": 5,
+      "mode": "listening",
+      "options": {
+        "rows": [
+          {
+            "label": "In Ethiopia, freshly roasted beans are ground by ___"
+          },
+          {
+            "label": "They are brewed in a special ___ pot"
+          },
+          {
+            "label": "The coffee is served in ___ cups"
+          },
+          {
+            "label": "It is enjoyed in ___ rounds"
+          }
+        ]
+      },
+      "question": "Complete the table about coffee culture in Ethiopia.",
+      "question_zh": "补全埃塞俄比亚咖啡文化的信息表格。",
+      "type": "table_fill"
+    },
+    {
+      "expected": "[\"consumer\", \"health-conscious\", \"blends\", \"looks the part\", \"aesthetic\"]",
+      "id": 36,
+      "idx": 6,
+      "mode": "listening",
+      "options": {
+        "bank": [
+          "consumer",
+          "blends",
+          "aesthetic",
+          "health-conscious",
+          "looks the part",
+          "espresso",
+          "traditional"
+        ]
+      },
+      "question": "Coffee culture is changing. Companies now design drinks for every kind of drinker, and the young, health-focused 1) ______ has become an important market. Many young people are becoming more 2) ______ about what they drink. New coffee 3) ______ made with mushroom powder, proteins and collagen are gaining popularity. In cafes, the perfect drink 4) ______ as well as tasting great, and colourful presentation adds to the overall 5) ______ of the drink.",
+      "question_zh": "听短文，用方框中的单词完成摘要。",
+      "type": "bank_fill"
+    },
+    {
+      "expected": "Coffee traditions around the world",
+      "id": 9,
+      "idx": 0,
+      "mode": "reading",
+      "options": [
+        "Coffee traditions around the world",
+        "Health-conscious coffee",
+        "How do you take yours?",
+        "The hidden cost of coffee",
+        "More than just a drink"
+      ],
+      "question": "Paragraph 1",
+      "question_zh": "将标题和段落配对。",
+      "type": "choice"
+    },
+    {
+      "expected": "Health-conscious coffee",
+      "id": 10,
+      "idx": 1,
+      "mode": "reading",
+      "options": [
+        "Coffee traditions around the world",
+        "Health-conscious coffee",
+        "How do you take yours?",
+        "The hidden cost of coffee",
+        "More than just a drink"
+      ],
+      "question": "Paragraph 2",
+      "question_zh": "将标题和段落配对。",
+      "type": "choice"
+    },
+    {
+      "expected": "More than just a drink",
+      "id": 11,
+      "idx": 2,
+      "mode": "reading",
+      "options": [
+        "Coffee traditions around the world",
+        "Health-conscious coffee",
+        "How do you take yours?",
+        "The hidden cost of coffee",
+        "More than just a drink"
+      ],
+      "question": "Paragraph 3",
+      "question_zh": "将标题和段落配对。",
+      "type": "choice"
+    },
+    {
+      "expected": "How do you take yours?",
+      "id": 12,
+      "idx": 3,
+      "mode": "reading",
+      "options": [
+        "Coffee traditions around the world",
+        "Health-conscious coffee",
+        "How do you take yours?",
+        "The hidden cost of coffee",
+        "More than just a drink"
+      ],
+      "question": "Paragraph 4",
+      "question_zh": "将标题和段落配对。",
+      "type": "choice"
+    },
+    {
+      "expected": "Italy",
+      "id": 13,
+      "idx": 4,
+      "mode": "reading",
+      "options": [
+        "Ethiopia",
+        "Finland",
+        "Italy"
+      ],
+      "question": "Which country's people drink a small amount of coffee very quickly?",
+      "question_zh": "根据文章内容选出正确的选项。",
+      "type": "choice"
+    },
+    {
+      "expected": "False",
+      "id": 14,
+      "idx": 5,
+      "mode": "reading",
+      "options": [
+        "True",
+        "False",
+        "Not given"
+      ],
+      "question": "Coffee is the world's most traded commodity by volume.",
+      "question_zh": "根据文章内容选出正确的选项。",
+      "type": "choice"
+    },
+    {
+      "expected": "False",
+      "id": 15,
+      "idx": 6,
+      "mode": "reading",
+      "options": [
+        "True",
+        "False",
+        "Not given"
+      ],
+      "question": "According to Drink Ripples, more than half of consumers are willing to pay more for coffee with added health benefits.",
+      "question_zh": "根据文章内容选出正确的选项。",
+      "type": "choice"
+    },
+    {
+      "expected": "unusual ingredients such as ube, black sesame and miso caramel",
+      "id": 16,
+      "idx": 7,
+      "mode": "reading",
+      "options": [
+        "coffee beans from Ethiopia",
+        "toppings, such as cold foam and cream",
+        "unusual ingredients such as ube, black sesame and miso caramel"
+      ],
+      "question": "What does \"These ingredients\" refer to in the following sentence? These ingredients, along with toppings such as cold foam and cream…",
+      "question_zh": "根据文章内容选出正确的选项。",
+      "type": "choice"
+    },
+    {
+      "expected": "sweet.",
+      "id": 17,
+      "idx": 8,
+      "mode": "reading",
+      "options": [
+        "bitter.",
+        "cold.",
+        "sweet."
+      ],
+      "question": "People add syrup to their coffee to make it…",
+      "question_zh": "根据文章内容选出正确的选项。",
+      "type": "choice"
+    },
+    {
+      "expected": "1) consumer 2) blends 3) aesthetic 4) health-conscious 5) looks the part",
+      "id": 18,
+      "idx": 9,
+      "mode": "reading",
+      "options": [
+        "aesthetic",
+        "blends",
+        "boosts",
+        "consumer",
+        "health-conscious",
+        "looks the part",
+        "peer-reviewed"
+      ],
+      "question": "Coffee culture is changing as the modern 1) _______ becomes more interested in healthier and more exciting drinks. The popularity of specialty 2) _______ and using ingredients for an 3) _______ have increased. This could reflect that people are perhaps more 4) _______ these days, or that their most important motive for purchasing a coffee is so that it 5) _______.",
+      "question_zh": "用下列单词完成对本文的总结。",
+      "type": "short_answer"
+    }
+  ],
+  "glossary": [
+    {
+      "word": "espresso",
+      "zh": "意式浓缩咖啡"
+    },
+    {
+      "word": "brew",
+      "zh": "冲泡"
+    },
+    {
+      "word": "roast",
+      "zh": "烘烤（咖啡豆）"
+    },
+    {
+      "word": "commodity",
+      "zh": "商品"
+    },
+    {
+      "word": "consumer",
+      "zh": "消费者"
+    },
+    {
+      "word": "blends",
+      "zh": "拼配饮品"
+    },
+    {
+      "word": "aesthetic",
+      "zh": "美感；审美"
+    },
+    {
+      "word": "health-conscious",
+      "zh": "注重健康的"
+    },
+    {
+      "word": "collagen",
+      "zh": "胶原蛋白"
+    },
+    {
+      "word": "surge",
+      "zh": "激增"
+    },
+    {
+      "word": "peer-reviewed",
+      "zh": "经同行评审的"
+    },
+    {
+      "word": "toppings",
+      "zh": "配料；浇头"
+    }
+  ],
+  "progress": {
+    "completed": 0,
+    "episode_id": "ep-7ebbc29d77",
+    "last_studied_at": "2026-11-26T00:53:14+00:00",
+    "position_ms": 39715,
+    "sentence_index": 0,
+    "steps_json": {
+      "episodeId": "ep-7ebbc29d77",
+      "steps": {
+        "cloze": {
+          "at": "2026-11-26T00:47:11.476Z",
+          "detail": {
+            "avgScore": 34,
+            "count": 2,
+            "practiced": 2,
+            "total": 21
+          },
+          "done": true
+        },
+        "listening": {
+          "at": "2026-11-25T16:32:41.342Z",
+          "detail": {
+            "answered": 0,
+            "correct": 0,
+            "count": 7,
+            "durationMs": 37072,
+            "skipped": 7,
+            "stepId": "listening",
+            "total": 7
+          },
+          "done": true
+        },
+        "recall": {
+          "at": "2026-11-25T17:28:57.198Z",
+          "detail": {
+            "count": 0,
+            "difficult": 0,
+            "graded": 0,
+            "paragraphs": 4,
+            "retold": 0,
+            "self": {
+              "assessed": 0,
+              "fluent": 0,
+              "partial": 0,
+              "stuck": 0,
+              "total": 4
+            }
+          },
+          "done": true
+        }
+      },
+      "updatedAt": "2026-11-26T00:53:14.611Z"
+    },
+    "study_seconds": 60
+  },
+  "sentences": [
+    {
+      "difficult": 0,
+      "en": "Coffee is one of the most popular drinks in the world. In Italy, espresso is often enjoyed quickly like a shot, whereas Scandinavian coffee culture places more emphasis on taking time to enjoy coffee socially. In Ethiopia, which is often considered the birthplace of coffee, they take their coffee culture very seriously, and drinking coffee can last several hours. Freshly roasted beans are ground by hand, then brewed in a special clay pot before being served in small cups and enjoyed in three rounds, each round symbolising deeper community connection and blessing. The way people drink coffee is rooted in tradition, but it's also changing. According to a BBC News article with the headline Coffee Price Surges to Highest on Record, coffee is the world's second most traded commodity by volume, and its popularity is increasing, perhaps because of new drinking cultures.",
+      "end_ms": 67360,
+      "id": 10,
+      "idx": 0,
+      "last_attempt": null,
+      "lines": [
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "is"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "one"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "of"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "most"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "drinks"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "in"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "Coffee is one of the most popular drinks in the world.",
+          "end_ms": 8960,
+          "expected_words": [
+            "Coffee",
+            "popular",
+            "world"
+          ],
+          "idx": 0,
+          "last_attempt": {
+            "created_at": "2026-11-26T00:46:06+00:00",
+            "draft": "Coffee popular drinks",
+            "score": 0.6667
+          },
+          "start_ms": 5490,
+          "timing_source": "manual",
+          "uid": "ln-22",
+          "zh": "咖啡是世界上最受欢迎的饮品之一。"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "In"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Italy"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "is"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "often"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "enjoyed"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "quickly"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "like"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "a"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "shot"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "whereas"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Scandinavian"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "coffee"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "culture"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "places"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "more"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "on"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "taking"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "time"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "enjoy"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "coffee"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "In Italy, espresso is often enjoyed quickly like a shot, whereas Scandinavian coffee culture places more emphasis on taking time to enjoy coffee socially.",
+          "end_ms": 20120,
+          "expected_words": [
+            "espresso",
+            "emphasis",
+            "socially"
+          ],
+          "idx": 1,
+          "last_attempt": {
+            "created_at": "2026-11-26T00:47:11+00:00",
+            "draft": "",
+            "score": 0.0
+          },
+          "start_ms": 9650,
+          "timing_source": "manual",
+          "uid": "ln-23",
+          "zh": "在意大利，人们常像喝一小杯浓缩液一样快速享用意式浓缩咖啡；而斯堪的纳维亚的咖啡文化更强调花时间与他人一起慢慢喝。"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "In"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Ethiopia"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "which"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "is"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "often"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "of"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "coffee"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "they"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "take"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "their"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "coffee"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "culture"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "very"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "drinking"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "coffee"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "can"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "last"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "several"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "hours"
+              },
+              {
+                "blank": false,
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "In Ethiopia, which is often considered the birthplace of coffee, they take their coffee culture very seriously, and drinking coffee can last several hours.",
+          "end_ms": 31220,
+          "expected_words": [
+            "considered",
+            "birthplace",
+            "seriously"
+          ],
+          "idx": 2,
+          "last_attempt": null,
+          "start_ms": 21070,
+          "timing_source": "manual",
+          "uid": "ln-24",
+          "zh": "在常被视为咖啡发源地的埃塞俄比亚，人们对咖啡文化非常重视，喝咖啡的过程可以持续好几个小时。"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "Freshly"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "roasted"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "beans"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "are"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "ground"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "by"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "hand"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "then"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "brewed"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "in"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "a"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "special"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "clay"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "pot"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "before"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "being"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "served"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "in"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "small"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "cups"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "enjoyed"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "in"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "three"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "rounds"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "each"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "round"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "deeper"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "community"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "Freshly roasted beans are ground by hand, then brewed in a special clay pot before being served in small cups and enjoyed in three rounds, each round symbolising deeper community connection and blessing.",
+          "end_ms": 45320,
+          "expected_words": [
+            "symbolising",
+            "connection",
+            "blessing"
+          ],
+          "idx": 3,
+          "last_attempt": null,
+          "start_ms": 32290,
+          "timing_source": "manual",
+          "uid": "ln-25",
+          "zh": "新鲜烘焙的咖啡豆先手工研磨，再用特殊的陶壶煮制，最后倒入小杯中，分三轮享用，每一轮都象征着更深的社群联结与祝福。"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "The"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "way"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "drink"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "coffee"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "is"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "rooted"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "in"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "but"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "it's"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "also"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "The way people drink coffee is rooted in tradition, but it's also changing.",
+          "end_ms": 51280,
+          "expected_words": [
+            "people",
+            "tradition",
+            "changing"
+          ],
+          "idx": 4,
+          "last_attempt": null,
+          "start_ms": 46630,
+          "timing_source": "manual",
+          "uid": "ln-26",
+          "zh": "人们的喝咖啡方式根植于传统，但也在变化。"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "According"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "a"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "BBC"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "News"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "article"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "with"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "headline"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Coffee"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Price"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Surges"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Highest"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "on"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Record"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "coffee"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "is"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "world's"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "second"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "most"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "traded"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "by"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "volume"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "its"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "is"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "perhaps"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "because"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "of"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "new"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "drinking"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "cultures"
+              },
+              {
+                "blank": false,
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "According to a BBC News article with the headline Coffee Price Surges to Highest on Record, coffee is the world's second most traded commodity by volume, and its popularity is increasing, perhaps because of new drinking cultures.",
+          "end_ms": 67460,
+          "expected_words": [
+            "commodity",
+            "popularity",
+            "increasing"
+          ],
+          "idx": 5,
+          "last_attempt": null,
+          "start_ms": 52150,
+          "timing_source": "manual",
+          "uid": "ln-27",
+          "zh": "BBC News 一篇标题为《咖啡价格飙升至历史新高》的文章指出，按交易量计算，咖啡是全球第二大交易商品，其受欢迎程度仍在上升，或许正是因为新的饮用文化。"
+        }
+      ],
+      "note": "",
+      "start_ms": 5520,
+      "timing_note": "AI对齐 faster-whisper base.en 2026-11-13",
+      "words": [
+        {
+          "end_ms": 6240,
+          "idx": 0,
+          "source": "whisper",
+          "start_ms": 5520,
+          "word": "Coffee"
+        },
+        {
+          "end_ms": 6640,
+          "idx": 1,
+          "source": "whisper",
+          "start_ms": 6240,
+          "word": "is"
+        },
+        {
+          "end_ms": 6840,
+          "idx": 2,
+          "source": "whisper",
+          "start_ms": 6640,
+          "word": "one"
+        },
+        {
+          "end_ms": 7000,
+          "idx": 3,
+          "source": "whisper",
+          "start_ms": 6840,
+          "word": "of"
+        },
+        {
+          "end_ms": 7120,
+          "idx": 4,
+          "source": "whisper",
+          "start_ms": 7000,
+          "word": "the"
+        },
+        {
+          "end_ms": 7320,
+          "idx": 5,
+          "source": "whisper",
+          "start_ms": 7120,
+          "word": "most"
+        },
+        {
+          "end_ms": 7900,
+          "idx": 6,
+          "source": "whisper",
+          "start_ms": 7320,
+          "word": "popular"
+        },
+        {
+          "end_ms": 8200,
+          "idx": 7,
+          "source": "whisper",
+          "start_ms": 7900,
+          "word": "drinks"
+        },
+        {
+          "end_ms": 8420,
+          "idx": 8,
+          "source": "whisper",
+          "start_ms": 8200,
+          "word": "in"
+        },
+        {
+          "end_ms": 8520,
+          "idx": 9,
+          "source": "whisper",
+          "start_ms": 8420,
+          "word": "the"
+        },
+        {
+          "end_ms": 8860,
+          "idx": 10,
+          "source": "whisper",
+          "start_ms": 8520,
+          "word": "world"
+        },
+        {
+          "end_ms": 9740,
+          "idx": 11,
+          "source": "whisper",
+          "start_ms": 9680,
+          "word": "In"
+        },
+        {
+          "end_ms": 10160,
+          "idx": 12,
+          "source": "whisper",
+          "start_ms": 9740,
+          "word": "Italy"
+        },
+        {
+          "end_ms": 10920,
+          "idx": 13,
+          "source": "whisper",
+          "start_ms": 10640,
+          "word": "espresso"
+        },
+        {
+          "end_ms": 11380,
+          "idx": 14,
+          "source": "whisper",
+          "start_ms": 10920,
+          "word": "is"
+        },
+        {
+          "end_ms": 11700,
+          "idx": 15,
+          "source": "whisper",
+          "start_ms": 11380,
+          "word": "often"
+        },
+        {
+          "end_ms": 12120,
+          "idx": 16,
+          "source": "whisper",
+          "start_ms": 11700,
+          "word": "enjoyed"
+        },
+        {
+          "end_ms": 12460,
+          "idx": 17,
+          "source": "whisper",
+          "start_ms": 12120,
+          "word": "quickly"
+        },
+        {
+          "end_ms": 13140,
+          "idx": 18,
+          "source": "whisper",
+          "start_ms": 12980,
+          "word": "like"
+        },
+        {
+          "end_ms": 13260,
+          "idx": 19,
+          "source": "whisper",
+          "start_ms": 13140,
+          "word": "a"
+        },
+        {
+          "end_ms": 13460,
+          "idx": 20,
+          "source": "whisper",
+          "start_ms": 13260,
+          "word": "shot"
+        },
+        {
+          "end_ms": 14480,
+          "idx": 21,
+          "source": "whisper",
+          "start_ms": 14100,
+          "word": "whereas"
+        },
+        {
+          "end_ms": 15000,
+          "idx": 22,
+          "source": "whisper",
+          "start_ms": 14480,
+          "word": "Scandinavian"
+        },
+        {
+          "end_ms": 15520,
+          "idx": 23,
+          "source": "whisper",
+          "start_ms": 15000,
+          "word": "coffee"
+        },
+        {
+          "end_ms": 16120,
+          "idx": 24,
+          "source": "whisper",
+          "start_ms": 15520,
+          "word": "culture"
+        },
+        {
+          "end_ms": 16400,
+          "idx": 25,
+          "source": "whisper",
+          "start_ms": 16120,
+          "word": "places"
+        },
+        {
+          "end_ms": 16860,
+          "idx": 26,
+          "source": "whisper",
+          "start_ms": 16400,
+          "word": "more"
+        },
+        {
+          "end_ms": 17240,
+          "idx": 27,
+          "source": "whisper",
+          "start_ms": 16860,
+          "word": "emphasis"
+        },
+        {
+          "end_ms": 17840,
+          "idx": 28,
+          "source": "whisper",
+          "start_ms": 17240,
+          "word": "on"
+        },
+        {
+          "end_ms": 18200,
+          "idx": 29,
+          "source": "whisper",
+          "start_ms": 17840,
+          "word": "taking"
+        },
+        {
+          "end_ms": 18540,
+          "idx": 30,
+          "source": "whisper",
+          "start_ms": 18200,
+          "word": "time"
+        },
+        {
+          "end_ms": 18860,
+          "idx": 31,
+          "source": "whisper",
+          "start_ms": 18540,
+          "word": "to"
+        },
+        {
+          "end_ms": 19220,
+          "idx": 32,
+          "source": "whisper",
+          "start_ms": 18860,
+          "word": "enjoy"
+        },
+        {
+          "end_ms": 19580,
+          "idx": 33,
+          "source": "whisper",
+          "start_ms": 19220,
+          "word": "coffee"
+        },
+        {
+          "end_ms": 20020,
+          "idx": 34,
+          "source": "whisper",
+          "start_ms": 19580,
+          "word": "socially"
+        },
+        {
+          "end_ms": 21220,
+          "idx": 35,
+          "source": "whisper",
+          "start_ms": 21100,
+          "word": "In"
+        },
+        {
+          "end_ms": 21600,
+          "idx": 36,
+          "source": "whisper",
+          "start_ms": 21220,
+          "word": "Ethiopia"
+        },
+        {
+          "end_ms": 22540,
+          "idx": 37,
+          "source": "whisper",
+          "start_ms": 22340,
+          "word": "which"
+        },
+        {
+          "end_ms": 22720,
+          "idx": 38,
+          "source": "whisper",
+          "start_ms": 22540,
+          "word": "is"
+        },
+        {
+          "end_ms": 23080,
+          "idx": 39,
+          "source": "whisper",
+          "start_ms": 22720,
+          "word": "often"
+        },
+        {
+          "end_ms": 23600,
+          "idx": 40,
+          "source": "whisper",
+          "start_ms": 23080,
+          "word": "considered"
+        },
+        {
+          "end_ms": 23960,
+          "idx": 41,
+          "source": "whisper",
+          "start_ms": 23600,
+          "word": "the"
+        },
+        {
+          "end_ms": 24260,
+          "idx": 42,
+          "source": "whisper",
+          "start_ms": 23960,
+          "word": "birthplace"
+        },
+        {
+          "end_ms": 24760,
+          "idx": 43,
+          "source": "whisper",
+          "start_ms": 24260,
+          "word": "of"
+        },
+        {
+          "end_ms": 25060,
+          "idx": 44,
+          "source": "whisper",
+          "start_ms": 24760,
+          "word": "coffee"
+        },
+        {
+          "end_ms": 25700,
+          "idx": 45,
+          "source": "whisper",
+          "start_ms": 25540,
+          "word": "they"
+        },
+        {
+          "end_ms": 25940,
+          "idx": 46,
+          "source": "whisper",
+          "start_ms": 25700,
+          "word": "take"
+        },
+        {
+          "end_ms": 26180,
+          "idx": 47,
+          "source": "whisper",
+          "start_ms": 25940,
+          "word": "their"
+        },
+        {
+          "end_ms": 26580,
+          "idx": 48,
+          "source": "whisper",
+          "start_ms": 26180,
+          "word": "coffee"
+        },
+        {
+          "end_ms": 26980,
+          "idx": 49,
+          "source": "whisper",
+          "start_ms": 26580,
+          "word": "culture"
+        },
+        {
+          "end_ms": 27240,
+          "idx": 50,
+          "source": "whisper",
+          "start_ms": 26980,
+          "word": "very"
+        },
+        {
+          "end_ms": 27980,
+          "idx": 51,
+          "source": "whisper",
+          "start_ms": 27240,
+          "word": "seriously"
+        },
+        {
+          "end_ms": 28700,
+          "idx": 52,
+          "source": "whisper",
+          "start_ms": 28600,
+          "word": "and"
+        },
+        {
+          "end_ms": 28960,
+          "idx": 53,
+          "source": "whisper",
+          "start_ms": 28700,
+          "word": "drinking"
+        },
+        {
+          "end_ms": 29420,
+          "idx": 54,
+          "source": "whisper",
+          "start_ms": 28960,
+          "word": "coffee"
+        },
+        {
+          "end_ms": 29800,
+          "idx": 55,
+          "source": "whisper",
+          "start_ms": 29420,
+          "word": "can"
+        },
+        {
+          "end_ms": 29980,
+          "idx": 56,
+          "source": "whisper",
+          "start_ms": 29800,
+          "word": "last"
+        },
+        {
+          "end_ms": 30640,
+          "idx": 57,
+          "source": "whisper",
+          "start_ms": 29980,
+          "word": "several"
+        },
+        {
+          "end_ms": 31120,
+          "idx": 58,
+          "source": "whisper",
+          "start_ms": 30640,
+          "word": "hours"
+        },
+        {
+          "end_ms": 32920,
+          "idx": 59,
+          "source": "whisper",
+          "start_ms": 32320,
+          "word": "Freshly"
+        },
+        {
+          "end_ms": 33160,
+          "idx": 60,
+          "source": "whisper",
+          "start_ms": 32920,
+          "word": "roasted"
+        },
+        {
+          "end_ms": 33520,
+          "idx": 61,
+          "source": "whisper",
+          "start_ms": 33160,
+          "word": "beans"
+        },
+        {
+          "end_ms": 33940,
+          "idx": 62,
+          "source": "whisper",
+          "start_ms": 33520,
+          "word": "are"
+        },
+        {
+          "end_ms": 34220,
+          "idx": 63,
+          "source": "whisper",
+          "start_ms": 33940,
+          "word": "ground"
+        },
+        {
+          "end_ms": 34480,
+          "idx": 64,
+          "source": "whisper",
+          "start_ms": 34220,
+          "word": "by"
+        },
+        {
+          "end_ms": 34720,
+          "idx": 65,
+          "source": "whisper",
+          "start_ms": 34480,
+          "word": "hand"
+        },
+        {
+          "end_ms": 35520,
+          "idx": 66,
+          "source": "whisper",
+          "start_ms": 35320,
+          "word": "then"
+        },
+        {
+          "end_ms": 35780,
+          "idx": 67,
+          "source": "whisper",
+          "start_ms": 35520,
+          "word": "brewed"
+        },
+        {
+          "end_ms": 36100,
+          "idx": 68,
+          "source": "whisper",
+          "start_ms": 35780,
+          "word": "in"
+        },
+        {
+          "end_ms": 36180,
+          "idx": 69,
+          "source": "whisper",
+          "start_ms": 36100,
+          "word": "a"
+        },
+        {
+          "end_ms": 36460,
+          "idx": 70,
+          "source": "whisper",
+          "start_ms": 36180,
+          "word": "special"
+        },
+        {
+          "end_ms": 36760,
+          "idx": 71,
+          "source": "whisper",
+          "start_ms": 36460,
+          "word": "clay"
+        },
+        {
+          "end_ms": 37020,
+          "idx": 72,
+          "source": "whisper",
+          "start_ms": 36760,
+          "word": "pot"
+        },
+        {
+          "end_ms": 37400,
+          "idx": 73,
+          "source": "whisper",
+          "start_ms": 37020,
+          "word": "before"
+        },
+        {
+          "end_ms": 37800,
+          "idx": 74,
+          "source": "whisper",
+          "start_ms": 37400,
+          "word": "being"
+        },
+        {
+          "end_ms": 38200,
+          "idx": 75,
+          "source": "whisper",
+          "start_ms": 37800,
+          "word": "served"
+        },
+        {
+          "end_ms": 38540,
+          "idx": 76,
+          "source": "whisper",
+          "start_ms": 38200,
+          "word": "in"
+        },
+        {
+          "end_ms": 38820,
+          "idx": 77,
+          "source": "whisper",
+          "start_ms": 38540,
+          "word": "small"
+        },
+        {
+          "end_ms": 39120,
+          "idx": 78,
+          "source": "whisper",
+          "start_ms": 38820,
+          "word": "cups"
+        },
+        {
+          "end_ms": 39500,
+          "idx": 79,
+          "source": "whisper",
+          "start_ms": 39120,
+          "word": "and"
+        },
+        {
+          "end_ms": 39880,
+          "idx": 80,
+          "source": "whisper",
+          "start_ms": 39500,
+          "word": "enjoyed"
+        },
+        {
+          "end_ms": 40140,
+          "idx": 81,
+          "source": "whisper",
+          "start_ms": 39880,
+          "word": "in"
+        },
+        {
+          "end_ms": 40380,
+          "idx": 82,
+          "source": "whisper",
+          "start_ms": 40140,
+          "word": "three"
+        },
+        {
+          "end_ms": 40720,
+          "idx": 83,
+          "source": "whisper",
+          "start_ms": 40380,
+          "word": "rounds"
+        },
+        {
+          "end_ms": 41920,
+          "idx": 84,
+          "source": "whisper",
+          "start_ms": 41240,
+          "word": "each"
+        },
+        {
+          "end_ms": 42240,
+          "idx": 85,
+          "source": "whisper",
+          "start_ms": 41920,
+          "word": "round"
+        },
+        {
+          "end_ms": 43000,
+          "idx": 86,
+          "source": "whisper",
+          "start_ms": 42240,
+          "word": "symbolising"
+        },
+        {
+          "end_ms": 43280,
+          "idx": 87,
+          "source": "whisper",
+          "start_ms": 43000,
+          "word": "deeper"
+        },
+        {
+          "end_ms": 43780,
+          "idx": 88,
+          "source": "whisper",
+          "start_ms": 43280,
+          "word": "community"
+        },
+        {
+          "end_ms": 44260,
+          "idx": 89,
+          "source": "whisper",
+          "start_ms": 43780,
+          "word": "connection"
+        },
+        {
+          "end_ms": 44900,
+          "idx": 90,
+          "source": "whisper",
+          "start_ms": 44560,
+          "word": "and"
+        },
+        {
+          "end_ms": 45220,
+          "idx": 91,
+          "source": "whisper",
+          "start_ms": 44900,
+          "word": "blessing"
+        },
+        {
+          "end_ms": 46800,
+          "idx": 92,
+          "source": "whisper",
+          "start_ms": 46660,
+          "word": "The"
+        },
+        {
+          "end_ms": 46940,
+          "idx": 93,
+          "source": "whisper",
+          "start_ms": 46800,
+          "word": "way"
+        },
+        {
+          "end_ms": 47220,
+          "idx": 94,
+          "source": "whisper",
+          "start_ms": 46940,
+          "word": "people"
+        },
+        {
+          "end_ms": 47520,
+          "idx": 95,
+          "source": "whisper",
+          "start_ms": 47220,
+          "word": "drink"
+        },
+        {
+          "end_ms": 47920,
+          "idx": 96,
+          "source": "whisper",
+          "start_ms": 47520,
+          "word": "coffee"
+        },
+        {
+          "end_ms": 48280,
+          "idx": 97,
+          "source": "whisper",
+          "start_ms": 47920,
+          "word": "is"
+        },
+        {
+          "end_ms": 48520,
+          "idx": 98,
+          "source": "whisper",
+          "start_ms": 48280,
+          "word": "rooted"
+        },
+        {
+          "end_ms": 49000,
+          "idx": 99,
+          "source": "whisper",
+          "start_ms": 48520,
+          "word": "in"
+        },
+        {
+          "end_ms": 49180,
+          "idx": 100,
+          "source": "whisper",
+          "start_ms": 49000,
+          "word": "tradition"
+        },
+        {
+          "end_ms": 50240,
+          "idx": 101,
+          "source": "whisper",
+          "start_ms": 50000,
+          "word": "but"
+        },
+        {
+          "end_ms": 50440,
+          "idx": 102,
+          "source": "whisper",
+          "start_ms": 50240,
+          "word": "it's"
+        },
+        {
+          "end_ms": 50800,
+          "idx": 103,
+          "source": "whisper",
+          "start_ms": 50440,
+          "word": "also"
+        },
+        {
+          "end_ms": 51180,
+          "idx": 104,
+          "source": "whisper",
+          "start_ms": 50800,
+          "word": "changing"
+        },
+        {
+          "end_ms": 52880,
+          "idx": 105,
+          "source": "whisper",
+          "start_ms": 52180,
+          "word": "According"
+        },
+        {
+          "end_ms": 53240,
+          "idx": 106,
+          "source": "whisper",
+          "start_ms": 52880,
+          "word": "to"
+        },
+        {
+          "end_ms": 53420,
+          "idx": 107,
+          "source": "whisper",
+          "start_ms": 53240,
+          "word": "a"
+        },
+        {
+          "end_ms": 53580,
+          "idx": 108,
+          "source": "whisper",
+          "start_ms": 53420,
+          "word": "BBC"
+        },
+        {
+          "end_ms": 53960,
+          "idx": 109,
+          "source": "whisper",
+          "start_ms": 53580,
+          "word": "News"
+        },
+        {
+          "end_ms": 54420,
+          "idx": 110,
+          "source": "whisper",
+          "start_ms": 53960,
+          "word": "article"
+        },
+        {
+          "end_ms": 54700,
+          "idx": 111,
+          "source": "whisper",
+          "start_ms": 54420,
+          "word": "with"
+        },
+        {
+          "end_ms": 54820,
+          "idx": 112,
+          "source": "whisper",
+          "start_ms": 54700,
+          "word": "the"
+        },
+        {
+          "end_ms": 55200,
+          "idx": 113,
+          "source": "whisper",
+          "start_ms": 54820,
+          "word": "headline"
+        },
+        {
+          "end_ms": 55760,
+          "idx": 114,
+          "source": "whisper",
+          "start_ms": 55580,
+          "word": "Coffee"
+        },
+        {
+          "end_ms": 56180,
+          "idx": 115,
+          "source": "whisper",
+          "start_ms": 55760,
+          "word": "Price"
+        },
+        {
+          "end_ms": 56660,
+          "idx": 116,
+          "source": "whisper",
+          "start_ms": 56180,
+          "word": "Surges"
+        },
+        {
+          "end_ms": 57100,
+          "idx": 117,
+          "source": "whisper",
+          "start_ms": 56660,
+          "word": "to"
+        },
+        {
+          "end_ms": 57400,
+          "idx": 118,
+          "source": "whisper",
+          "start_ms": 57100,
+          "word": "Highest"
+        },
+        {
+          "end_ms": 57760,
+          "idx": 119,
+          "source": "whisper",
+          "start_ms": 57400,
+          "word": "on"
+        },
+        {
+          "end_ms": 58080,
+          "idx": 120,
+          "source": "whisper",
+          "start_ms": 57760,
+          "word": "Record"
+        },
+        {
+          "end_ms": 58960,
+          "idx": 121,
+          "source": "whisper",
+          "start_ms": 58740,
+          "word": "coffee"
+        },
+        {
+          "end_ms": 59300,
+          "idx": 122,
+          "source": "whisper",
+          "start_ms": 58960,
+          "word": "is"
+        },
+        {
+          "end_ms": 59420,
+          "idx": 123,
+          "source": "whisper",
+          "start_ms": 59300,
+          "word": "the"
+        },
+        {
+          "end_ms": 59880,
+          "idx": 124,
+          "source": "whisper",
+          "start_ms": 59420,
+          "word": "world's"
+        },
+        {
+          "end_ms": 60180,
+          "idx": 125,
+          "source": "whisper",
+          "start_ms": 59880,
+          "word": "second"
+        },
+        {
+          "end_ms": 60540,
+          "idx": 126,
+          "source": "whisper",
+          "start_ms": 60180,
+          "word": "most"
+        },
+        {
+          "end_ms": 61000,
+          "idx": 127,
+          "source": "whisper",
+          "start_ms": 60540,
+          "word": "traded"
+        },
+        {
+          "end_ms": 61380,
+          "idx": 128,
+          "source": "whisper",
+          "start_ms": 61000,
+          "word": "commodity"
+        },
+        {
+          "end_ms": 61920,
+          "idx": 129,
+          "source": "whisper",
+          "start_ms": 61380,
+          "word": "by"
+        },
+        {
+          "end_ms": 62300,
+          "idx": 130,
+          "source": "whisper",
+          "start_ms": 61920,
+          "word": "volume"
+        },
+        {
+          "end_ms": 63160,
+          "idx": 131,
+          "source": "whisper",
+          "start_ms": 62900,
+          "word": "and"
+        },
+        {
+          "end_ms": 63340,
+          "idx": 132,
+          "source": "whisper",
+          "start_ms": 63160,
+          "word": "its"
+        },
+        {
+          "end_ms": 63700,
+          "idx": 133,
+          "source": "whisper",
+          "start_ms": 63340,
+          "word": "popularity"
+        },
+        {
+          "end_ms": 64260,
+          "idx": 134,
+          "source": "whisper",
+          "start_ms": 63700,
+          "word": "is"
+        },
+        {
+          "end_ms": 64500,
+          "idx": 135,
+          "source": "whisper",
+          "start_ms": 64260,
+          "word": "increasing"
+        },
+        {
+          "end_ms": 65660,
+          "idx": 136,
+          "source": "whisper",
+          "start_ms": 65420,
+          "word": "perhaps"
+        },
+        {
+          "end_ms": 66040,
+          "idx": 137,
+          "source": "whisper",
+          "start_ms": 65660,
+          "word": "because"
+        },
+        {
+          "end_ms": 66360,
+          "idx": 138,
+          "source": "whisper",
+          "start_ms": 66040,
+          "word": "of"
+        },
+        {
+          "end_ms": 66580,
+          "idx": 139,
+          "source": "whisper",
+          "start_ms": 66360,
+          "word": "new"
+        },
+        {
+          "end_ms": 66860,
+          "idx": 140,
+          "source": "whisper",
+          "start_ms": 66580,
+          "word": "drinking"
+        },
+        {
+          "end_ms": 67360,
+          "idx": 141,
+          "source": "whisper",
+          "start_ms": 66860,
+          "word": "cultures"
+        }
+      ],
+      "zh": "咖啡是世界上最受欢迎的饮品之一。在意大利，人们常像喝一小杯浓缩液一样快速享用意式浓缩咖啡；而斯堪的纳维亚的咖啡文化更强调花时间与他人一起慢慢喝。在常被视为咖啡发源地的埃塞俄比亚，人们对咖啡文化非常重视，喝咖啡的过程可以持续好几个小时：新鲜烘焙的咖啡豆先手工研磨，再用特殊的陶壶煮制，最后倒入小杯中，分三轮享用，每一轮都象征着更深的社群联结与祝福。人们的喝咖啡方式根植于传统，但也在变化。BBC News 一篇标题为《咖啡价格飙升至历史新高》的文章指出，按交易量计算，咖啡是全球第二大交易商品，其受欢迎程度仍在上升，或许正是因为新的饮用文化。"
+    },
+    {
+      "difficult": 0,
+      "en": "Drinking coffee doesn't just give you a boost of energy. It's been known to have some health benefits too. According to BMJ, a peer-reviewed medical journal, an analysis of nearly 220 studies found that coffee drinkers may enjoy more overall health benefits, such as a lower risk of specific cancers and neurological, metabolic, and liver conditions.Some young adults are also becoming more interested in coffee with additional health benefits. Hardtank's research into Gen Z coffee trends suggests that young consumers are becoming more interested in health-conscious coffee, for those who actively care about physical, mental, and nutritional well-being. Drink Ripples also reports that 38% of consumers will pay more for drinks with added health benefits. Blends that use mushroom powder, proteins and collagen are also gaining popularity.",
+      "end_ms": 125470,
+      "id": 11,
+      "idx": 1,
+      "last_attempt": null,
+      "lines": [
+        {
+          "cloze": {
+            "blank_count": 2,
+            "tokens": [
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "coffee"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "just"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "give"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "you"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "a"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "boost"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "of"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "energy"
+              },
+              {
+                "blank": false,
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "Drinking coffee doesn't just give you a boost of energy.",
+          "end_ms": 71840,
+          "expected_words": [
+            "Drinking",
+            "doesn't"
+          ],
+          "idx": 0,
+          "last_attempt": null,
+          "start_ms": 68470,
+          "timing_source": "manual",
+          "uid": "ln-28",
+          "zh": "喝咖啡不只是提神。"
+        },
+        {
+          "cloze": {
+            "blank_count": 2,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "It's"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "been"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "have"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "some"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "health"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "too"
+              },
+              {
+                "blank": false,
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "It's been known to have some health benefits too.",
+          "end_ms": 74770,
+          "expected_words": [
+            "known",
+            "benefits"
+          ],
+          "idx": 1,
+          "last_attempt": null,
+          "start_ms": 72470,
+          "timing_source": "manual",
+          "uid": "ln-29",
+          "zh": "研究显示它也有一些健康益处。"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "BMJ"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "a"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "peer"
+              },
+              {
+                "blank": false,
+                "text": "-"
+              },
+              {
+                "blank": false,
+                "text": "reviewed"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "medical"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "journal"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "an"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "analysis"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "of"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "nearly"
+              },
+              {
+                "blank": false,
+                "text": " 220 "
+              },
+              {
+                "blank": false,
+                "text": "studies"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "found"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "that"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "coffee"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "drinkers"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "may"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "enjoy"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "more"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "overall"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "health"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "benefits"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "such"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "as"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "a"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "lower"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "risk"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "of"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "specific"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "cancers"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "metabolic"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "liver"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "According to BMJ, a peer-reviewed medical journal, an analysis of nearly 220 studies found that coffee drinkers may enjoy more overall health benefits, such as a lower risk of specific cancers and neurological, metabolic, and liver conditions.",
+          "end_ms": 93370,
+          "expected_words": [
+            "According",
+            "neurological",
+            "conditions"
+          ],
+          "idx": 2,
+          "last_attempt": null,
+          "start_ms": 75320,
+          "timing_source": "manual",
+          "uid": "ln-30",
+          "zh": "《英国医学杂志》（BMJ）一篇对近 220 项研究的分析发现，喝咖啡的人可能在整体健康上获益更多，例如某些癌症、神经系统疾病、代谢疾病和肝病的风险更低。"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "Some"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "young"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "adults"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "are"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "also"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "becoming"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "more"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "in"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "coffee"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "with"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "health"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "Some young adults are also becoming more interested in coffee with additional health benefits.",
+          "end_ms": 98230,
+          "expected_words": [
+            "interested",
+            "additional",
+            "benefits"
+          ],
+          "idx": 3,
+          "last_attempt": null,
+          "start_ms": 93240,
+          "timing_source": "manual",
+          "uid": "ln-31",
+          "zh": "一些年轻人也开始更关注具有附加健康价值的咖啡。"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "research"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "into"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Gen"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Z"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "coffee"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "trends"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "suggests"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "that"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "young"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "consumers"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "are"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "becoming"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "more"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "in"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "health"
+              },
+              {
+                "blank": false,
+                "text": "-"
+              },
+              {
+                "blank": false,
+                "text": "conscious"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "coffee"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "for"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "those"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "who"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "actively"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "care"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "about"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "physical"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "mental"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "well"
+              },
+              {
+                "blank": false,
+                "text": "-"
+              },
+              {
+                "blank": false,
+                "text": "being"
+              },
+              {
+                "blank": false,
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "Hardtank's research into Gen Z coffee trends suggests that young consumers are becoming more interested in health-conscious coffee, for those who actively care about physical, mental, and nutritional well-being.",
+          "end_ms": 111770,
+          "expected_words": [
+            "Hardtank's",
+            "interested",
+            "nutritional"
+          ],
+          "idx": 4,
+          "last_attempt": null,
+          "start_ms": 98100,
+          "timing_source": "manual",
+          "uid": "ln-32",
+          "zh": "Hardtank 针对 Z 世代咖啡趋势的研究显示，年轻消费者更关注健康型咖啡，尤其是那些主动关心身体、心理与营养状况的人。"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "Drink"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Ripples"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "also"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "that"
+              },
+              {
+                "blank": false,
+                "text": " 38% "
+              },
+              {
+                "blank": false,
+                "text": "of"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "will"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "pay"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "more"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "for"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "drinks"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "with"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "added"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "health"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "Drink Ripples also reports that 38% of consumers will pay more for drinks with added health benefits.",
+          "end_ms": 119490,
+          "expected_words": [
+            "reports",
+            "consumers",
+            "benefits"
+          ],
+          "idx": 5,
+          "last_attempt": null,
+          "start_ms": 112480,
+          "timing_source": "manual",
+          "uid": "ln-33",
+          "zh": "Drink Ripples 还报告称，38% 的消费者愿意为具有附加健康益处的饮品支付更高价格。"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "that"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "use"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "mushroom"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "powder"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "proteins"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "are"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "also"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "gaining"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "Blends that use mushroom powder, proteins and collagen are also gaining popularity.",
+          "end_ms": 125570,
+          "expected_words": [
+            "Blends",
+            "collagen",
+            "popularity"
+          ],
+          "idx": 6,
+          "last_attempt": null,
+          "start_ms": 120540,
+          "timing_source": "manual",
+          "uid": "ln-34",
+          "zh": "加入蘑菇粉、蛋白质和胶原蛋白的咖啡也正变得越来越流行。"
+        }
+      ],
+      "note": "",
+      "start_ms": 68500,
+      "timing_note": "AI对齐 faster-whisper base.en 2026-11-13",
+      "words": [
+        {
+          "end_ms": 69020,
+          "idx": 0,
+          "source": "whisper",
+          "start_ms": 68500,
+          "word": "Drinking"
+        },
+        {
+          "end_ms": 69460,
+          "idx": 1,
+          "source": "whisper",
+          "start_ms": 69020,
+          "word": "coffee"
+        },
+        {
+          "end_ms": 70000,
+          "idx": 2,
+          "source": "whisper",
+          "start_ms": 69460,
+          "word": "doesn't"
+        },
+        {
+          "end_ms": 70260,
+          "idx": 3,
+          "source": "whisper",
+          "start_ms": 70000,
+          "word": "just"
+        },
+        {
+          "end_ms": 70640,
+          "idx": 4,
+          "source": "whisper",
+          "start_ms": 70260,
+          "word": "give"
+        },
+        {
+          "end_ms": 70820,
+          "idx": 5,
+          "source": "whisper",
+          "start_ms": 70640,
+          "word": "you"
+        },
+        {
+          "end_ms": 70940,
+          "idx": 6,
+          "source": "whisper",
+          "start_ms": 70820,
+          "word": "a"
+        },
+        {
+          "end_ms": 71220,
+          "idx": 7,
+          "source": "whisper",
+          "start_ms": 70940,
+          "word": "boost"
+        },
+        {
+          "end_ms": 71480,
+          "idx": 8,
+          "source": "whisper",
+          "start_ms": 71220,
+          "word": "of"
+        },
+        {
+          "end_ms": 71740,
+          "idx": 9,
+          "source": "whisper",
+          "start_ms": 71480,
+          "word": "energy"
+        },
+        {
+          "end_ms": 72800,
+          "idx": 10,
+          "source": "whisper",
+          "start_ms": 72500,
+          "word": "It's"
+        },
+        {
+          "end_ms": 72900,
+          "idx": 11,
+          "source": "whisper",
+          "start_ms": 72800,
+          "word": "been"
+        },
+        {
+          "end_ms": 73100,
+          "idx": 12,
+          "source": "whisper",
+          "start_ms": 72900,
+          "word": "known"
+        },
+        {
+          "end_ms": 73280,
+          "idx": 13,
+          "source": "whisper",
+          "start_ms": 73100,
+          "word": "to"
+        },
+        {
+          "end_ms": 73420,
+          "idx": 14,
+          "source": "whisper",
+          "start_ms": 73280,
+          "word": "have"
+        },
+        {
+          "end_ms": 73600,
+          "idx": 15,
+          "source": "whisper",
+          "start_ms": 73420,
+          "word": "some"
+        },
+        {
+          "end_ms": 73950,
+          "idx": 16,
+          "source": "whisper",
+          "start_ms": 73600,
+          "word": "health"
+        },
+        {
+          "end_ms": 74210,
+          "idx": 17,
+          "source": "whisper",
+          "start_ms": 73950,
+          "word": "benefits"
+        },
+        {
+          "end_ms": 74670,
+          "idx": 18,
+          "source": "whisper",
+          "start_ms": 74210,
+          "word": "too"
+        },
+        {
+          "end_ms": 75670,
+          "idx": 19,
+          "source": "whisper",
+          "start_ms": 75350,
+          "word": "According"
+        },
+        {
+          "end_ms": 75890,
+          "idx": 20,
+          "source": "whisper",
+          "start_ms": 75670,
+          "word": "to"
+        },
+        {
+          "end_ms": 76350,
+          "idx": 21,
+          "source": "whisper",
+          "start_ms": 75890,
+          "word": "BMJ"
+        },
+        {
+          "end_ms": 76810,
+          "idx": 22,
+          "source": "whisper",
+          "start_ms": 76750,
+          "word": "a"
+        },
+        {
+          "end_ms": 77290,
+          "idx": 23,
+          "source": "whisper",
+          "start_ms": 76810,
+          "word": "peer-reviewed"
+        },
+        {
+          "end_ms": 77550,
+          "idx": 24,
+          "source": "whisper",
+          "start_ms": 77290,
+          "word": "medical"
+        },
+        {
+          "end_ms": 78170,
+          "idx": 25,
+          "source": "whisper",
+          "start_ms": 77550,
+          "word": "journal"
+        },
+        {
+          "end_ms": 78870,
+          "idx": 26,
+          "source": "whisper",
+          "start_ms": 78810,
+          "word": "an"
+        },
+        {
+          "end_ms": 79250,
+          "idx": 27,
+          "source": "whisper",
+          "start_ms": 78870,
+          "word": "analysis"
+        },
+        {
+          "end_ms": 79650,
+          "idx": 28,
+          "source": "whisper",
+          "start_ms": 79250,
+          "word": "of"
+        },
+        {
+          "end_ms": 79870,
+          "idx": 29,
+          "source": "whisper",
+          "start_ms": 79650,
+          "word": "nearly"
+        },
+        {
+          "end_ms": 80270,
+          "idx": 30,
+          "source": "whisper",
+          "start_ms": 79870,
+          "word": "220"
+        },
+        {
+          "end_ms": 81490,
+          "idx": 31,
+          "source": "whisper",
+          "start_ms": 80270,
+          "word": "studies"
+        },
+        {
+          "end_ms": 82010,
+          "idx": 32,
+          "source": "whisper",
+          "start_ms": 81490,
+          "word": "found"
+        },
+        {
+          "end_ms": 82230,
+          "idx": 33,
+          "source": "whisper",
+          "start_ms": 82010,
+          "word": "that"
+        },
+        {
+          "end_ms": 82470,
+          "idx": 34,
+          "source": "whisper",
+          "start_ms": 82230,
+          "word": "coffee"
+        },
+        {
+          "end_ms": 82790,
+          "idx": 35,
+          "source": "whisper",
+          "start_ms": 82470,
+          "word": "drinkers"
+        },
+        {
+          "end_ms": 83330,
+          "idx": 36,
+          "source": "whisper",
+          "start_ms": 82790,
+          "word": "may"
+        },
+        {
+          "end_ms": 83790,
+          "idx": 37,
+          "source": "whisper",
+          "start_ms": 83330,
+          "word": "enjoy"
+        },
+        {
+          "end_ms": 84070,
+          "idx": 38,
+          "source": "whisper",
+          "start_ms": 83790,
+          "word": "more"
+        },
+        {
+          "end_ms": 84570,
+          "idx": 39,
+          "source": "whisper",
+          "start_ms": 84070,
+          "word": "overall"
+        },
+        {
+          "end_ms": 84890,
+          "idx": 40,
+          "source": "whisper",
+          "start_ms": 84570,
+          "word": "health"
+        },
+        {
+          "end_ms": 85210,
+          "idx": 41,
+          "source": "whisper",
+          "start_ms": 84890,
+          "word": "benefits"
+        },
+        {
+          "end_ms": 86190,
+          "idx": 42,
+          "source": "whisper",
+          "start_ms": 85930,
+          "word": "such"
+        },
+        {
+          "end_ms": 86630,
+          "idx": 43,
+          "source": "whisper",
+          "start_ms": 86190,
+          "word": "as"
+        },
+        {
+          "end_ms": 86850,
+          "idx": 44,
+          "source": "whisper",
+          "start_ms": 86630,
+          "word": "a"
+        },
+        {
+          "end_ms": 87110,
+          "idx": 45,
+          "source": "whisper",
+          "start_ms": 86850,
+          "word": "lower"
+        },
+        {
+          "end_ms": 87450,
+          "idx": 46,
+          "source": "whisper",
+          "start_ms": 87110,
+          "word": "risk"
+        },
+        {
+          "end_ms": 87570,
+          "idx": 47,
+          "source": "whisper",
+          "start_ms": 87450,
+          "word": "of"
+        },
+        {
+          "end_ms": 87990,
+          "idx": 48,
+          "source": "whisper",
+          "start_ms": 87570,
+          "word": "specific"
+        },
+        {
+          "end_ms": 88510,
+          "idx": 49,
+          "source": "whisper",
+          "start_ms": 87990,
+          "word": "cancers"
+        },
+        {
+          "end_ms": 89190,
+          "idx": 50,
+          "source": "whisper",
+          "start_ms": 88510,
+          "word": "and"
+        },
+        {
+          "end_ms": 89630,
+          "idx": 51,
+          "source": "whisper",
+          "start_ms": 89190,
+          "word": "neurological"
+        },
+        {
+          "end_ms": 90690,
+          "idx": 52,
+          "source": "whisper",
+          "start_ms": 90310,
+          "word": "metabolic"
+        },
+        {
+          "end_ms": 91330,
+          "idx": 53,
+          "source": "whisper",
+          "start_ms": 90690,
+          "word": "and"
+        },
+        {
+          "end_ms": 91530,
+          "idx": 54,
+          "source": "whisper",
+          "start_ms": 91330,
+          "word": "liver"
+        },
+        {
+          "end_ms": 93270,
+          "idx": 55,
+          "source": "whisper",
+          "start_ms": 91530,
+          "word": "conditions.Some"
+        },
+        {
+          "end_ms": 93470,
+          "idx": 56,
+          "source": "whisper",
+          "start_ms": 93270,
+          "word": "young"
+        },
+        {
+          "end_ms": 93790,
+          "idx": 57,
+          "source": "whisper",
+          "start_ms": 93470,
+          "word": "adults"
+        },
+        {
+          "end_ms": 94210,
+          "idx": 58,
+          "source": "whisper",
+          "start_ms": 93790,
+          "word": "are"
+        },
+        {
+          "end_ms": 94630,
+          "idx": 59,
+          "source": "whisper",
+          "start_ms": 94210,
+          "word": "also"
+        },
+        {
+          "end_ms": 94970,
+          "idx": 60,
+          "source": "whisper",
+          "start_ms": 94630,
+          "word": "becoming"
+        },
+        {
+          "end_ms": 95330,
+          "idx": 61,
+          "source": "whisper",
+          "start_ms": 94970,
+          "word": "more"
+        },
+        {
+          "end_ms": 95710,
+          "idx": 62,
+          "source": "whisper",
+          "start_ms": 95330,
+          "word": "interested"
+        },
+        {
+          "end_ms": 96230,
+          "idx": 63,
+          "source": "whisper",
+          "start_ms": 95710,
+          "word": "in"
+        },
+        {
+          "end_ms": 96490,
+          "idx": 64,
+          "source": "whisper",
+          "start_ms": 96230,
+          "word": "coffee"
+        },
+        {
+          "end_ms": 96810,
+          "idx": 65,
+          "source": "whisper",
+          "start_ms": 96490,
+          "word": "with"
+        },
+        {
+          "end_ms": 97130,
+          "idx": 66,
+          "source": "whisper",
+          "start_ms": 96810,
+          "word": "additional"
+        },
+        {
+          "end_ms": 97670,
+          "idx": 67,
+          "source": "whisper",
+          "start_ms": 97130,
+          "word": "health"
+        },
+        {
+          "end_ms": 98130,
+          "idx": 68,
+          "source": "whisper",
+          "start_ms": 97670,
+          "word": "benefits"
+        },
+        {
+          "end_ms": 99810,
+          "idx": 69,
+          "source": "interpolated",
+          "start_ms": 98130,
+          "word": "Hardtank's"
+        },
+        {
+          "end_ms": 100250,
+          "idx": 70,
+          "source": "whisper",
+          "start_ms": 99810,
+          "word": "research"
+        },
+        {
+          "end_ms": 100670,
+          "idx": 71,
+          "source": "whisper",
+          "start_ms": 100250,
+          "word": "into"
+        },
+        {
+          "end_ms": 100990,
+          "idx": 72,
+          "source": "whisper",
+          "start_ms": 100670,
+          "word": "Gen"
+        },
+        {
+          "end_ms": 101210,
+          "idx": 73,
+          "source": "whisper",
+          "start_ms": 100990,
+          "word": "Z"
+        },
+        {
+          "end_ms": 101470,
+          "idx": 74,
+          "source": "whisper",
+          "start_ms": 101210,
+          "word": "coffee"
+        },
+        {
+          "end_ms": 101970,
+          "idx": 75,
+          "source": "whisper",
+          "start_ms": 101470,
+          "word": "trends"
+        },
+        {
+          "end_ms": 102510,
+          "idx": 76,
+          "source": "whisper",
+          "start_ms": 101970,
+          "word": "suggests"
+        },
+        {
+          "end_ms": 102910,
+          "idx": 77,
+          "source": "whisper",
+          "start_ms": 102510,
+          "word": "that"
+        },
+        {
+          "end_ms": 103070,
+          "idx": 78,
+          "source": "whisper",
+          "start_ms": 102910,
+          "word": "young"
+        },
+        {
+          "end_ms": 103710,
+          "idx": 79,
+          "source": "whisper",
+          "start_ms": 103070,
+          "word": "consumers"
+        },
+        {
+          "end_ms": 103970,
+          "idx": 80,
+          "source": "whisper",
+          "start_ms": 103710,
+          "word": "are"
+        },
+        {
+          "end_ms": 104210,
+          "idx": 81,
+          "source": "whisper",
+          "start_ms": 103970,
+          "word": "becoming"
+        },
+        {
+          "end_ms": 104610,
+          "idx": 82,
+          "source": "whisper",
+          "start_ms": 104210,
+          "word": "more"
+        },
+        {
+          "end_ms": 105050,
+          "idx": 83,
+          "source": "whisper",
+          "start_ms": 104610,
+          "word": "interested"
+        },
+        {
+          "end_ms": 105510,
+          "idx": 84,
+          "source": "whisper",
+          "start_ms": 105050,
+          "word": "in"
+        },
+        {
+          "end_ms": 106110,
+          "idx": 85,
+          "source": "whisper",
+          "start_ms": 105510,
+          "word": "health-conscious"
+        },
+        {
+          "end_ms": 106650,
+          "idx": 86,
+          "source": "whisper",
+          "start_ms": 106110,
+          "word": "coffee"
+        },
+        {
+          "end_ms": 107350,
+          "idx": 87,
+          "source": "whisper",
+          "start_ms": 107170,
+          "word": "for"
+        },
+        {
+          "end_ms": 107590,
+          "idx": 88,
+          "source": "whisper",
+          "start_ms": 107350,
+          "word": "those"
+        },
+        {
+          "end_ms": 107770,
+          "idx": 89,
+          "source": "whisper",
+          "start_ms": 107590,
+          "word": "who"
+        },
+        {
+          "end_ms": 108170,
+          "idx": 90,
+          "source": "whisper",
+          "start_ms": 107770,
+          "word": "actively"
+        },
+        {
+          "end_ms": 108630,
+          "idx": 91,
+          "source": "whisper",
+          "start_ms": 108170,
+          "word": "care"
+        },
+        {
+          "end_ms": 108970,
+          "idx": 92,
+          "source": "whisper",
+          "start_ms": 108630,
+          "word": "about"
+        },
+        {
+          "end_ms": 109330,
+          "idx": 93,
+          "source": "whisper",
+          "start_ms": 108970,
+          "word": "physical"
+        },
+        {
+          "end_ms": 109990,
+          "idx": 94,
+          "source": "whisper",
+          "start_ms": 109790,
+          "word": "mental"
+        },
+        {
+          "end_ms": 110530,
+          "idx": 95,
+          "source": "whisper",
+          "start_ms": 109990,
+          "word": "and"
+        },
+        {
+          "end_ms": 110910,
+          "idx": 96,
+          "source": "whisper",
+          "start_ms": 110530,
+          "word": "nutritional"
+        },
+        {
+          "end_ms": 111670,
+          "idx": 97,
+          "source": "whisper",
+          "start_ms": 110910,
+          "word": "well-being"
+        },
+        {
+          "end_ms": 112650,
+          "idx": 98,
+          "source": "whisper",
+          "start_ms": 112510,
+          "word": "Drink"
+        },
+        {
+          "end_ms": 113110,
+          "idx": 99,
+          "source": "whisper",
+          "start_ms": 112650,
+          "word": "Ripples"
+        },
+        {
+          "end_ms": 113850,
+          "idx": 100,
+          "source": "whisper",
+          "start_ms": 113110,
+          "word": "also"
+        },
+        {
+          "end_ms": 114190,
+          "idx": 101,
+          "source": "whisper",
+          "start_ms": 113850,
+          "word": "reports"
+        },
+        {
+          "end_ms": 114710,
+          "idx": 102,
+          "source": "whisper",
+          "start_ms": 114190,
+          "word": "that"
+        },
+        {
+          "end_ms": 115230,
+          "idx": 103,
+          "source": "whisper",
+          "start_ms": 114710,
+          "word": "38"
+        },
+        {
+          "end_ms": 115970,
+          "idx": 104,
+          "source": "whisper",
+          "start_ms": 115730,
+          "word": "of"
+        },
+        {
+          "end_ms": 116490,
+          "idx": 105,
+          "source": "whisper",
+          "start_ms": 115970,
+          "word": "consumers"
+        },
+        {
+          "end_ms": 116970,
+          "idx": 106,
+          "source": "whisper",
+          "start_ms": 116490,
+          "word": "will"
+        },
+        {
+          "end_ms": 117310,
+          "idx": 107,
+          "source": "whisper",
+          "start_ms": 116970,
+          "word": "pay"
+        },
+        {
+          "end_ms": 117610,
+          "idx": 108,
+          "source": "whisper",
+          "start_ms": 117310,
+          "word": "more"
+        },
+        {
+          "end_ms": 117890,
+          "idx": 109,
+          "source": "whisper",
+          "start_ms": 117610,
+          "word": "for"
+        },
+        {
+          "end_ms": 118130,
+          "idx": 110,
+          "source": "whisper",
+          "start_ms": 117890,
+          "word": "drinks"
+        },
+        {
+          "end_ms": 118470,
+          "idx": 111,
+          "source": "whisper",
+          "start_ms": 118130,
+          "word": "with"
+        },
+        {
+          "end_ms": 118770,
+          "idx": 112,
+          "source": "whisper",
+          "start_ms": 118470,
+          "word": "added"
+        },
+        {
+          "end_ms": 119070,
+          "idx": 113,
+          "source": "whisper",
+          "start_ms": 118770,
+          "word": "health"
+        },
+        {
+          "end_ms": 119390,
+          "idx": 114,
+          "source": "whisper",
+          "start_ms": 119070,
+          "word": "benefits"
+        },
+        {
+          "end_ms": 120870,
+          "idx": 115,
+          "source": "whisper",
+          "start_ms": 120570,
+          "word": "Blends"
+        },
+        {
+          "end_ms": 121050,
+          "idx": 116,
+          "source": "whisper",
+          "start_ms": 120870,
+          "word": "that"
+        },
+        {
+          "end_ms": 121270,
+          "idx": 117,
+          "source": "whisper",
+          "start_ms": 121050,
+          "word": "use"
+        },
+        {
+          "end_ms": 121570,
+          "idx": 118,
+          "source": "whisper",
+          "start_ms": 121270,
+          "word": "mushroom"
+        },
+        {
+          "end_ms": 122150,
+          "idx": 119,
+          "source": "whisper",
+          "start_ms": 121570,
+          "word": "powder"
+        },
+        {
+          "end_ms": 122810,
+          "idx": 120,
+          "source": "whisper",
+          "start_ms": 122650,
+          "word": "proteins"
+        },
+        {
+          "end_ms": 123550,
+          "idx": 121,
+          "source": "whisper",
+          "start_ms": 122810,
+          "word": "and"
+        },
+        {
+          "end_ms": 123870,
+          "idx": 122,
+          "source": "whisper",
+          "start_ms": 123550,
+          "word": "collagen"
+        },
+        {
+          "end_ms": 124390,
+          "idx": 123,
+          "source": "whisper",
+          "start_ms": 123870,
+          "word": "are"
+        },
+        {
+          "end_ms": 124690,
+          "idx": 124,
+          "source": "whisper",
+          "start_ms": 124390,
+          "word": "also"
+        },
+        {
+          "end_ms": 125110,
+          "idx": 125,
+          "source": "whisper",
+          "start_ms": 124690,
+          "word": "gaining"
+        },
+        {
+          "end_ms": 125470,
+          "idx": 126,
+          "source": "whisper",
+          "start_ms": 125110,
+          "word": "popularity"
+        }
+      ],
+      "zh": "喝咖啡不只是提神。研究显示它也有一些健康益处。《英国医学杂志》（BMJ）一篇对近 220 项研究的分析发现，喝咖啡的人可能在整体健康上获益更多，例如某些癌症、神经系统疾病、代谢疾病和肝病的风险更低。一些年轻人也开始更关注具有附加健康价值的咖啡。Hardtank 针对 Z 世代咖啡趋势的研究显示，年轻消费者更关注健康型咖啡，尤其是那些主动关心身体、心理与营养状况的人。Drink Ripples 还报告称，38% 的消费者愿意为具有附加健康益处的饮品支付更高价格。加入蘑菇粉、蛋白质和胶原蛋白的咖啡也正变得越来越流行。"
+    },
+    {
+      "difficult": 0,
+      "en": "The drink also has to look the part. Pure Gusto's research into UK cafe trends highlights how customers want drinks that are more exciting. There has been a surge in using unusual ingredients with interesting flavours and creating colourful and fun aesthetics for drinks. Ingredients such as ube and black sesame are appearing in specialty drinks, while sweet and savoury combinations such as miso caramel are making traditional coffee more adventurous. These ingredients, along with toppings such as cold foam and cream, are becoming more popular.",
+      "end_ms": 163570,
+      "id": 12,
+      "idx": 2,
+      "last_attempt": null,
+      "lines": [
+        {
+          "cloze": {
+            "blank_count": 2,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "The"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "also"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "has"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "look"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "The drink also has to look the part.",
+          "end_ms": 129290,
+          "expected_words": [
+            "drink",
+            "part"
+          ],
+          "idx": 0,
+          "last_attempt": null,
+          "start_ms": 126460,
+          "timing_source": "manual",
+          "uid": "ln-35",
+          "zh": "饮品还得“有颜值”。"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "Pure"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Gusto's"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "research"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "into"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "UK"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "cafe"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "trends"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "how"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "want"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "drinks"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "that"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "are"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "more"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "Pure Gusto's research into UK cafe trends highlights how customers want drinks that are more exciting.",
+          "end_ms": 136430,
+          "expected_words": [
+            "highlights",
+            "customers",
+            "exciting"
+          ],
+          "idx": 1,
+          "last_attempt": null,
+          "start_ms": 129960,
+          "timing_source": "manual",
+          "uid": "ln-36",
+          "zh": "Pure Gusto 对英国咖啡店趋势的研究显示，顾客希望饮品更有新鲜感和惊喜感。"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "There"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "has"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "been"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "a"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "in"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "using"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "unusual"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "with"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "flavours"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "creating"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "colourful"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "fun"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "aesthetics"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "for"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "drinks"
+              },
+              {
+                "blank": false,
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "There has been a surge in using unusual ingredients with interesting flavours and creating colourful and fun aesthetics for drinks.",
+          "end_ms": 144770,
+          "expected_words": [
+            "surge",
+            "ingredients",
+            "interesting"
+          ],
+          "idx": 2,
+          "last_attempt": null,
+          "start_ms": 137320,
+          "timing_source": "manual",
+          "uid": "ln-37",
+          "zh": "使用独特原料、打造有趣风味，以及营造多彩有趣的视觉效果，正迅速增加。"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "such"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "as"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "ube"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "black"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "sesame"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "are"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "appearing"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "in"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "specialty"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "drinks"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "while"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "sweet"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "savoury"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "such"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "as"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "miso"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "caramel"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "are"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "making"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "coffee"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "more"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "adventurous"
+              },
+              {
+                "blank": false,
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "Ingredients such as ube and black sesame are appearing in specialty drinks, while sweet and savoury combinations such as miso caramel are making traditional coffee more adventurous.",
+          "end_ms": 157290,
+          "expected_words": [
+            "Ingredients",
+            "combinations",
+            "traditional"
+          ],
+          "idx": 3,
+          "last_attempt": null,
+          "start_ms": 145580,
+          "timing_source": "manual",
+          "uid": "ln-38",
+          "zh": "紫薯、黑芝麻等原料开始出现在特调饮品中；像味噌焦糖这样的甜咸组合，也让传统咖啡变得更冒险。"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "These"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "along"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "with"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "such"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "as"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "cold"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "foam"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "cream"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "are"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "more"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "popular"
+              },
+              {
+                "blank": false,
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "These ingredients, along with toppings such as cold foam and cream, are becoming more popular.",
+          "end_ms": 163670,
+          "expected_words": [
+            "ingredients",
+            "toppings",
+            "becoming"
+          ],
+          "idx": 4,
+          "last_attempt": null,
+          "start_ms": 158260,
+          "timing_source": "manual",
+          "uid": "ln-39",
+          "zh": "这些原料，加上冷萃奶盖、奶油等顶部装饰，正变得越来越受欢迎。"
+        }
+      ],
+      "note": "",
+      "start_ms": 126490,
+      "timing_note": "AI对齐 faster-whisper base.en 2026-11-13",
+      "words": [
+        {
+          "end_ms": 127230,
+          "idx": 0,
+          "source": "whisper",
+          "start_ms": 126490,
+          "word": "The"
+        },
+        {
+          "end_ms": 127450,
+          "idx": 1,
+          "source": "whisper",
+          "start_ms": 127230,
+          "word": "drink"
+        },
+        {
+          "end_ms": 127990,
+          "idx": 2,
+          "source": "whisper",
+          "start_ms": 127450,
+          "word": "also"
+        },
+        {
+          "end_ms": 128270,
+          "idx": 3,
+          "source": "whisper",
+          "start_ms": 127990,
+          "word": "has"
+        },
+        {
+          "end_ms": 128510,
+          "idx": 4,
+          "source": "whisper",
+          "start_ms": 128270,
+          "word": "to"
+        },
+        {
+          "end_ms": 128710,
+          "idx": 5,
+          "source": "whisper",
+          "start_ms": 128510,
+          "word": "look"
+        },
+        {
+          "end_ms": 128930,
+          "idx": 6,
+          "source": "whisper",
+          "start_ms": 128710,
+          "word": "the"
+        },
+        {
+          "end_ms": 129190,
+          "idx": 7,
+          "source": "whisper",
+          "start_ms": 128930,
+          "word": "part"
+        },
+        {
+          "end_ms": 130190,
+          "idx": 8,
+          "source": "whisper",
+          "start_ms": 129990,
+          "word": "Pure"
+        },
+        {
+          "end_ms": 130770,
+          "idx": 9,
+          "source": "interpolated",
+          "start_ms": 130190,
+          "word": "Gusto's"
+        },
+        {
+          "end_ms": 131130,
+          "idx": 10,
+          "source": "whisper",
+          "start_ms": 130770,
+          "word": "research"
+        },
+        {
+          "end_ms": 131590,
+          "idx": 11,
+          "source": "whisper",
+          "start_ms": 131130,
+          "word": "into"
+        },
+        {
+          "end_ms": 131970,
+          "idx": 12,
+          "source": "whisper",
+          "start_ms": 131590,
+          "word": "UK"
+        },
+        {
+          "end_ms": 132510,
+          "idx": 13,
+          "source": "interpolated",
+          "start_ms": 131970,
+          "word": "cafe"
+        },
+        {
+          "end_ms": 132850,
+          "idx": 14,
+          "source": "whisper",
+          "start_ms": 132510,
+          "word": "trends"
+        },
+        {
+          "end_ms": 133470,
+          "idx": 15,
+          "source": "whisper",
+          "start_ms": 132850,
+          "word": "highlights"
+        },
+        {
+          "end_ms": 133890,
+          "idx": 16,
+          "source": "whisper",
+          "start_ms": 133470,
+          "word": "how"
+        },
+        {
+          "end_ms": 134310,
+          "idx": 17,
+          "source": "whisper",
+          "start_ms": 133890,
+          "word": "customers"
+        },
+        {
+          "end_ms": 134830,
+          "idx": 18,
+          "source": "whisper",
+          "start_ms": 134310,
+          "word": "want"
+        },
+        {
+          "end_ms": 135190,
+          "idx": 19,
+          "source": "whisper",
+          "start_ms": 134830,
+          "word": "drinks"
+        },
+        {
+          "end_ms": 135530,
+          "idx": 20,
+          "source": "whisper",
+          "start_ms": 135190,
+          "word": "that"
+        },
+        {
+          "end_ms": 135650,
+          "idx": 21,
+          "source": "whisper",
+          "start_ms": 135530,
+          "word": "are"
+        },
+        {
+          "end_ms": 135850,
+          "idx": 22,
+          "source": "whisper",
+          "start_ms": 135650,
+          "word": "more"
+        },
+        {
+          "end_ms": 136330,
+          "idx": 23,
+          "source": "whisper",
+          "start_ms": 135850,
+          "word": "exciting"
+        },
+        {
+          "end_ms": 137510,
+          "idx": 24,
+          "source": "whisper",
+          "start_ms": 137350,
+          "word": "There"
+        },
+        {
+          "end_ms": 137630,
+          "idx": 25,
+          "source": "whisper",
+          "start_ms": 137510,
+          "word": "has"
+        },
+        {
+          "end_ms": 137810,
+          "idx": 26,
+          "source": "whisper",
+          "start_ms": 137630,
+          "word": "been"
+        },
+        {
+          "end_ms": 137930,
+          "idx": 27,
+          "source": "whisper",
+          "start_ms": 137810,
+          "word": "a"
+        },
+        {
+          "end_ms": 138370,
+          "idx": 28,
+          "source": "whisper",
+          "start_ms": 137930,
+          "word": "surge"
+        },
+        {
+          "end_ms": 138650,
+          "idx": 29,
+          "source": "whisper",
+          "start_ms": 138370,
+          "word": "in"
+        },
+        {
+          "end_ms": 138890,
+          "idx": 30,
+          "source": "whisper",
+          "start_ms": 138650,
+          "word": "using"
+        },
+        {
+          "end_ms": 139430,
+          "idx": 31,
+          "source": "whisper",
+          "start_ms": 138890,
+          "word": "unusual"
+        },
+        {
+          "end_ms": 140130,
+          "idx": 32,
+          "source": "whisper",
+          "start_ms": 139430,
+          "word": "ingredients"
+        },
+        {
+          "end_ms": 140590,
+          "idx": 33,
+          "source": "whisper",
+          "start_ms": 140130,
+          "word": "with"
+        },
+        {
+          "end_ms": 141050,
+          "idx": 34,
+          "source": "whisper",
+          "start_ms": 140590,
+          "word": "interesting"
+        },
+        {
+          "end_ms": 141530,
+          "idx": 35,
+          "source": "whisper",
+          "start_ms": 141050,
+          "word": "flavours"
+        },
+        {
+          "end_ms": 142330,
+          "idx": 36,
+          "source": "whisper",
+          "start_ms": 141530,
+          "word": "and"
+        },
+        {
+          "end_ms": 142630,
+          "idx": 37,
+          "source": "whisper",
+          "start_ms": 142330,
+          "word": "creating"
+        },
+        {
+          "end_ms": 143150,
+          "idx": 38,
+          "source": "whisper",
+          "start_ms": 142630,
+          "word": "colourful"
+        },
+        {
+          "end_ms": 143470,
+          "idx": 39,
+          "source": "whisper",
+          "start_ms": 143150,
+          "word": "and"
+        },
+        {
+          "end_ms": 143650,
+          "idx": 40,
+          "source": "whisper",
+          "start_ms": 143470,
+          "word": "fun"
+        },
+        {
+          "end_ms": 144070,
+          "idx": 41,
+          "source": "whisper",
+          "start_ms": 143650,
+          "word": "aesthetics"
+        },
+        {
+          "end_ms": 144410,
+          "idx": 42,
+          "source": "whisper",
+          "start_ms": 144070,
+          "word": "for"
+        },
+        {
+          "end_ms": 144670,
+          "idx": 43,
+          "source": "whisper",
+          "start_ms": 144410,
+          "word": "drinks"
+        },
+        {
+          "end_ms": 145890,
+          "idx": 44,
+          "source": "whisper",
+          "start_ms": 145610,
+          "word": "Ingredients"
+        },
+        {
+          "end_ms": 146610,
+          "idx": 45,
+          "source": "whisper",
+          "start_ms": 145890,
+          "word": "such"
+        },
+        {
+          "end_ms": 146870,
+          "idx": 46,
+          "source": "whisper",
+          "start_ms": 146610,
+          "word": "as"
+        },
+        {
+          "end_ms": 147230,
+          "idx": 47,
+          "source": "whisper",
+          "start_ms": 146870,
+          "word": "ube"
+        },
+        {
+          "end_ms": 147670,
+          "idx": 48,
+          "source": "whisper",
+          "start_ms": 147230,
+          "word": "and"
+        },
+        {
+          "end_ms": 147870,
+          "idx": 49,
+          "source": "whisper",
+          "start_ms": 147670,
+          "word": "black"
+        },
+        {
+          "end_ms": 148290,
+          "idx": 50,
+          "source": "whisper",
+          "start_ms": 147870,
+          "word": "sesame"
+        },
+        {
+          "end_ms": 148830,
+          "idx": 51,
+          "source": "whisper",
+          "start_ms": 148290,
+          "word": "are"
+        },
+        {
+          "end_ms": 149170,
+          "idx": 52,
+          "source": "whisper",
+          "start_ms": 148830,
+          "word": "appearing"
+        },
+        {
+          "end_ms": 149570,
+          "idx": 53,
+          "source": "whisper",
+          "start_ms": 149170,
+          "word": "in"
+        },
+        {
+          "end_ms": 149930,
+          "idx": 54,
+          "source": "whisper",
+          "start_ms": 149570,
+          "word": "specialty"
+        },
+        {
+          "end_ms": 150450,
+          "idx": 55,
+          "source": "whisper",
+          "start_ms": 149930,
+          "word": "drinks"
+        },
+        {
+          "end_ms": 151510,
+          "idx": 56,
+          "source": "whisper",
+          "start_ms": 150870,
+          "word": "while"
+        },
+        {
+          "end_ms": 151790,
+          "idx": 57,
+          "source": "whisper",
+          "start_ms": 151510,
+          "word": "sweet"
+        },
+        {
+          "end_ms": 152050,
+          "idx": 58,
+          "source": "whisper",
+          "start_ms": 151790,
+          "word": "and"
+        },
+        {
+          "end_ms": 152550,
+          "idx": 59,
+          "source": "whisper",
+          "start_ms": 152050,
+          "word": "savoury"
+        },
+        {
+          "end_ms": 153070,
+          "idx": 60,
+          "source": "whisper",
+          "start_ms": 152550,
+          "word": "combinations"
+        },
+        {
+          "end_ms": 153590,
+          "idx": 61,
+          "source": "whisper",
+          "start_ms": 153070,
+          "word": "such"
+        },
+        {
+          "end_ms": 153950,
+          "idx": 62,
+          "source": "whisper",
+          "start_ms": 153590,
+          "word": "as"
+        },
+        {
+          "end_ms": 154390,
+          "idx": 63,
+          "source": "whisper",
+          "start_ms": 153950,
+          "word": "miso"
+        },
+        {
+          "end_ms": 154610,
+          "idx": 64,
+          "source": "whisper",
+          "start_ms": 154390,
+          "word": "caramel"
+        },
+        {
+          "end_ms": 155330,
+          "idx": 65,
+          "source": "whisper",
+          "start_ms": 154610,
+          "word": "are"
+        },
+        {
+          "end_ms": 155630,
+          "idx": 66,
+          "source": "whisper",
+          "start_ms": 155330,
+          "word": "making"
+        },
+        {
+          "end_ms": 155890,
+          "idx": 67,
+          "source": "whisper",
+          "start_ms": 155630,
+          "word": "traditional"
+        },
+        {
+          "end_ms": 156470,
+          "idx": 68,
+          "source": "whisper",
+          "start_ms": 155890,
+          "word": "coffee"
+        },
+        {
+          "end_ms": 156810,
+          "idx": 69,
+          "source": "whisper",
+          "start_ms": 156470,
+          "word": "more"
+        },
+        {
+          "end_ms": 157190,
+          "idx": 70,
+          "source": "whisper",
+          "start_ms": 156810,
+          "word": "adventurous"
+        },
+        {
+          "end_ms": 158450,
+          "idx": 71,
+          "source": "whisper",
+          "start_ms": 158290,
+          "word": "These"
+        },
+        {
+          "end_ms": 158870,
+          "idx": 72,
+          "source": "whisper",
+          "start_ms": 158450,
+          "word": "ingredients"
+        },
+        {
+          "end_ms": 159670,
+          "idx": 73,
+          "source": "whisper",
+          "start_ms": 159450,
+          "word": "along"
+        },
+        {
+          "end_ms": 159870,
+          "idx": 74,
+          "source": "whisper",
+          "start_ms": 159670,
+          "word": "with"
+        },
+        {
+          "end_ms": 160370,
+          "idx": 75,
+          "source": "whisper",
+          "start_ms": 159870,
+          "word": "toppings"
+        },
+        {
+          "end_ms": 160570,
+          "idx": 76,
+          "source": "whisper",
+          "start_ms": 160370,
+          "word": "such"
+        },
+        {
+          "end_ms": 160830,
+          "idx": 77,
+          "source": "whisper",
+          "start_ms": 160570,
+          "word": "as"
+        },
+        {
+          "end_ms": 161130,
+          "idx": 78,
+          "source": "whisper",
+          "start_ms": 160830,
+          "word": "cold"
+        },
+        {
+          "end_ms": 161350,
+          "idx": 79,
+          "source": "whisper",
+          "start_ms": 161130,
+          "word": "foam"
+        },
+        {
+          "end_ms": 161610,
+          "idx": 80,
+          "source": "whisper",
+          "start_ms": 161350,
+          "word": "and"
+        },
+        {
+          "end_ms": 161830,
+          "idx": 81,
+          "source": "whisper",
+          "start_ms": 161610,
+          "word": "cream"
+        },
+        {
+          "end_ms": 162550,
+          "idx": 82,
+          "source": "whisper",
+          "start_ms": 162410,
+          "word": "are"
+        },
+        {
+          "end_ms": 162830,
+          "idx": 83,
+          "source": "whisper",
+          "start_ms": 162550,
+          "word": "becoming"
+        },
+        {
+          "end_ms": 163210,
+          "idx": 84,
+          "source": "whisper",
+          "start_ms": 162830,
+          "word": "more"
+        },
+        {
+          "end_ms": 163570,
+          "idx": 85,
+          "source": "whisper",
+          "start_ms": 163210,
+          "word": "popular"
+        }
+      ],
+      "zh": "饮品还得“有颜值”。Pure Gusto 对英国咖啡店趋势的研究显示，顾客希望饮品更有新鲜感和惊喜感。使用独特原料、打造有趣风味，以及营造多彩有趣的视觉效果，正迅速增加。紫薯、黑芝麻等原料开始出现在特调饮品中；像味噌焦糖这样的甜咸组合，也让传统咖啡变得更冒险。这些原料，加上冷萃奶盖、奶油等顶部装饰，正变得越来越受欢迎。"
+    },
+    {
+      "difficult": 0,
+      "en": "So, how do you take your coffee? Are you more traditional in your method of preparing coffee with boiled water and perhaps a splash of milk or a bit of sugar? Or do you love mixing in syrups to create sweeter flavours and pouring your concoction into a clear cup and adding toppings to show off your coffee creativity?",
+      "end_ms": 184730,
+      "id": 13,
+      "idx": 3,
+      "last_attempt": null,
+      "lines": [
+        {
+          "cloze": {
+            "blank_count": 2,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "So"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "how"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "do"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "you"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "your"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": "?"
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "So, how do you take your coffee?",
+          "end_ms": 166830,
+          "expected_words": [
+            "take",
+            "coffee"
+          ],
+          "idx": 0,
+          "last_attempt": null,
+          "start_ms": 164460,
+          "timing_source": "manual",
+          "uid": "ln-40",
+          "zh": "那么，你喜欢怎么喝咖啡？"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "Are"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "you"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "more"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "in"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "your"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "method"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "of"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "coffee"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "with"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "boiled"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "water"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "a"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "splash"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "of"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "milk"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "or"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "a"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "bit"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "of"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "sugar"
+              },
+              {
+                "blank": false,
+                "text": "?"
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "Are you more traditional in your method of preparing coffee with boiled water and perhaps a splash of milk or a bit of sugar?",
+          "end_ms": 174950,
+          "expected_words": [
+            "traditional",
+            "preparing",
+            "perhaps"
+          ],
+          "idx": 1,
+          "last_attempt": null,
+          "start_ms": 167500,
+          "timing_source": "manual",
+          "uid": "ln-41",
+          "zh": "你更传统吗——用热水冲煮，也许加一点牛奶或少许糖？"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "Or"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "do"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "you"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "love"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "mixing"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "in"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "syrups"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "create"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "sweeter"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "flavours"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "pouring"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "your"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "into"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "a"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "clear"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "cup"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "adding"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "show"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "off"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "your"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "coffee"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": "?"
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "Or do you love mixing in syrups to create sweeter flavours and pouring your concoction into a clear cup and adding toppings to show off your coffee creativity?",
+          "end_ms": 184830,
+          "expected_words": [
+            "concoction",
+            "toppings",
+            "creativity"
+          ],
+          "idx": 2,
+          "last_attempt": null,
+          "start_ms": 175620,
+          "timing_source": "manual",
+          "uid": "ln-42",
+          "zh": "还是喜欢加入糖浆调出更甜的风味，把自创配方倒进透明杯里，再添上顶部装饰，展示你的咖啡创意？"
+        }
+      ],
+      "note": "",
+      "start_ms": 164490,
+      "timing_note": "AI对齐 faster-whisper base.en 2026-11-13",
+      "words": [
+        {
+          "end_ms": 164750,
+          "idx": 0,
+          "source": "whisper",
+          "start_ms": 164490,
+          "word": "So"
+        },
+        {
+          "end_ms": 165430,
+          "idx": 1,
+          "source": "whisper",
+          "start_ms": 165210,
+          "word": "how"
+        },
+        {
+          "end_ms": 165610,
+          "idx": 2,
+          "source": "whisper",
+          "start_ms": 165430,
+          "word": "do"
+        },
+        {
+          "end_ms": 165910,
+          "idx": 3,
+          "source": "whisper",
+          "start_ms": 165610,
+          "word": "you"
+        },
+        {
+          "end_ms": 166190,
+          "idx": 4,
+          "source": "whisper",
+          "start_ms": 165910,
+          "word": "take"
+        },
+        {
+          "end_ms": 166390,
+          "idx": 5,
+          "source": "whisper",
+          "start_ms": 166190,
+          "word": "your"
+        },
+        {
+          "end_ms": 166730,
+          "idx": 6,
+          "source": "whisper",
+          "start_ms": 166390,
+          "word": "coffee"
+        },
+        {
+          "end_ms": 167710,
+          "idx": 7,
+          "source": "whisper",
+          "start_ms": 167530,
+          "word": "Are"
+        },
+        {
+          "end_ms": 167930,
+          "idx": 8,
+          "source": "whisper",
+          "start_ms": 167710,
+          "word": "you"
+        },
+        {
+          "end_ms": 168130,
+          "idx": 9,
+          "source": "whisper",
+          "start_ms": 167930,
+          "word": "more"
+        },
+        {
+          "end_ms": 168490,
+          "idx": 10,
+          "source": "whisper",
+          "start_ms": 168130,
+          "word": "traditional"
+        },
+        {
+          "end_ms": 168950,
+          "idx": 11,
+          "source": "whisper",
+          "start_ms": 168490,
+          "word": "in"
+        },
+        {
+          "end_ms": 169110,
+          "idx": 12,
+          "source": "whisper",
+          "start_ms": 168950,
+          "word": "your"
+        },
+        {
+          "end_ms": 169470,
+          "idx": 13,
+          "source": "whisper",
+          "start_ms": 169110,
+          "word": "method"
+        },
+        {
+          "end_ms": 169810,
+          "idx": 14,
+          "source": "whisper",
+          "start_ms": 169470,
+          "word": "of"
+        },
+        {
+          "end_ms": 170250,
+          "idx": 15,
+          "source": "whisper",
+          "start_ms": 169810,
+          "word": "preparing"
+        },
+        {
+          "end_ms": 170710,
+          "idx": 16,
+          "source": "whisper",
+          "start_ms": 170250,
+          "word": "coffee"
+        },
+        {
+          "end_ms": 171110,
+          "idx": 17,
+          "source": "whisper",
+          "start_ms": 170710,
+          "word": "with"
+        },
+        {
+          "end_ms": 171470,
+          "idx": 18,
+          "source": "whisper",
+          "start_ms": 171110,
+          "word": "boiled"
+        },
+        {
+          "end_ms": 172030,
+          "idx": 19,
+          "source": "whisper",
+          "start_ms": 171470,
+          "word": "water"
+        },
+        {
+          "end_ms": 172590,
+          "idx": 20,
+          "source": "whisper",
+          "start_ms": 172030,
+          "word": "and"
+        },
+        {
+          "end_ms": 172990,
+          "idx": 21,
+          "source": "whisper",
+          "start_ms": 172590,
+          "word": "perhaps"
+        },
+        {
+          "end_ms": 173330,
+          "idx": 22,
+          "source": "whisper",
+          "start_ms": 172990,
+          "word": "a"
+        },
+        {
+          "end_ms": 173530,
+          "idx": 23,
+          "source": "whisper",
+          "start_ms": 173330,
+          "word": "splash"
+        },
+        {
+          "end_ms": 173710,
+          "idx": 24,
+          "source": "whisper",
+          "start_ms": 173530,
+          "word": "of"
+        },
+        {
+          "end_ms": 173950,
+          "idx": 25,
+          "source": "whisper",
+          "start_ms": 173710,
+          "word": "milk"
+        },
+        {
+          "end_ms": 174290,
+          "idx": 26,
+          "source": "whisper",
+          "start_ms": 173950,
+          "word": "or"
+        },
+        {
+          "end_ms": 174310,
+          "idx": 27,
+          "source": "whisper",
+          "start_ms": 174290,
+          "word": "a"
+        },
+        {
+          "end_ms": 174490,
+          "idx": 28,
+          "source": "whisper",
+          "start_ms": 174310,
+          "word": "bit"
+        },
+        {
+          "end_ms": 174610,
+          "idx": 29,
+          "source": "whisper",
+          "start_ms": 174490,
+          "word": "of"
+        },
+        {
+          "end_ms": 174850,
+          "idx": 30,
+          "source": "whisper",
+          "start_ms": 174610,
+          "word": "sugar"
+        },
+        {
+          "end_ms": 175850,
+          "idx": 31,
+          "source": "whisper",
+          "start_ms": 175650,
+          "word": "Or"
+        },
+        {
+          "end_ms": 176290,
+          "idx": 32,
+          "source": "whisper",
+          "start_ms": 175850,
+          "word": "do"
+        },
+        {
+          "end_ms": 176430,
+          "idx": 33,
+          "source": "whisper",
+          "start_ms": 176290,
+          "word": "you"
+        },
+        {
+          "end_ms": 176630,
+          "idx": 34,
+          "source": "whisper",
+          "start_ms": 176430,
+          "word": "love"
+        },
+        {
+          "end_ms": 177010,
+          "idx": 35,
+          "source": "whisper",
+          "start_ms": 176630,
+          "word": "mixing"
+        },
+        {
+          "end_ms": 177230,
+          "idx": 36,
+          "source": "whisper",
+          "start_ms": 177010,
+          "word": "in"
+        },
+        {
+          "end_ms": 177890,
+          "idx": 37,
+          "source": "whisper",
+          "start_ms": 177230,
+          "word": "syrups"
+        },
+        {
+          "end_ms": 178050,
+          "idx": 38,
+          "source": "whisper",
+          "start_ms": 177890,
+          "word": "to"
+        },
+        {
+          "end_ms": 178270,
+          "idx": 39,
+          "source": "whisper",
+          "start_ms": 178050,
+          "word": "create"
+        },
+        {
+          "end_ms": 178770,
+          "idx": 40,
+          "source": "whisper",
+          "start_ms": 178270,
+          "word": "sweeter"
+        },
+        {
+          "end_ms": 178970,
+          "idx": 41,
+          "source": "whisper",
+          "start_ms": 178770,
+          "word": "flavours"
+        },
+        {
+          "end_ms": 179610,
+          "idx": 42,
+          "source": "whisper",
+          "start_ms": 178970,
+          "word": "and"
+        },
+        {
+          "end_ms": 179890,
+          "idx": 43,
+          "source": "whisper",
+          "start_ms": 179610,
+          "word": "pouring"
+        },
+        {
+          "end_ms": 180170,
+          "idx": 44,
+          "source": "whisper",
+          "start_ms": 179890,
+          "word": "your"
+        },
+        {
+          "end_ms": 180790,
+          "idx": 45,
+          "source": "whisper",
+          "start_ms": 180170,
+          "word": "concoction"
+        },
+        {
+          "end_ms": 181170,
+          "idx": 46,
+          "source": "whisper",
+          "start_ms": 180790,
+          "word": "into"
+        },
+        {
+          "end_ms": 181370,
+          "idx": 47,
+          "source": "whisper",
+          "start_ms": 181170,
+          "word": "a"
+        },
+        {
+          "end_ms": 181610,
+          "idx": 48,
+          "source": "whisper",
+          "start_ms": 181370,
+          "word": "clear"
+        },
+        {
+          "end_ms": 181870,
+          "idx": 49,
+          "source": "whisper",
+          "start_ms": 181610,
+          "word": "cup"
+        },
+        {
+          "end_ms": 182270,
+          "idx": 50,
+          "source": "whisper",
+          "start_ms": 181870,
+          "word": "and"
+        },
+        {
+          "end_ms": 182510,
+          "idx": 51,
+          "source": "whisper",
+          "start_ms": 182270,
+          "word": "adding"
+        },
+        {
+          "end_ms": 183130,
+          "idx": 52,
+          "source": "whisper",
+          "start_ms": 182510,
+          "word": "toppings"
+        },
+        {
+          "end_ms": 183250,
+          "idx": 53,
+          "source": "whisper",
+          "start_ms": 183130,
+          "word": "to"
+        },
+        {
+          "end_ms": 183490,
+          "idx": 54,
+          "source": "whisper",
+          "start_ms": 183250,
+          "word": "show"
+        },
+        {
+          "end_ms": 183650,
+          "idx": 55,
+          "source": "whisper",
+          "start_ms": 183490,
+          "word": "off"
+        },
+        {
+          "end_ms": 183810,
+          "idx": 56,
+          "source": "whisper",
+          "start_ms": 183650,
+          "word": "your"
+        },
+        {
+          "end_ms": 184070,
+          "idx": 57,
+          "source": "whisper",
+          "start_ms": 183810,
+          "word": "coffee"
+        },
+        {
+          "end_ms": 184730,
+          "idx": 58,
+          "source": "whisper",
+          "start_ms": 184070,
+          "word": "creativity"
+        }
+      ],
+      "zh": "那么，你喜欢怎么喝咖啡？你更传统吗——用热水冲煮，也许加一点牛奶或少许糖？还是喜欢加入糖浆调出更甜的风味，把自创配方倒进透明杯里，再添上顶部装饰，展示你的咖啡创意？"
+    }
+  ]
+}

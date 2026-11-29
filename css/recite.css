@@ -1,0 +1,630 @@
+/* ============================================================
+   背词页（#/recite）样式。
+   由 views/recite.js 动态注入（见 ensureReciteCss），不进 index.html。
+   三段会话界面复刻用户手机词典项目（LeafLex V2）训练模块：
+   段1 轻松回顾（rvw-*，cards.js + v76 学习卡）、段2 看英选义（mc-*，
+   mc.js en2zh 视频式交互）、段3 拼写自检（sp-*，spell.js 双模式 + 屏幕键盘）。
+   布局/尺寸照搬参考项目，配色全部换本项目夜空紫系变量（见 app.css：
+   --purple/--purple-deep/--pink/--teal/--yellow/--red/--ok 等），参考项目的
+   暖色/绿色主题不带入；对错反馈沿用项目语义色（绿 --ok / 红 --red，
+   浅底取 practice.css 同款 #d9f2e4 / #ffe1e9）。选词态与结束页沿用 rc- 前缀，
+   复用 app.css 的 .card/.btn/.badge 通用件。
+   ============================================================ */
+
+/* ---------------- 选词态 ---------------- */
+
+/* 组头：篇目名 + 组全选（label 整行可点） */
+.rc-group-head {
+  gap: 8px;
+  cursor: pointer;
+  padding: 2px 2px 8px;
+  font-size: 14px;
+}
+
+.rc-group-head input,
+.rc-pick-check {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  accent-color: var(--purple);
+}
+
+.rc-group-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 词行：label 卡片整行可点选 */
+.rc-pick-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  cursor: pointer;
+  padding: 10px 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.rc-pick-row:hover { background: #f6f1ff; }
+
+.rc-pick-row.picked { background: #efe9ff; }
+
+.rc-pick-check { margin-top: 3px; }
+
+.rc-pick-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rc-pick-zh { margin: 0; font-size: 13px; line-height: 1.6; }
+
+/* ---------------- 会话骨架 ---------------- */
+
+.rc-progress {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--purple-deep);
+  white-space: nowrap;
+}
+
+.rc-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.rc-tab.active { background: var(--purple); color: #fff; }
+
+/* 段落内容区：居中窄栏（复刻手机端卡片宽度感） */
+#rcStage {
+  width: 100%;
+  max-width: 640px;
+  margin: 12px auto 0;
+}
+
+/* 段落推进按钮行（进入看英选义 / 进入拼写自检） */
+.rc-stage-foot { margin-top: 12px; justify-content: flex-end; }
+
+/* 卡片头（照搬参考项目 qch 结构）：‹ 返回 + 标题 + 右侧附件 */
+.qch { display: flex; align-items: center; gap: 8px; padding: 2px 2px 10px; }
+
+.qch-back {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--surface);
+  border: var(--line);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.qch-back:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
+
+.qch-title {
+  flex: 1;
+  margin: 0;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+/* 发声小圆钮（rvw-say / mc-say / sp-say 共用：浅紫底 + 紫色播放三角，
+   与项目其他页发音钮同款观感） */
+.rvw-say, .mc-say, .sp-say {
+  border: none;
+  border-radius: 50%;
+  flex: none;
+  background: #efe9ff;
+  color: var(--purple-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.rvw-say { width: 32px; height: 32px; margin-left: 2px; }
+.mc-say { width: 30px; height: 30px; margin: 10px auto 0; }
+.sp-say { width: 26px; height: 26px; }
+.rvw-say svg, .mc-say svg, .sp-say svg { width: 16px; height: 16px; display: block; }
+.rvw-say:active, .mc-say:active, .sp-say:active { transform: scale(.9); }
+
+/* ---------------- 段1 轻松回顾（rvw-*） ---------------- */
+
+.rvw { padding-bottom: 4px; }
+
+.rvw-card {
+  box-sizing: border-box;
+  /* 高度随内容自适应：去掉固定 min-height，词少时不再下半截留空 */
+  padding: 18px 18px 14px;
+  background: var(--surface);
+  border: 2px solid var(--purple-deep);
+  border-radius: 26px;
+  box-shadow: 4px 4px 0 rgba(75, 58, 167, .2);
+  display: flex;
+  flex-direction: column;
+}
+
+.rvw-word {
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.15;
+  word-break: break-word;
+}
+
+.rvw-pron { display: flex; align-items: center; gap: 9px; margin-top: 8px; }
+
+.rvw-accent {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--purple-deep);
+  background: #efe9ff;
+  border: 1px solid rgba(75, 58, 167, .35);
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+
+.rvw-ipa {
+  font-size: 15.5px;
+  color: var(--purple-deep);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.rvw-line { border-top: 1px dashed rgba(75, 58, 167, .35); margin: 10px 0; }
+
+.rvw-defs { display: flex; flex-direction: column; gap: 6px; }
+
+.rvw-def { font-size: calc(var(--size) + 1px); color: var(--ink); line-height: 1.6; }
+
+.rvw-def .pos {
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--purple-deep);
+  margin-right: 4px;
+}
+
+.rvw-def-en { font-size: calc(var(--size) - 3.5px); color: var(--muted); }
+
+.rvw-ex-tag {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #efe9ff;
+  color: var(--purple-deep);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.rvw-ex-body { display: flex; flex-direction: column; gap: 4px; }
+
+.rvw-ex-en { font-size: var(--size); line-height: 1.7; color: var(--ink); }
+
+.rvw-ex-zh { font-size: calc(var(--size) - 2px); color: var(--muted); line-height: 1.6; }
+
+/* 例句目标词高亮（参考项目为橙色，本项目换夜空紫系的粉色） */
+mark.rvw-hl { background: none; color: var(--pink); font-weight: 800; padding: 0 1px; }
+
+/* 卡高自适应后 auto 归零，改固定间距保持页码与内容的呼吸感 */
+.rvw-foot { margin-top: 12px; display: flex; justify-content: flex-end; }
+
+.rvw-pg {
+  font-size: 12.5px;
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding-top: 6px;
+}
+
+.rvw-nav { display: flex; justify-content: space-between; padding: 10px 6px 0; }
+
+.rvw-navbtn {
+  width: 54px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 2px solid var(--purple-deep);
+  color: var(--purple-deep);
+  font: inherit;
+  font-size: 22px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 rgba(75, 58, 167, .2);
+}
+
+.rvw-navbtn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 rgba(75, 58, 167, .2); }
+
+.rvw-navbtn:disabled { opacity: .35; cursor: default; }
+
+/* ---------------- 段2 看英选义（mc-*） ---------------- */
+
+.mc-prompt { text-align: center; padding: 12px 0 4px; }
+
+.mc-kicker { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+
+.mc-word { font-size: 34px; font-weight: 800; color: var(--ink); word-break: break-word; }
+
+.mc-ipa {
+  font-size: 15px;
+  color: var(--purple-deep);
+  margin-top: 6px;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.mc-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+
+.mc-opt {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+  background: var(--surface);
+  border: 2px solid rgba(43, 38, 51, .35);
+  border-radius: 15px;
+  padding: 11px 14px;
+  font: inherit;
+  font-size: calc(var(--size) + .5px); /* 选项文本（.mc-txt 继承）重点内容：随全站字号，默认 17.5px */
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform .1s, border-color .15s, background .15s;
+}
+
+.mc-opt:active { transform: scale(.98); }
+
+.mc-opt .mc-txt { flex: 1; line-height: 1.45; word-break: break-word; padding-right: 26px; }
+
+/* 答后补显的选项英文单词 */
+.mc-opt .mc-opt-word {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 12px;
+  font-weight: 800;
+  color: inherit;
+}
+
+.mc-opt.right { background: #d9f2e4; border-color: var(--ok); }
+
+.mc-opt.wrong { background: #ffe1e9; border-color: var(--red); animation: rc-shake .32s; }
+
+.mc-opt.dim { opacity: .45; }
+
+.mc-opt:disabled { cursor: default; }
+
+/* 对错角标（右上角圆点 ✓/✕） */
+.mc-opt.right::after, .mc-opt.wrong::after {
+  position: absolute;
+  right: 9px;
+  top: 8px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.mc-opt.right::after { content: '✓'; background: var(--ok); }
+.mc-opt.wrong::after { content: '✕'; background: var(--red); }
+
+@keyframes rc-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-3px); }
+}
+
+.mc-foot { display: flex; justify-content: center; margin-top: 10px; }
+
+.mc-show {
+  border: none;
+  background: transparent;
+  color: var(--purple-deep);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-bottom: 2px solid #efe9ff;
+  cursor: pointer;
+}
+
+.mc-actions { display: flex; justify-content: center; margin-top: 12px; }
+
+/* 主推进按钮（继续 / 下一词 / 进入拼写自检）：胶囊大钮 */
+.mc-next {
+  min-width: 200px;
+  padding: 13px 30px;
+  border-radius: 999px;
+  background: var(--purple);
+  color: #fff;
+  font: inherit;
+  font-size: 15.5px;
+  font-weight: 800;
+  border: var(--line);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+
+.mc-next:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+
+/* 段2 答完回看时的完成卡 */
+.rc-mc-done { text-align: center; }
+
+/* ---------------- 段3 拼写自检（sp-*） ---------------- */
+
+.sp-wrap { text-align: center; padding-top: 2px; }
+
+.sp-meta { margin: 0 0 8px; }
+
+/* 顶部模式切换（挂在卡片头右侧，下拉菜单） */
+.sp-mode { position: relative; flex: none; }
+
+.sp-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--purple-deep);
+  background: var(--surface);
+  color: var(--purple-deep);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.sp-mode-btn svg { width: 15px; height: 15px; }
+
+.sp-mode-menu {
+  position: absolute;
+  right: 0;
+  top: 42px;
+  z-index: 20;
+  min-width: 132px;
+  background: var(--surface);
+  border: 2px solid rgba(43, 38, 51, .35);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(43, 38, 51, .16);
+  overflow: hidden;
+  text-align: left;
+}
+
+.sp-mode-menu button {
+  display: block;
+  width: 100%;
+  padding: 11px 16px;
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.sp-mode-menu button.on { color: var(--purple-deep); font-weight: 800; background: #efe9ff; }
+
+.sp-card {
+  background: var(--surface);
+  border: 2px solid var(--purple-deep);
+  border-radius: 24px;
+  box-shadow: 4px 4px 0 rgba(75, 58, 167, .2);
+  /* 高度随内容自适应：.sp-answer/.sp-note 的 min-height 保留，防反馈出现时跳动 */
+  padding: 16px 18px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sp-def {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  justify-content: center;
+  font-size: var(--size);
+  color: var(--ink);
+  line-height: 1.55;
+  max-width: 92%;
+  text-align: left;
+}
+
+.sp-answer {
+  width: 100%;
+  margin: 18px 0 4px;
+  min-height: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 全拼模式：已输入字母串 + 下划线 */
+.sp-typed {
+  min-height: 40px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 7px;
+  color: var(--ink);
+  line-height: 1.2;
+  word-break: break-all;
+}
+
+.sp-typed.ok { color: var(--ok); }
+.sp-typed.bad { color: var(--red); }
+.sp-typed.reveal { color: var(--purple-deep); }
+
+.sp-underline {
+  width: 74%;
+  max-width: 330px;
+  height: 2px;
+  background: var(--purple);
+  margin-top: 2px;
+  border-radius: 2px;
+}
+
+.sp-show {
+  border: none;
+  background: transparent;
+  color: var(--purple-deep);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 8px 10px;
+  border-bottom: 2px solid #efe9ff;
+  cursor: pointer;
+}
+
+/* 反馈区：对绿错红 + 正确拼写/答案行 */
+.sp-note { min-height: 22px; margin-top: 8px; font-size: 13.5px; color: var(--ink); line-height: 1.5; }
+
+.sp-note b { color: var(--purple-deep); font-size: 15.5px; } /* note 主体为说明文字不加大，仅正确拼写词 +2px */
+
+.sp-note .sp-ok { color: var(--ok); font-weight: 800; }
+
+.sp-note .sp-bad { color: var(--red); font-weight: 800; }
+
+.sp-note-ipa { font-family: Georgia, "Times New Roman", serif; color: var(--purple-deep); }
+
+.sp-next {
+  margin-top: 12px;
+  padding: 10px 26px;
+  border-radius: 999px;
+  background: var(--purple);
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  font-size: 14px;
+  border: var(--line);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+
+.sp-next:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+
+/* 全拼屏幕键盘（奶油纸底 + 白键） */
+.sp-kb { margin-top: 10px; background: var(--bg); border-radius: 18px; padding: 10px 7px 12px; }
+
+.sp-kb[hidden] { display: none; }
+
+.sp-kb-row { display: flex; justify-content: center; gap: 5px; margin-bottom: 6px; }
+
+.sp-kb-row:last-child { margin-bottom: 0; }
+
+.sp-key {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 42px;
+  border-radius: 9px;
+  border: none;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  box-shadow: 0 2px 0 rgba(43, 38, 51, .12);
+  cursor: pointer;
+}
+
+.sp-key:active { transform: translateY(1px); }
+
+.sp-key.wide { flex: 1.5 1 0; background: #f6f1ff; }
+
+.sp-key.wide.on { background: #efe9ff; color: var(--purple-deep); }
+
+.sp-key.space { flex: 4 1 0; font-size: 12px; font-weight: 700; color: var(--muted); }
+
+.sp-key.check { flex: 1.5 1 0; background: var(--purple); color: #fff; font-size: 20px; }
+
+.sp-key:disabled { opacity: .5; cursor: default; }
+
+/* 填空模式：字母块池（黄色贴纸块） */
+.sp-pool {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin: 14px auto 0;
+  max-width: 430px;
+}
+
+.sp-pool[hidden] { display: none; }
+
+.sp-tile {
+  width: 44px;
+  height: 46px;
+  border-radius: 11px;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink);
+  box-shadow: 2.5px 2.5px 0 var(--ink);
+  cursor: pointer;
+}
+
+.sp-tile:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
+
+.sp-tile.used, .sp-tile:disabled { opacity: .22; box-shadow: none; pointer-events: none; }
+
+/* 填空模式：字母格（固定字母 + 挖空下划线格） */
+.sp-blanks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 1px 2px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 32px; /* 字母格（.sp-ltr 继承）重点内容 +2px */
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.5;
+}
+
+.sp-ltr { display: inline-block; min-width: 14px; text-align: center; }
+
+.sp-ltr.fix { color: var(--ink); }
+
+.sp-ltr.blank {
+  color: var(--purple-deep);
+  border-bottom: 2px solid var(--purple-deep);
+  min-width: 20px;
+  cursor: pointer;
+}
+
+.sp-ltr.fill { color: var(--purple); border-bottom-color: var(--purple); }
+.sp-ltr.ok { color: var(--ok); border-bottom-color: var(--ok); }
+.sp-ltr.bad { color: var(--red); border-bottom-color: var(--red); }
+.sp-ltr.reveal { color: var(--purple-deep); }
+
+/* ---------------- 结束页 ---------------- */
+
+.rc-done-stats { margin: 0; font-size: 15px; line-height: 1.8; }
+
+.rc-done-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rc-done-row {
+  border: 2px dashed rgba(43, 38, 51, .25);
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: #fff;
+}

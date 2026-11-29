@@ -1,0 +1,225 @@
+/* ============================================================
+   投屏模式（批次B）
+   - body.dl-projection：高对比米色底，只保留品牌/当前文章/播放器/字幕模式/投屏控制
+   - 当前段落大字卡：.projection-stage / .projection-paragraph / .projection-controls，
+     以及 lesson.lines 的 .dl-line 成对行（.dl-line-en / .dl-line-zh）
+   - 投影字号：html 上的 --dl-proj-scale（1.0–2.0），所有尺寸 calc(基准 * var(--dl-proj-scale,1))
+   - 跟读词：.follow-word 逐词变蓝，只改颜色，不动字重/背景/宽度
+   ============================================================ */
+
+/* ---------- 跟读词级高亮（普通模式、投屏模式、.dl-line 对行共用；
+   只改颜色，不改字重/背景/宽度） ---------- */
+.follow-word { transition: color .18s; }
+.follow-word.follow-past,
+.follow-word.follow-cur { color: #376ad5; }
+
+/* ---------- 投屏模式下的整页整理 ---------- */
+body.dl-projection {
+  background-color: #fffdf4;
+  background-image: none;
+  overflow-x: hidden;
+}
+
+/* 顶栏：只留品牌，隐藏导航与星点纹理 */
+body.dl-projection .topbar {
+  background: #fffdf4;
+  border-bottom: 2px solid #d8cdb4;
+  box-shadow: none;
+}
+body.dl-projection .topbar-stars { display: none; }
+body.dl-projection .brand { color: var(--ink); }
+body.dl-projection .brand-name {
+  color: var(--ink);
+  text-shadow: none;
+  font-size: calc(18px * var(--dl-proj-scale, 1));
+}
+body.dl-projection .brand-sub { color: #6d6480; }
+body.dl-projection .nav { display: none; }
+body.dl-projection .footer { display: none; }
+
+/* 主区域铺满，允许纵向滚动但不横向溢出 */
+body.dl-projection .view {
+  max-width: none;
+  padding: calc(10px * var(--dl-proj-scale, 1)) calc(16px * var(--dl-proj-scale, 1));
+  overflow-x: hidden;
+}
+body.dl-projection .study-layout,
+body.dl-projection .study-main {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* 隐藏列表、练习、循环条、杂项按钮与统计类内容 */
+body.dl-projection .study-list,
+body.dl-projection .study-ex,
+body.dl-projection .study-actions,
+body.dl-projection .loopbar,
+body.dl-projection #btnMarkDone,
+body.dl-projection .stats,
+body.dl-projection .statgrid,
+body.dl-projection .detail,
+body.dl-projection .legend { display: none !important; }
+
+/* 播放器：去掉卡片外壳，保留当前文章标题与控制条 */
+body.dl-projection .card.player {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  gap: calc(8px * var(--dl-proj-scale, 1));
+}
+body.dl-projection .card.player .card-title { font-size: calc(16px * var(--dl-proj-scale, 1)); }
+body.dl-projection .muted { color: #5c5470; }
+body.dl-projection .banner { display: none; }
+
+/* ---------- 投屏段落舞台 ---------- */
+.projection-stage[hidden] { display: none !important; }
+
+body.dl-projection .projection-stage {
+  display: flex;
+  flex-direction: column;
+  gap: calc(10px * var(--dl-proj-scale, 1));
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-y: visible;
+}
+
+.projection-controls {
+  display: flex;
+  align-items: center;
+  gap: calc(8px * var(--dl-proj-scale, 1));
+  flex-wrap: wrap;
+  padding: 2px 0;
+}
+
+.projection-controls .btn {
+  font-size: calc(13px * var(--dl-proj-scale, 1));
+  padding: calc(6px * var(--dl-proj-scale, 1)) calc(12px * var(--dl-proj-scale, 1));
+  border-radius: calc(10px * var(--dl-proj-scale, 1));
+}
+
+.projection-scale {
+  font-weight: 800;
+  font-size: calc(14px * var(--dl-proj-scale, 1));
+  color: var(--purple-deep);
+  font-variant-numeric: tabular-nums;
+  min-width: 4.4em;
+  text-align: center;
+}
+
+.projection-pos {
+  font-size: calc(13px * var(--dl-proj-scale, 1));
+  font-weight: 700;
+  color: #5c5470;
+  margin-left: auto;
+}
+
+/* 当前段落中央大卡 */
+.projection-paragraph {
+  background: #fffdf6;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 6px 6px 0 rgba(43, 38, 51, .18);
+  padding: calc(24px * var(--dl-proj-scale, 1)) calc(28px * var(--dl-proj-scale, 1));
+  display: flex;
+  flex-direction: column;
+  gap: calc(14px * var(--dl-proj-scale, 1));
+  overflow-wrap: break-word;
+  word-break: normal;
+  max-width: 100%;
+}
+
+.projection-en {
+  margin: 0;
+  font-size: calc(30px * var(--dl-proj-scale, 1));
+  line-height: 1.65;
+  font-weight: 500;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+.projection-zh {
+  margin: 0;
+  font-size: calc(22px * var(--dl-proj-scale, 1));
+  line-height: 1.7;
+  color: #4f4761;
+  overflow-wrap: break-word;
+}
+
+/* ---------- lines 双语对行（lesson.lines） ----------
+   .projection-en 挂 dl-lines class 时承载 .dl-line 成对行；
+   字号全部 calc(基准 * var(--dl-proj-scale,1))，窄屏不横向溢出 */
+.projection-en .dl-line {
+  display: block;
+  margin: 0 0 calc(10px * var(--dl-proj-scale, 1));
+  text-indent: 0;
+}
+.projection-en .dl-line:last-child { margin-bottom: 0; }
+.projection-en .dl-line-en {
+  display: block;
+  font-size: calc(30px * var(--dl-proj-scale, 1));
+  line-height: 1.65;
+  font-weight: 500;
+  color: var(--ink);
+  overflow-wrap: break-word;
+  text-indent: 0;
+}
+.projection-en .dl-line-zh {
+  display: block;
+  font-size: calc(22px * var(--dl-proj-scale, 1));
+  line-height: 1.7;
+  color: #4f4761;
+  overflow-wrap: break-word;
+  text-indent: 0;
+}
+
+/* 字幕模式（英/中/双语/隐藏）：
+   旧版整段结构隐藏整个 .projection-en/.projection-zh；
+   lines 对行结构（.dl-lines 容器）改隐藏 .dl-line-en/.dl-line-zh 子行，
+   显隐只由父级 mode class 控制，不重建跟读器 */
+.projection-paragraph.mode-en .projection-zh,
+.projection-paragraph.mode-hidden .projection-zh,
+.projection-paragraph.mode-zh .projection-en:not(.dl-lines),
+.projection-paragraph.mode-hidden .projection-en:not(.dl-lines),
+.projection-paragraph.mode-en .dl-line-zh,
+.projection-paragraph.mode-zh .dl-line-en,
+.projection-paragraph.mode-hidden .dl-line-en,
+.projection-paragraph.mode-hidden .dl-line-zh { display: none; }
+.projection-paragraph.mode-zh .projection-zh,
+.projection-paragraph.mode-zh .dl-line-zh {
+  font-size: calc(30px * var(--dl-proj-scale, 1));
+  color: var(--ink);
+}
+
+/* 投屏开关按钮（普通模式也可见，保持文字宽度） */
+.btn-proj-toggle {
+  width: auto;
+  padding: 0 12px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.btn-proj-toggle.on {
+  background: var(--yellow);
+}
+
+/* ---------- 窄屏：可滚动、不横向溢出 ---------- */
+@media (max-width: 640px) {
+  body.dl-projection .view {
+    padding: calc(8px * var(--dl-proj-scale, 1)) calc(10px * var(--dl-proj-scale, 1));
+  }
+  body.dl-projection .projection-paragraph {
+    padding: calc(16px * var(--dl-proj-scale, 1)) calc(14px * var(--dl-proj-scale, 1));
+    border-width: 2px;
+  }
+  body.dl-projection .projection-en { font-size: calc(22px * var(--dl-proj-scale, 1)); }
+  body.dl-projection .projection-zh { font-size: calc(17px * var(--dl-proj-scale, 1)); }
+  /* lines 对行窄屏字号（不加 body 前缀，保持低于 mode-zh 放大规则的优先级） */
+  .projection-en .dl-line-en { font-size: calc(22px * var(--dl-proj-scale, 1)); }
+  .projection-en .dl-line-zh { font-size: calc(17px * var(--dl-proj-scale, 1)); }
+  body.dl-projection .projection-controls .btn {
+    font-size: calc(12px * var(--dl-proj-scale, 1));
+    padding: calc(5px * var(--dl-proj-scale, 1)) calc(10px * var(--dl-proj-scale, 1));
+  }
+}
