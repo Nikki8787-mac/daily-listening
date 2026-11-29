@@ -6,34 +6,23 @@ import { initCheckinReporter } from './checkin-reporter.js';
 import { runDestroy, lastEpisode } from './state.js';
 import { esc } from './util.js';
 import { getCachedToken } from './class-cloud.js';
-import * as today from './views/today.js';
-import * as library from './views/library.js';
-import * as study from './views/study.js';
-import * as dictation from './views/dictation.js';
-import * as review from './views/review.js';
-import * as vocab from './views/vocab.js';
-import * as recite from './views/recite.js';
-import * as stats from './views/stats.js';
-import * as manage from './views/manage.js';
-import * as reading from './views/reading.js';
-import * as studentHome from './views/student-home.js';
-import * as teacherDashboard from './views/teacher-dashboard.js';
-import * as training from './training/training.js';
 
+// 视图模块全部路由级动态 import：首屏只拉当前路由所需（含传递依赖），
+// 11MB 词典数据经 dict.js 的后台预热进入，不再挂在首屏静态模块图上。
 const routes = [
-  { re: /^#\/today$/, nav: 'today', view: today },
-  { re: /^#\/student(?:\/)?$/, nav: 'student', view: studentHome },
-  { re: /^#\/teacher$/, nav: 'teacher', view: teacherDashboard },
-  { re: /^#\/library$/, nav: 'library', view: library },
-  { re: /^#\/study\/([\w-]+)$/, nav: 'study', view: study },
-  { re: /^#\/dictation\/([\w-]+)$/, nav: 'training', view: dictation },
-  { re: /^#\/training\/([\w-]+)(?:\/(listening|listen|cloze|shadow|recall))?$/, nav: 'training', view: training },
-  { re: /^#\/reading(?:\/([\w-]+))?$/, nav: 'reading', view: reading },
-  { re: /^#\/review$/, nav: 'review', view: review },
-  { re: /^#\/vocab$/, nav: 'vocab', view: vocab },
-  { re: /^#\/recite$/, nav: 'recite', view: recite },
-  { re: /^#\/stats$/, nav: 'stats', view: stats },
-  { re: /^#\/manage$/, nav: 'manage', view: manage },
+  { re: /^#\/today$/, nav: 'today', view: () => import('./views/today.js') },
+  { re: /^#\/student(?:\/)?$/, nav: 'student', view: () => import('./views/student-home.js') },
+  { re: /^#\/teacher$/, nav: 'teacher', view: () => import('./views/teacher-dashboard.js') },
+  { re: /^#\/library$/, nav: 'library', view: () => import('./views/library.js') },
+  { re: /^#\/study\/([\w-]+)$/, nav: 'study', view: () => import('./views/study.js') },
+  { re: /^#\/dictation\/([\w-]+)$/, nav: 'training', view: () => import('./views/dictation.js') },
+  { re: /^#\/training\/([\w-]+)(?:\/(listening|listen|cloze|shadow|recall))?$/, nav: 'training', view: () => import('./training/training.js') },
+  { re: /^#\/reading(?:\/([\w-]+))?$/, nav: 'reading', view: () => import('./views/reading.js') },
+  { re: /^#\/review$/, nav: 'review', view: () => import('./views/review.js') },
+  { re: /^#\/vocab$/, nav: 'vocab', view: () => import('./views/vocab.js') },
+  { re: /^#\/recite$/, nav: 'recite', view: () => import('./views/recite.js') },
+  { re: /^#\/stats$/, nav: 'stats', view: () => import('./views/stats.js') },
+  { re: /^#\/manage$/, nav: 'manage', view: () => import('./views/manage.js') },
 ];
 
 const viewEl = document.getElementById('view');
@@ -96,8 +85,17 @@ async function route() {
 
   setActiveNav(matched.r.nav);
   viewEl.innerHTML = '<section class="card"><p class="muted">正在加载…</p></section>';
+  let viewMod;
   try {
-    await matched.r.view.render(viewEl, matched.m[1]);
+    viewMod = await matched.r.view();   // 惰性工厂：返回 Promise<module>，import 自带缓存
+  } catch (err) {
+    console.error(err);
+    viewEl.innerHTML = `<section class="card"><p class="empty">页面加载失败，请重试
+      <br><a href="#/today">回今日</a></p></section>`;
+    return;
+  }
+  try {
+    await viewMod.render(viewEl, matched.m[1]);
   } catch (err) {
     console.error(err);
     viewEl.innerHTML = `<section class="card"><p>页面渲染出错：${esc(err.message)}</p></section>`;

@@ -1,9 +1,9 @@
 // 离线查词：核心词库 + 短语库，弹出释义浮窗。
 // 词库来自参考项目的压缩数据块；只迁移查询与展示所需部分。
+// 11MB 词库数据走动态 import 后台预热：dict.js 装载即开始下载但不阻塞任何页面；
+// 下载完成前同步查询（lookup/lookupPhrase）返回 null，点词/划选路径会等待就绪。
 // 浮窗支持：点词/划选短语、音标、词性、中英释义、例句、收藏、点外部关闭；
 // 再点同词收起、拖动词头移动并粘滞、双击词头恢复自动定位。
-
-import { DICTDATA, DICTFIX, OXPHRASEDATA, OXPHRASEPVDATA } from '../vendor/dict-data.js';
 
 const POS_LINE_RE = /^(adjective|adverb|noun|verb|preposition|conjunction|pronoun|determiner|exclamation|phrase|idiom|prefix|suffix|abbreviation|auxiliary|numeral|article)\b/i;
 const CJK_RE = /[\u3400-\u9fff]/;
@@ -19,6 +19,30 @@ let manualPos = null;         // 拖动后的粘滞位置（双击词头清除�
 let lastShow = null;          // 最近一次展示的 target/word/result，供双击词头恢复自动定位
 let dictCssLinked = false;
 const lookupRoots = new Set();  // 绑定了查词的容器，点外关闭时要豁免其中的正文点词
+
+// 词典数据（11MB）惰性动态 import：不挂在模块图上，dict.js 被任何页面加载时
+// 才开始后台下载，下载完成由下方预热回调 inflate 构建 core/phrases。
+let dictData = null;          // dict-data.js 模块命名空间（下载完成后置位）
+let dictDataPromise = null;
+
+function loadDictData() {
+  if (!dictDataPromise) {
+    dictDataPromise = import('../vendor/dict-data.js')
+      .then((mod) => { dictData = mod; return mod; })
+      .catch((err) => {
+        dictDataPromise = null;   // 下载失败清空缓存，下次点词可重试
+        throw err;
+      });
+  }
+  return dictDataPromise;
+}
+
+// 模块装载即后台预热：动态 import 不阻塞当前页面渲染，就绪后同步查询直接命中。
+loadDictData().then(() => {
+  ensureDict();
+  ensurePhrases();
+  ensurePhraseVerbs();
+}).catch(() => { /* 预热失败不阻塞页面；点词路径会捕获并提示加载失败 */ });
 
 function str(value) {
   return value == null ? '' : String(value);
@@ -36,26 +60,29 @@ function inflate(b64) {
 
 function ensureDict() {
   if (core) return core;
-  const data = JSON.parse(inflate(DICTDATA));
+  if (!dictData) return null;   // 数据仍在后台下载：同步查询按未就绪处理
+  const data = JSON.parse(inflate(dictData.DICTDATA));
   core = {
     dict: data.dict || {},
     forms: data.forms || {},
     ox: data.ox || {},
     ec: data.ec || {},
   };
-  try { Object.assign(core.dict, JSON.parse(inflate(DICTFIX))); } catch { /* ignore */ }
+  try { Object.assign(core.dict, JSON.parse(inflate(dictData.DICTFIX))); } catch { /* ignore */ }
   return core;
 }
 
 function ensurePhrases() {
   if (phrases) return phrases;
-  phrases = JSON.parse(inflate(OXPHRASEDATA));
+  if (!dictData) return null;   // 数据仍在后台下载：同步查询按未就绪处理
+  phrases = JSON.parse(inflate(dictData.OXPHRASEDATA));
   return phrases;
 }
 
 function ensurePhraseVerbs() {
   if (phraseVerbs) return phraseVerbs;
-  phraseVerbs = JSON.parse(inflate(OXPHRASEPVDATA));
+  if (!dictData) return null;   // 数据仍在后台下载：同步查询按未就绪处理
+  phraseVerbs = JSON.parse(inflate(dictData.OXPHRASEPVDATA));
   return phraseVerbs;
 }
 
@@ -98,6 +125,7 @@ function deriveForms(word) {
 
 function rawHit(word) {
   const d = ensureDict();
+  if (!d) return null;   // 词库未就绪
   if (d.dict[word]) {
     const hit = { lemma: word, entry: d.dict[word], src: 'core' };
     if (d.ox[word]) hit.ox = d.ox[word];
@@ -109,6 +137,7 @@ function rawHit(word) {
 }
 
 export function lookup(word) {
+  if (!core) return null;   // 词库未就绪（后台下载中）：调用方有 fallback（保存原词）
   const w = cleanWord(word);
   if (!w) return null;
   const d = ensureDict();
@@ -127,6 +156,7 @@ export function lookup(word) {
 }
 
 export function lookupPhrase(phrase) {
+  if (!core) return null;   // 短语库未就绪（后台下载中）：调用方有 fallback（保存原词）
   const key = normalizePhrase(phrase);
   if (!key) return null;
   const ph = ensurePhrases();
@@ -570,6 +600,16 @@ function renderLoadError(word, err) {
   `;
 }
 
+/** 词库仍在后台下载时占位：就绪后由正常查词浮窗覆盖同一位置。 */
+function renderLoading(word) {
+  return `
+    <div class="dict-head">
+      <div class="cd-word"><span class="cd-w">${esc(word)}</span></div>
+    </div>
+    <div class="dict-notfound">词典加载中…（首次使用需下载数据包）</div>
+  `;
+}
+
 function contextFromNode(node) {
   let el = node?.nodeType === 1 ? node : node?.parentElement;
   while (el && !el.classList?.contains('sent') && !el.classList?.contains('para')) el = el.parentElement;
@@ -624,7 +664,7 @@ function positionPopover(pop, target) {
   pop.style.top = `${Math.round(y)}px`;
 }
 
-export function showPopover(target, word, result, { savedWords = new Set(), context = null, error = null } = {}) {
+export function showPopover(target, word, result, { savedWords = new Set(), context = null, error = null, loading = false } = {}) {
   const pop = ensurePopover();
   const content = pop.querySelector('.dict-content');
   const foot = pop.querySelector('.dict-foot');
@@ -636,6 +676,9 @@ export function showPopover(target, word, result, { savedWords = new Set(), cont
   if (error) {
     content.innerHTML = renderLoadError(displayWord, error);
     foot.textContent = '离线词库未就绪';
+  } else if (loading) {
+    content.innerHTML = renderLoading(displayWord);
+    foot.textContent = '词典数据下载中';
   } else if (result) {
     content.innerHTML = renderBody(norm, { word: displayWord, phrase: result.src === 'phrase' });
     foot.textContent = sourceLabel(result.src);
@@ -748,18 +791,29 @@ export function bindDictLookup(root, options = {}) {
     return asSavedSet(value);
   };
 
-  const openLookup = (target, text, context) => {
+  const openLookup = async (target, text, context) => {
     const display = String(text || '').replace(/\s+/g, ' ').trim();
     if (!display) return;
     const isPhrase = /\s/.test(display);
+    // 点词/划选入口等待词库就绪（已就绪则 loadDictData 立即返回）；
+    // 等待超过 800ms 先在浮窗位置给「词典加载中」反馈，就绪后被下方正常浮窗覆盖。
+    let loadingShown = false;
+    const loadingTimer = core ? null : setTimeout(() => {
+      loadingShown = true;
+      showPopover(target, display, null, { savedWords: getSavedWords(), context, loading: true });
+    }, 800);
     let result = null;
     let error = null;
     try {
+      await loadDictData();
       result = isPhrase ? lookupPhrase(display) : lookup(display);
     } catch (err) {
       console.error('查词失败', err);
       error = err;
     }
+    if (loadingTimer) clearTimeout(loadingTimer);
+    // 等待期间用户已把浮窗关掉（Esc/点外/换页），就绪后不再强行弹出。
+    if (loadingShown && popover && !popover.classList.contains('show')) return;
     showPopover(target, display, result, { savedWords: getSavedWords(), context, error });
   };
 
