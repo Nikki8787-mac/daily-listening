@@ -37,19 +37,31 @@ function setActiveNav(name) {
 // token 清除后恢复。每次 route() 开头按 token 现状刷新（含 hashchange 与首次装载）。
 const STUDENT_HIDDEN_NAVS = new Set(['library', 'stats', 'manage']);
 
+// 公网部署（GitHub Pages 等）：无本地后端，「今日/文库/统计/内容管理」等本地版
+// 页面不可用——学生模式恒开（导航裁剪），路由守卫只放行学生/教师可达页面。
+const IS_LOCAL_HOST = ['127.0.0.1', 'localhost'].includes(location.hostname);
+const PUBLIC_ALLOWED_RE = /^#\/(student|teacher|training|vocab|recite)/;
+
 function applyStudentNavMode() {
-  const student = Boolean(getCachedToken());
+  const student = IS_LOCAL_HOST ? Boolean(getCachedToken()) : true;
+  const hidden = IS_LOCAL_HOST ? STUDENT_HIDDEN_NAVS : new Set([...STUDENT_HIDDEN_NAVS, 'today']);
   document.querySelectorAll('#nav a').forEach((a) => {
-    if (STUDENT_HIDDEN_NAVS.has(a.dataset.nav)) a.style.display = student ? 'none' : '';
+    if (hidden.has(a.dataset.nav)) a.style.display = student ? 'none' : '';
   });
 }
 
 async function route() {
   applyStudentNavMode();
 
-  // 默认路由：无 hash 或 '#/' 时，有学生身份则进学生首页，否则维持今日页
+  // 公网路由守卫：未登录访客一律先注册；已登录学生只放行学生/教师可达页面
+  if (!IS_LOCAL_HOST && !PUBLIC_ALLOWED_RE.test(location.hash || '#/')) {
+    location.replace('#/student');
+    return;
+  }
+
+  // 默认路由：无 hash 或 '#/' 时，有学生身份则进学生首页；公网无身份进注册页
   if (!location.hash || location.hash === '#/') {
-    if (getCachedToken()) {
+    if (getCachedToken() || !IS_LOCAL_HOST) {
       location.replace('#/student');
       return;
     }
@@ -60,14 +72,14 @@ async function route() {
   // #/study 无 id：回到上次精听或今日
   if (hash === '#/study') {
     const last = lastEpisode();
-    location.replace(last ? `#/study/${last}` : '#/today');
+    location.replace(last ? `#/study/${last}` : (IS_LOCAL_HOST ? '#/today' : '#/student'));
     return;
   }
 
   // #/training 无参（顶栏「训练」）：回到上次训练集或今日
   if (hash === '#/training') {
     const last = lastEpisode();
-    location.replace(last ? `#/training/${last}` : '#/today');
+    location.replace(last ? `#/training/${last}` : (IS_LOCAL_HOST ? '#/today' : '#/student'));
     return;
   }
 
