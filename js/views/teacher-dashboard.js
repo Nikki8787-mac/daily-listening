@@ -1,10 +1,11 @@
 // 教师端学情看板：口令门（进入 / 首次激活 / 退出）+ 周期统计卡 + 打卡排名（行点开
-// 该生明细）+ CSV 导出 + 周任务发布面板（周选择 + manifest 篇目勾选 + 发布回显）。
+// 该生明细）+ CSV 导出 + 篇目库（manifest 卡片 + ▶ 预览训练，本周任务篇目标徽标）
+// + 周任务发布面板（周选择 + manifest 篇目勾选 + 发布回显）。
 // 教师身份缓存 localStorage 'dl:class:teacher'（便利层：进入后 fetchClassSettings
 // 复核，表被清/口令被改即回门）。数据走 class-cloud.js（云端为准）；名册按
 // student-home.js 先例直查 students 表；篇目清单读 static-pack/manifest.json。
 // 纯函数导出供测试：toCsv / periodRangeLabel / summarize / periodDetailRows /
-// studentDetailRows / resolveGate / resolveTeacherCache。
+// studentDetailRows / normalizeManifest / resolveGate / resolveTeacherCache。
 
 import {
   fetchClassSettings, ensureClassSettings,
@@ -186,11 +187,12 @@ async function fetchRoster(classCode) {
   return Array.isArray(rows) ? rows : [];
 }
 
-/** 篇目清单（manifest episodes → [{id, title, durationSec, sentenceCount}]）。 */
-async function fetchManifest() {
-  const res = await fetch(MANIFEST_URL);
-  if (!res.ok) throw new Error(`manifest HTTP ${res.status}`);
-  const data = await res.json().catch(() => null);
+/**
+ * manifest 归一（纯函数，导出供测试）：manifest JSON → [{id, title, durationSec,
+ * sentenceCount}]（audio/lesson 等预览用不到的字段丢弃）；无 id 条目剔除；
+ * data 非对象或无 episodes 数组 → 空数组。
+ */
+export function normalizeManifest(data) {
   const list = data && Array.isArray(data.episodes) ? data.episodes : [];
   return list
     .map((e) => ({
@@ -200,6 +202,18 @@ async function fetchManifest() {
       sentenceCount: Number(e?.sentenceCount) || 0,
     }))
     .filter((e) => e.id);
+}
+
+let manifestCache = null; // 模块级缓存：成功拉取过的篇目清单（失败不缓存，重试会再拉）
+
+/** 篇目清单：fetch manifest.json → normalizeManifest；成功结果模块级缓存避免重复拉。 */
+async function fetchManifest() {
+  if (manifestCache) return manifestCache;
+  const res = await fetch(MANIFEST_URL);
+  if (!res.ok) throw new Error(`manifest HTTP ${res.status}`);
+  const data = await res.json().catch(() => null);
+  manifestCache = normalizeManifest(data);
+  return manifestCache;
 }
 
 /** CSV 下载：Blob + 临时 <a download>（点击后释放 URL）。 */
@@ -365,6 +379,11 @@ function renderDashboard(container, identity) {
       </h3>
       <div class="stu-block"><p class="muted small">加载中…</p></div>
     </section>
+    <section class="card" id="tdLibraryCard">
+      <h3 class="card-title">📚 篇目库</h3>
+      <p class="muted small" style="margin:0 0 8px">新文章导入：在「内容管理」页导入 → 导出静态包 → 推送后自动出现在这里</p>
+      <div class="stu-block"><p class="muted small">加载中…</p></div>
+    </section>
     <section class="card" id="tdTaskCard" hidden>
       <h3 class="card-title">📌 发布周任务</h3>
       <div class="stu-block"><p class="muted small">加载中…</p></div>
@@ -373,6 +392,7 @@ function renderDashboard(container, identity) {
 
   const statsCard = container.querySelector('#tdStatsCard');
   const boardCard = container.querySelector('#tdBoardCard');
+  const libraryCard = container.querySelector('#tdLibraryCard');
   const taskCard = container.querySelector('#tdTaskCard');
   const seg = container.querySelector('#tdPeriodSeg');
   const periodLabel = container.querySelector('#tdPeriodLabel');
@@ -471,7 +491,47 @@ function renderDashboard(container, identity) {
     });
   }
 
-  // 区块三「发布周任务」：周选择 + manifest 篇目勾选 + 已发布回显 + 发布。
+  // 区块三「篇目库」：manifest 全部篇目卡片（时长分钟/句数 + 本周任务徽标）+
+  // 「▶ 预览训练」按钮（hash 进学生五步训练首页，本地版走本地后端完整数据；
+  // 教师用浏览器返回按钮回看板）。
+  async function loadLibrary(body) {
+    const monday = mondayISOOf(todayStr);
+    const [episodes, nearest] = await Promise.all([
+      fetchManifest(),
+      // 周任务拉取失败只降级徽标（不打整块错误条）；manifest 失败才走 runBlock 重试
+      fetchWeeklyTask(classCode, monday).catch(() => null),
+    ]);
+    const weekIds = nearest && String(nearest.week_start || '') === monday
+      ? new Set((Array.isArray(nearest.episode_ids) ? nearest.episode_ids : [])
+        .map((v) => String(v || '').trim()).filter(Boolean))
+      : new Set();
+
+    if (!episodes.length) {
+      body.innerHTML = '<p class="empty">static-pack 暂无篇目</p>';
+      return;
+    }
+    body.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:6px">
+        ${episodes.map((ep) => `
+          <div style="display:flex;align-items:center;gap:10px;border:2px solid var(--border);border-radius:10px;padding:8px 10px;background:var(--surface-2)">
+            <span style="flex:1;min-width:0">
+              <b>${esc(ep.title || `篇目 ${ep.id}`)}</b>
+              <span class="small muted" style="margin-left:6px">${Math.round(ep.durationSec / 60)} 分钟 · ${ep.sentenceCount} 句</span>
+            </span>
+            ${weekIds.has(ep.id) ? '<span class="badge badge-teal">本周任务中</span>' : ''}
+            <button class="btn btn-sm td-preview-btn" data-id="${esc(ep.id)}" type="button">▶ 预览训练</button>
+          </div>`).join('')}
+      </div>
+      <p class="small muted" style="margin:8px 0 0">预览与学生端五步训练一致，看完用浏览器返回按钮回到看板</p>`;
+
+    body.querySelectorAll('.td-preview-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        location.hash = `#/training/${btn.dataset.id}/listening`;
+      });
+    });
+  }
+
+  // 区块四「发布周任务」：周选择 + manifest 篇目勾选 + 已发布回显 + 发布。
   async function loadTaskBlock(body) {
     let weekOffset = 0; // 0=本周；-1 上一周…可无限回看；1=下周（发布上限，再往后禁选）
     const mondayOf = () => addDaysISO(mondayISOOf(todayStr), weekOffset * 7);
@@ -568,7 +628,7 @@ function renderDashboard(container, identity) {
     await refreshEps();
   }
 
-  // 周期切换：重跑统计 + 排名两个区块（周任务面板独立，不随周期变）。
+  // 周期切换：重跑统计 + 排名两个区块（篇目库/周任务面板独立，不随周期变）。
   seg.addEventListener('click', (e) => {
     const b = e.target.closest('button[data-period]');
     if (!b || b.dataset.period === period) return;
@@ -604,4 +664,5 @@ function renderDashboard(container, identity) {
   paintPeriod();
   runBlock(statsCard, loadStats);
   runBlock(boardCard, loadBoard);
+  runBlock(libraryCard, loadLibrary);
 }

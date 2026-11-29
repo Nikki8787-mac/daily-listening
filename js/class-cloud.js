@@ -89,6 +89,16 @@ export function clearCachedStudent() {
   try { localStorage.removeItem(STUDENT_CACHE_KEY); } catch { /* ignore */ }
 }
 
+const TEACHER_CACHE_KEY = 'dl:class:teacher'; // 本地缓存的教师身份 {classCode, teacherCode}
+
+export function setCachedTeacher(teacher) { lsSet(TEACHER_CACHE_KEY, JSON.stringify(teacher || null)); }
+export function getCachedTeacher() {
+  try { return JSON.parse(lsGet(TEACHER_CACHE_KEY) || 'null'); } catch { return null; }
+}
+export function clearCachedTeacher() {
+  try { localStorage.removeItem(TEACHER_CACHE_KEY); } catch { /* ignore */ }
+}
+
 // ---------- 学生身份 ----------
 
 /** 云端 students 行 → 前端学生对象（camelCase）。 */
