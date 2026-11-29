@@ -11,6 +11,7 @@ import {
 } from '../class-cloud.js';
 import { SUPABASE_URL, SUPABASE_KEY } from '../cloud.js';
 import { esc, toast, toastErr, fmtSeconds } from '../util.js';
+import { navIconHtml } from '../icons.js';
 
 // ---------- 纯工具（导出供测试 / 教师端复用） ----------
 
@@ -202,15 +203,15 @@ function renderHome(container, student) {
       <p class="muted">班级 ${esc(student.classCode)} · 第 ${weekNo} 周（按周一起算）</p>
     </section>
     <section class="card" id="stuTaskCard">
-      <h3 class="card-title">📌 本周任务</h3>
+      <h3 class="card-title">${navIconHtml('task', 18)} 本周任务</h3>
       <div class="stu-block"><p class="muted small">加载中…</p></div>
     </section>
     <section class="card" id="stuWeekCard">
-      <h3 class="card-title">🗓️ 我的本周</h3>
+      <h3 class="card-title">${navIconHtml('calendar', 18)} 我的本周</h3>
       <div class="stu-block"><p class="muted small">加载中…</p></div>
     </section>
     <section class="card" id="stuBoardCard">
-      <h3 class="card-title">🏆 本周排行</h3>
+      <h3 class="card-title">${navIconHtml('trophy', 18)} 本周排行</h3>
       <div class="stu-block"><p class="muted small">加载中…</p></div>
     </section>
   `;
