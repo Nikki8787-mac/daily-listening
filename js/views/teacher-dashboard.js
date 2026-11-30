@@ -15,6 +15,7 @@ import {
   computeLeaderboard, periodKey,
 } from '../class-cloud.js';
 import { SUPABASE_URL, SUPABASE_KEY } from '../cloud.js';
+import { api } from '../api.js';
 import { esc, toast, toastErr, fmtSeconds } from '../util.js';
 import {
   todayISOStr, mondayISOOf, addDaysISO, isoWeekNumber, buildTitleMap,
@@ -590,13 +591,21 @@ function renderDashboard(container, identity) {
       return;
     }
 
-    // 篇目标题：优先复用已加载的全班打卡行做映射，缺失时现拉一次；
-    // 拉取失败只降级为显示 episode_id，不打整块错误条。
+    // 篇目标题：优先读文库 episodes 接口（与文库列表同源、含全部篇目，没人打卡的
+    // 篇目也能显示标题）；本地不可用/失败再回退打卡行映射，最后兜底 episode_id。
     let titleMap = new Map();
     try {
-      const source = loadedCheckins.length ? loadedCheckins : await fetchClassCheckins(classCode);
-      titleMap = buildTitleMap(source);
-    } catch { /* 标题兜底失败 → id 兜底 */ }
+      const resp = await api.episodes({ limit: 200 });
+      (Array.isArray(resp?.items) ? resp.items : []).forEach((e) => {
+        if (e && e.id) titleMap.set(String(e.id), String(e.title || ''));
+      });
+    } catch { /* 本地后端不可用（公网教师端）时走下方打卡映射 */ }
+    if (!titleMap.size) {
+      try {
+        const source = loadedCheckins.length ? loadedCheckins : await fetchClassCheckins(classCode);
+        titleMap = buildTitleMap(source);
+      } catch { /* 标题兜底失败 → id 兜底 */ }
+    }
 
     body.innerHTML = `
       <div style="display:flex;flex-direction:column;gap:8px">
