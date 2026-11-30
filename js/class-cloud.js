@@ -290,6 +290,48 @@ export async function publishWeeklyTask(teacherCode, classCode, weekStartISO, ep
   return Array.isArray(saved) && saved.length ? saved[0] : null;
 }
 
+/**
+ * 拉班级全部已发布周任务（教师端历史任务列表输入）：按 week_start 降序，上限 200 行。
+ * 返回 weekly_tasks 原始行数组（含 id/week_start/episode_ids）；班级码为空返回 []。
+ */
+export async function fetchWeeklyTasks(classCode) {
+  const clean = String(classCode || '').trim();
+  if (!clean) return [];
+  const params = new URLSearchParams();
+  params.set('class_code', `eq.${clean}`);
+  params.set('order', 'week_start.desc');
+  params.set('limit', '200');
+  const rows = await request('GET', 'weekly_tasks', params);
+  return Array.isArray(rows) ? rows : [];
+}
+
+/**
+ * 教师删除周任务发布记录（只删 weekly_tasks 行，不动 checkins）。
+ * 先 GET class_settings 比对 teacher_code，不匹配抛 Error('教师口令不正确')
+ * （与 publishWeeklyTask 同款口令校验）；通过后按 (class_code, week_start) DELETE。
+ * 成功返回 {ok:true}。
+ */
+export async function deleteWeeklyTask(teacherCode, classCode, weekStartISO) {
+  const cleanClass = String(classCode || '').trim();
+  const cleanCode = String(teacherCode || '').trim();
+  if (!cleanClass || !weekStartISO) throw httpError(400, '班级码与周起始日期不能为空');
+
+  const settingParams = new URLSearchParams();
+  settingParams.set('class_code', `eq.${cleanClass}`);
+  settingParams.set('limit', '1');
+  const settingRows = await request('GET', 'class_settings', settingParams);
+  const setting = Array.isArray(settingRows) && settingRows.length ? settingRows[0] : null;
+  if (!setting || String(setting.teacher_code || '') !== cleanCode) {
+    throw httpError(403, '教师口令不正确');
+  }
+
+  const params = new URLSearchParams();
+  params.set('class_code', `eq.${cleanClass}`);
+  params.set('week_start', `eq.${weekStartISO}`);
+  await request('DELETE', 'weekly_tasks', params);
+  return { ok: true };
+}
+
 // ---------- 班级设置（教师口令门） ----------
 
 /**

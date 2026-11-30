@@ -1,23 +1,27 @@
-// 教师端学情看板：口令门（进入 / 首次激活 / 退出）+ 周期统计卡 + 打卡排名（行点开
-// 该生明细）+ CSV 导出 + 篇目库（manifest 卡片 + ▶ 预览训练，本周任务篇目标徽标）
-// + 周任务发布面板（周选择 + manifest 篇目勾选 + 发布回显）。
+// 教师端学情看板：口令门（进入 / 首次激活 / 退出）+ 待发布区（文库页「+ 发布」
+// 暂存的篇目 chips + 自定义起始日期 + 确认发布）+ 历史任务区（新→旧列表 + 删除
+// 发布记录）+ 周期统计卡 + 打卡排名（行点开该生明细）+ CSV 导出。
 // 教师身份缓存 localStorage 'dl:class:teacher'（便利层：进入后 fetchClassSettings
 // 复核，表被清/口令被改即回门）。数据走 class-cloud.js（云端为准）；名册按
-// student-home.js 先例直查 students 表；篇目清单读 static-pack/manifest.json。
+// student-home.js 先例直查 students 表；待发布暂存读 localStorage 'dl:pending-publish'
+// （library.js 写入，解析复用其导出的纯函数）。
 // 纯函数导出供测试：toCsv / periodRangeLabel / summarize / periodDetailRows /
-// studentDetailRows / normalizeManifest / resolveGate / resolveTeacherCache。
+// studentDetailRows / normalizeManifest / resolveGate / resolveTeacherCache /
+// historyRowLabel。
 
 import {
   fetchClassSettings, ensureClassSettings,
-  fetchClassCheckins, fetchWeeklyTask, publishWeeklyTask,
+  fetchClassCheckins, fetchWeeklyTasks, deleteWeeklyTask, publishWeeklyTask,
   computeLeaderboard, periodKey,
 } from '../class-cloud.js';
 import { SUPABASE_URL, SUPABASE_KEY } from '../cloud.js';
 import { esc, toast, toastErr, fmtSeconds } from '../util.js';
-import { todayISOStr, mondayISOOf, addDaysISO } from './student-home.js';
+import {
+  todayISOStr, mondayISOOf, addDaysISO, isoWeekNumber, buildTitleMap,
+} from './student-home.js';
+import { PENDING_PUBLISH_KEY, pendingPublishList, togglePendingPublish } from './library.js';
 
 const TEACHER_CACHE_KEY = 'dl:class:teacher';  // 教师身份缓存 {classCode, teacherCode}
-const MANIFEST_URL = './static-pack/manifest.json'; // 静态篇目清单（与 checkin-reporter 同源）
 
 const PERIODS = [
   { key: 'week', label: '本周' },
@@ -61,6 +65,25 @@ export function periodRangeLabel(period, refDate = '') {
   if (!key) return '';
   if (period === 'month') return key;
   return key.endsWith('-spring') ? `${key.slice(0, 4)} 春季学期` : `${key.slice(0, 4)} 秋季学期`;
+}
+
+const WEEKDAY_ZH = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+
+/**
+ * 历史任务行标签（纯函数，导出供测试）：'YYYY-MM-DD'（周任务的 week_start，
+ * 周一锚定）→ {dateLabel:'MM-DD', weekNo: ISO 周序号（student-home.isoWeekNumber
+ * 口径，跨年归下一年第 1 周）, weekday:'周一' 等中文星期}。非法日期返回 null。
+ */
+export function historyRowLabel(weekStartISO) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(weekStartISO || ''));
+  if (!m) return null;
+  const dt = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  if (dt.getFullYear() !== Number(m[1]) || dt.getMonth() !== Number(m[2]) - 1 || dt.getDate() !== Number(m[3])) return null;
+  return {
+    dateLabel: `${m[2]}-${m[3]}`,
+    weekNo: isoWeekNumber(weekStartISO),
+    weekday: WEEKDAY_ZH[dt.getDay()],
+  };
 }
 
 /**
@@ -202,18 +225,6 @@ export function normalizeManifest(data) {
       sentenceCount: Number(e?.sentenceCount) || 0,
     }))
     .filter((e) => e.id);
-}
-
-let manifestCache = null; // 模块级缓存：成功拉取过的篇目清单（失败不缓存，重试会再拉）
-
-/** 篇目清单：fetch manifest.json → normalizeManifest；成功结果模块级缓存避免重复拉。 */
-async function fetchManifest() {
-  if (manifestCache) return manifestCache;
-  const res = await fetch(MANIFEST_URL);
-  if (!res.ok) throw new Error(`manifest HTTP ${res.status}`);
-  const data = await res.json().catch(() => null);
-  manifestCache = normalizeManifest(data);
-  return manifestCache;
 }
 
 /** CSV 下载：Blob + 临时 <a download>（点击后释放 URL）。 */
@@ -360,7 +371,6 @@ function renderDashboard(container, identity) {
     <section class="card">
       <h3 class="card-title">📊 学情看板 · 班级 ${esc(classCode)}
         <span style="margin-left:auto;display:flex;gap:8px">
-          <button id="tdToggleTask" class="btn btn-sm">发布周任务</button>
           <button id="tdLogout" class="btn btn-sm">退出教师</button>
         </span>
       </h3>
@@ -368,6 +378,14 @@ function renderDashboard(container, identity) {
         ${PERIODS.map((p) => `<button type="button" data-period="${p.key}">${p.label}</button>`).join('')}
       </div>
       <p class="muted small" id="tdPeriodLabel" style="margin:8px 0 0"></p>
+    </section>
+    <section class="card" id="tdPendingCard" hidden>
+      <h3 class="card-title">📤 待发布</h3>
+      <div class="stu-block"></div>
+    </section>
+    <section class="card" id="tdHistoryCard">
+      <h3 class="card-title">🗂 历史任务</h3>
+      <div class="stu-block"><p class="muted small">加载中…</p></div>
     </section>
     <section class="card" id="tdStatsCard">
       <h3 class="card-title">📈 周期统计</h3>
@@ -379,21 +397,12 @@ function renderDashboard(container, identity) {
       </h3>
       <div class="stu-block"><p class="muted small">加载中…</p></div>
     </section>
-    <section class="card" id="tdLibraryCard">
-      <h3 class="card-title">📚 篇目库</h3>
-      <p class="muted small" style="margin:0 0 8px">新文章导入：在「内容管理」页导入 → 导出静态包 → 推送后自动出现在这里</p>
-      <div class="stu-block"><p class="muted small">加载中…</p></div>
-    </section>
-    <section class="card" id="tdTaskCard" hidden>
-      <h3 class="card-title">📌 发布周任务</h3>
-      <div class="stu-block"><p class="muted small">加载中…</p></div>
-    </section>
   `;
 
+  const pendingCard = container.querySelector('#tdPendingCard');
+  const historyCard = container.querySelector('#tdHistoryCard');
   const statsCard = container.querySelector('#tdStatsCard');
   const boardCard = container.querySelector('#tdBoardCard');
-  const libraryCard = container.querySelector('#tdLibraryCard');
-  const taskCard = container.querySelector('#tdTaskCard');
   const seg = container.querySelector('#tdPeriodSeg');
   const periodLabel = container.querySelector('#tdPeriodLabel');
 
@@ -491,144 +500,144 @@ function renderDashboard(container, identity) {
     });
   }
 
-  // 区块三「篇目库」：manifest 全部篇目卡片（时长分钟/句数 + 本周任务徽标）+
-  // 「▶ 预览训练」按钮（hash 进学生五步训练首页，本地版走本地后端完整数据；
-  // 教师用浏览器返回按钮回看板）。
-  async function loadLibrary(body) {
-    const monday = mondayISOOf(todayStr);
-    const [episodes, nearest] = await Promise.all([
-      fetchManifest(),
-      // 周任务拉取失败只降级徽标（不打整块错误条）；manifest 失败才走 runBlock 重试
-      fetchWeeklyTask(classCode, monday).catch(() => null),
-    ]);
-    const weekIds = nearest && String(nearest.week_start || '') === monday
-      ? new Set((Array.isArray(nearest.episode_ids) ? nearest.episode_ids : [])
-        .map((v) => String(v || '').trim()).filter(Boolean))
-      : new Set();
+  // ---------- 待发布区：文库页「+ 发布」的暂存篇目 → 选起始日期 → 确认发布 ----------
 
-    if (!episodes.length) {
-      body.innerHTML = '<p class="empty">static-pack 暂无篇目</p>';
+  function readPending() {
+    try {
+      return pendingPublishList(localStorage.getItem(PENDING_PUBLISH_KEY));
+    } catch { return []; }
+  }
+
+  function writePending(list) {
+    try { localStorage.setItem(PENDING_PUBLISH_KEY, JSON.stringify(list)); } catch { /* ignore */ }
+  }
+
+  // 同步重绘（无网络请求，不走 runBlock）：暂存为空 → 整区隐藏不占位。
+  function paintPending() {
+    const list = readPending();
+    pendingCard.hidden = !list.length;
+    if (!list.length) return;
+    const monday = mondayISOOf(todayStr);
+    pendingCard.querySelector('.stu-block').innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        ${list.map((it) => `
+          <span style="display:inline-flex;align-items:center;gap:6px;border:2px solid var(--border);border-radius:999px;padding:4px 10px;background:var(--surface-2)">
+            <b class="small">${esc(it.title || it.id)}</b>
+            <button class="td-pub-remove" data-id="${esc(it.id)}" type="button" title="移出待发布" style="border:none;background:none;cursor:pointer;padding:0;font-size:14px;line-height:1">×</button>
+          </span>`).join('')}
+        <button id="tdPubClear" class="btn btn-sm" type="button">清空</button>
+      </div>
+      <div class="row" style="margin-top:10px;align-items:center">
+        <span class="small">目标起始日期</span>
+        <input id="tdPubDate" type="date" value="${monday}" min="${monday}" style="font-size:15px;padding:8px">
+        <button id="tdPubConfirm" class="btn btn-primary" type="button">确认发布</button>
+      </div>
+      <p class="small muted" id="tdPubHint" style="margin:6px 0 0"></p>
+      <p class="small muted" style="margin:6px 0 0">同一起始日期重复发布 = 覆盖该周任务；起始日期不能早于本周一。</p>`;
+
+    const dateEl = pendingCard.querySelector('#tdPubDate');
+    const confirmBtn = pendingCard.querySelector('#tdPubConfirm');
+    const hintEl = pendingCard.querySelector('#tdPubHint');
+
+    // 日期校验：不得早于本周一（min 之外，手动输入也拦），不合法禁用发布按钮 + 提示。
+    function validateDate() {
+      const bad = !dateEl.value || dateEl.value < monday;
+      confirmBtn.disabled = bad;
+      hintEl.textContent = bad ? '起始日期不能是过去的周' : '';
+    }
+
+    confirmBtn.addEventListener('click', async () => {
+      const ids = readPending().map((it) => it.id);
+      if (!ids.length || !dateEl.value || dateEl.value < monday) { validateDate(); return; }
+      confirmBtn.disabled = true;
+      try {
+        await publishWeeklyTask(teacherCode, classCode, dateEl.value, ids); // upsert 覆盖语义
+        writePending([]); // 成功才清暂存；失败保留（口令错/网络断可重试）
+        toast(`已发布 ${dateEl.value} 起一周的任务（共 ${ids.length} 篇）`);
+        paintPending();
+        runBlock(historyCard, loadHistory); // 刷新历史任务区
+      } catch (err) {
+        toastErr(err);
+        confirmBtn.disabled = false;
+      }
+    });
+
+    pendingCard.querySelectorAll('.td-pub-remove').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        writePending(togglePendingPublish(readPending(), { id: btn.dataset.id }));
+        paintPending();
+      });
+    });
+    pendingCard.querySelector('#tdPubClear').addEventListener('click', () => {
+      writePending([]);
+      paintPending();
+    });
+
+    dateEl.addEventListener('change', validateDate);
+    dateEl.addEventListener('input', validateDate);
+    validateDate();
+  }
+
+  // ---------- 历史任务区：全部周任务新→旧 + 删除发布记录 ----------
+
+  async function loadHistory(body) {
+    const tasks = await fetchWeeklyTasks(classCode); // 失败 → 整块错误条（runBlock 兜底）
+    const rows = (Array.isArray(tasks) ? tasks : [])
+      .filter((t) => t && t.week_start)
+      .sort((a, b) => String(b.week_start).localeCompare(String(a.week_start)));
+    if (!rows.length) {
+      body.innerHTML = '<p class="empty">还没有发布过任务</p>';
       return;
     }
-    body.innerHTML = `
-      <div style="display:flex;flex-direction:column;gap:6px">
-        ${episodes.map((ep) => `
-          <div style="display:flex;align-items:center;gap:10px;border:2px solid var(--border);border-radius:10px;padding:8px 10px;background:var(--surface-2)">
-            <span style="flex:1;min-width:0">
-              <b>${esc(ep.title || `篇目 ${ep.id}`)}</b>
-              <span class="small muted" style="margin-left:6px">${Math.round(ep.durationSec / 60)} 分钟 · ${ep.sentenceCount} 句</span>
-            </span>
-            ${weekIds.has(ep.id) ? '<span class="badge badge-teal">本周任务中</span>' : ''}
-            <button class="btn btn-sm td-preview-btn" data-id="${esc(ep.id)}" type="button">▶ 预览训练</button>
-          </div>`).join('')}
-      </div>
-      <p class="small muted" style="margin:8px 0 0">预览与学生端五步训练一致，看完用浏览器返回按钮回到看板</p>`;
 
-    body.querySelectorAll('.td-preview-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        location.hash = `#/training/${btn.dataset.id}/listening`;
+    // 篇目标题：优先复用已加载的全班打卡行做映射，缺失时现拉一次；
+    // 拉取失败只降级为显示 episode_id，不打整块错误条。
+    let titleMap = new Map();
+    try {
+      const source = loadedCheckins.length ? loadedCheckins : await fetchClassCheckins(classCode);
+      titleMap = buildTitleMap(source);
+    } catch { /* 标题兜底失败 → id 兜底 */ }
+
+    body.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:8px">
+        ${rows.map((t) => {
+          const label = historyRowLabel(String(t.week_start))
+            || { dateLabel: String(t.week_start), weekNo: 0, weekday: '' };
+          const ids = (Array.isArray(t.episode_ids) ? t.episode_ids : [])
+            .map((v) => String(v || '').trim()).filter(Boolean);
+          return `
+            <div style="border:2px solid var(--border);border-radius:10px;padding:8px 10px;background:var(--surface-2)">
+              <div class="row-between">
+                <b>${esc(label.dateLabel)} · 第 ${label.weekNo} 周 · ${esc(label.weekday)}</b>
+                <button class="btn btn-sm td-hist-del" data-week="${esc(String(t.week_start))}" type="button">删除</button>
+              </div>
+              <div class="row" style="flex-wrap:wrap;gap:6px;margin-top:6px">
+                ${ids.length ? ids.map((id) => `
+                  <span class="small" style="border:1px solid var(--border);border-radius:999px;padding:2px 8px;background:var(--surface-2)">${esc(titleMap.get(id) || id)}</span>`).join('')
+                  : '<span class="small muted">（无篇目）</span>'}
+              </div>
+            </div>`;
+        }).join('')}
+      </div>
+      <p class="small muted" style="margin:8px 0 0">删除只移除发布记录，学生已练的打卡记录保留。</p>`;
+
+    body.querySelectorAll('.td-hist-del').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        if (!confirm(`确定删除 ${btn.dataset.week} 起的发布记录？（学生打卡记录保留）`)) return;
+        btn.disabled = true;
+        try {
+          await deleteWeeklyTask(teacherCode, classCode, btn.dataset.week);
+          toast('已删除');
+          runBlock(historyCard, loadHistory);
+        } catch (err) {
+          toastErr(err); // 含口令错误提示（教师码被改等）
+          btn.disabled = false;
+        }
       });
     });
   }
 
-  // 区块四「发布周任务」：周选择 + manifest 篇目勾选 + 已发布回显 + 发布。
-  async function loadTaskBlock(body) {
-    let weekOffset = 0; // 0=本周；-1 上一周…可无限回看；1=下周（发布上限，再往后禁选）
-    const mondayOf = () => addDaysISO(mondayISOOf(todayStr), weekOffset * 7);
-
-    body.innerHTML = `
-      <div style="display:flex;flex-direction:column;gap:10px">
-        <div class="row-between">
-          <div class="row">
-            <button id="tdWeekPrev" class="btn btn-sm" type="button">‹ 上一周</button>
-            <button id="tdWeekNext" class="btn btn-sm" type="button">下一周 ›</button>
-          </div>
-          <span class="small" id="tdWeekLabel" style="font-weight:700"></span>
-        </div>
-        <div id="tdEpList" style="display:flex;flex-direction:column;gap:6px"></div>
-        <div class="row">
-          <button id="tdPublish" class="btn btn-primary" type="button">发布本周任务</button>
-        </div>
-        <p class="small muted" style="margin:0">学生端首页只显示「最近一期 ≤ 所在周」的任务：发布未来周（如下周）不会立即改变学生当下看到的任务，到那一周自然生效。</p>
-      </div>`;
-
-    const weekLabel = body.querySelector('#tdWeekLabel');
-    const prevBtn = body.querySelector('#tdWeekPrev');
-    const nextBtn = body.querySelector('#tdWeekNext');
-    const listEl = body.querySelector('#tdEpList');
-    const publishBtn = body.querySelector('#tdPublish');
-    let episodes = [];
-
-    function paintWeek() {
-      const monday = mondayOf();
-      const tag = weekOffset === 0 ? '（本周）'
-        : weekOffset === 1 ? '（下周）'
-          : weekOffset === -1 ? '（上周）' : `（${-weekOffset} 周前）`;
-      weekLabel.textContent = `${monday} ~ ${addDaysISO(monday, 6)}${tag}`;
-      nextBtn.disabled = weekOffset >= 1; // 下周可发布，再往后禁选
-    }
-
-    // 拉所选周最近一期任务并重绘勾选列表。fetchWeeklyTask 返回「week_start ≤ 所选周」
-    // 的最近一期：仅当其 week_start 恰为所选周周一才算「该周已发布」，否则是更早周的
-    // 兜底任务（学生端当下生效的那期），勾选列表清空并提示。
-    async function refreshEps() {
-      const monday = mondayOf();
-      const nearest = await fetchWeeklyTask(classCode, monday);
-      const own = nearest && String(nearest.week_start || '') === monday
-        ? new Set((Array.isArray(nearest.episode_ids) ? nearest.episode_ids : [])
-          .map((v) => String(v || '').trim()).filter(Boolean))
-        : new Set();
-      const earlier = nearest && String(nearest.week_start || '') !== monday
-        ? String(nearest.week_start || '') : '';
-
-      if (!episodes.length) {
-        listEl.innerHTML = '<p class="empty">static-pack 暂无篇目</p>';
-        return;
-      }
-      listEl.innerHTML = `${earlier ? `<p class="small muted" style="margin:0">该周尚未发布任务；学生端当前生效的是 ${esc(earlier)} 起的那一期。</p>` : ''}
-        ${episodes.map((ep) => `
-          <label style="display:flex;align-items:center;gap:10px;border:2px solid var(--border);border-radius:10px;padding:8px 10px;background:var(--surface-2)">
-            <input type="checkbox" class="td-ep-check" value="${esc(ep.id)}" ${own.has(ep.id) ? 'checked' : ''}>
-            <span style="flex:1;min-width:0">
-              <b>${esc(ep.title || `篇目 ${ep.id}`)}</b>
-              <span class="small muted" style="margin-left:6px">${esc(fmtSeconds(ep.durationSec))} · ${ep.sentenceCount} 句</span>
-            </span>
-          </label>`).join('')}`;
-    }
-
-    prevBtn.addEventListener('click', () => {
-      weekOffset -= 1;
-      paintWeek();
-      refreshEps().catch(toastErr);
-    });
-    nextBtn.addEventListener('click', () => {
-      if (weekOffset >= 1) return; // 再往后禁选
-      weekOffset += 1;
-      paintWeek();
-      refreshEps().catch(toastErr);
-    });
-
-    publishBtn.addEventListener('click', async () => {
-      const ids = [...body.querySelectorAll('.td-ep-check:checked')].map((el) => el.value);
-      if (!ids.length) { toast('请先勾选至少一篇'); return; }
-      publishBtn.disabled = true;
-      try {
-        await publishWeeklyTask(teacherCode, classCode, mondayOf(), ids);
-        toast(`已发布 ${mondayOf()} 起一周的任务（共 ${ids.length} 篇）`);
-        await refreshEps(); // 回显更新
-      } catch (err) {
-        toastErr(err); // 含口令错误提示（教师码被改等）
-      } finally {
-        publishBtn.disabled = false;
-      }
-    });
-
-    paintWeek();
-    episodes = await fetchManifest(); // manifest 失败 → 整块错误条（runBlock 兜底）
-    await refreshEps();
-  }
-
-  // 周期切换：重跑统计 + 排名两个区块（篇目库/周任务面板独立，不随周期变）。
+  // 周期切换：重跑统计 + 排名两个区块（待发布/历史任务独立，不随周期变）。
   seg.addEventListener('click', (e) => {
     const b = e.target.closest('button[data-period]');
     if (!b || b.dataset.period === period) return;
@@ -646,15 +655,6 @@ function renderDashboard(container, identity) {
     downloadCsv(`checkins-${period}-${todayStr}.csv`, toCsv([CSV_HEADER, ...rows]));
   });
 
-  // 发布周任务面板：默认折叠；按钮展开/收起，展开时懒加载并滚动到位。
-  container.querySelector('#tdToggleTask').addEventListener('click', () => {
-    taskCard.hidden = !taskCard.hidden;
-    if (!taskCard.hidden) {
-      runBlock(taskCard, loadTaskBlock); // 每次展开重新加载（发布状态以云端为准）
-      taskCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  });
-
   // 退出教师：清缓存回门（经 hashchange 走 route() 重渲染）。
   container.querySelector('#tdLogout').addEventListener('click', () => {
     clearTeacherCache();
@@ -662,7 +662,8 @@ function renderDashboard(container, identity) {
   });
 
   paintPeriod();
+  paintPending(); // 同步渲染（暂存为空整区隐藏）
   runBlock(statsCard, loadStats);
   runBlock(boardCard, loadBoard);
-  runBlock(libraryCard, loadLibrary);
+  runBlock(historyCard, loadHistory);
 }
