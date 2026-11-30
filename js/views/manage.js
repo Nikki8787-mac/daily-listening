@@ -5,6 +5,10 @@
 // 音频/PDF 上传：POST /api/episodes/{id}/assets?kind=audio|pdf（multipart 字段 file），
 // 成功后重新拉取 lesson 刷新附件；上传的文件由后端放在 /uploads 静态挂载下。
 // 最近导入记录：GET /api/ingestion/runs（前端只保留当天记录再渲染，仅显示最近 10 条）。
+// AI 补全（DeepSeek，仅手动触发，不自动调用）：GET /api/episodes/{id}/ai-status 返回缺项
+// （has_zh/has_exercises/has_glossary + counts）渲染「⚠ 待补全」徽标；POST /api/episodes/{id}/ai-complete
+// 一次性生成中文翻译/听力理解题/词库。api.js 不在本功能改动范围，这两个端点用原生 fetch
+// 直连同源后端（学生模式 static pack 无此端点，管理页仅教师使用）。
 
 import { api } from '../api.js';
 import { esc, msToSecStr, toast, toastErr, originalBadge } from '../util.js';
@@ -94,6 +98,18 @@ export async function render(container) {
         <span class="small muted">抓取真实栏目页并批量导入新文章（重复自动跳过）。</span>
       </div>
       <div id="syncResult" style="margin-top:10px"></div>
+    </section>
+
+    <section class="card">
+      <h3 class="card-title">AI 补全（DeepSeek）</h3>
+      <p class="small muted">为自动导入的 BBC 篇目一键补齐缺失项：句级/行级中文翻译、听力理解题、词汇表。
+        点击「AI 生成」才调用 API（每篇约几分钱）；已有人工内容不会被覆盖。</p>
+      <div class="row">
+        <select id="aiEpSel" style="flex:1"></select>
+        <button class="btn btn-sm btn-primary" id="btnAiComplete">✨ AI 生成</button>
+      </div>
+      <div id="aiStatus" style="margin-top:8px"></div>
+      <div id="aiResult" style="margin-top:8px"></div>
     </section>
 
     <section class="card">
@@ -298,6 +314,7 @@ export async function render(container) {
       episodes = res.items;
       if (!res.items.length) {
         sel.innerHTML = '<option value="">库中暂无内容</option>';
+        refreshAiSelect();
         updateSummary();
         loadedFor = null;
         if (editorOpen) await loadDetail();
@@ -307,6 +324,7 @@ export async function render(container) {
         .map((e) => `<option value="${esc(e.id)}">${esc(e.title)}（${e.sentence_count}句）</option>`).join('');
       const wanted = selectId && res.items.some((e) => e.id === selectId) ? selectId : res.items[0].id;
       sel.value = wanted;
+      refreshAiSelect();
     } catch (err) { toastErr(err); return; }
     updateSummary();
     loadedFor = null;  // 列表已重建，强制下次展开时重新拉取详情
@@ -411,6 +429,108 @@ export async function render(container) {
   wireUpload('audio');
   wireUpload('pdf');
 
+  // ---------- AI 补全（DeepSeek） ----------
+  // api.js 不在本功能改动范围：这两个端点用原生 fetch（错误结构与 api.js request 保持一致）。
+  const aiSel = container.querySelector('#aiEpSel');
+  const aiStatusEl = container.querySelector('#aiStatus');
+  const aiResultEl = container.querySelector('#aiResult');
+  const AI_GEN_LABEL = '✨ AI 生成';
+  let aiStatusSeq = 0;  // loadAiStatus 序号：只认最新一次请求的结果
+
+  /** 重建 AI 补全下拉（保留当前选中项；refreshEpisodes 后同步刷新）。 */
+  function refreshAiSelect() {
+    if (!aiSel) return;
+    const prev = aiSel.value;
+    aiSel.innerHTML = episodes.length
+      ? episodes.map((e) => `<option value="${esc(e.id)}">${esc(e.title)}（${e.sentence_count}句）</option>`).join('')
+      : '<option value="">库中暂无内容</option>';
+    if (prev && episodes.some((e) => e.id === prev)) aiSel.value = prev;
+  }
+
+  async function fetchAiJson(path, options) {
+    const res = await fetch(path, options);
+    let data = null;
+    try { data = await res.json(); } catch { /* 非 JSON 响应保持 null */ }
+    if (!res.ok) {
+      const msg = (data && (data.detail || data.message)) || `HTTP ${res.status}`;
+      const err = new Error(typeof msg === 'string' ? msg : JSON.stringify(msg));
+      err.status = res.status;
+      err.data = data;
+      throw err;
+    }
+    return data;
+  }
+
+  /** ai-status → 缺项徽标：全部齐 → 绿「已完整」；否则红「⚠ 待补全」+ 逐项徽标。 */
+  function aiStatusHtml(st) {
+    const items = [
+      ['中文翻译', st.has_zh],
+      ['听力理解题', st.has_exercises],
+      ['词汇表', st.has_glossary],
+    ];
+    const counts = st.counts || {};
+    const summary = counts.listening !== undefined
+      ? `句级中文 ${counts.zh ?? 0}% · 听力题 ${counts.listening ?? 0} 道 · 词汇 ${counts.glossary ?? 0} 词`
+      : '';
+    if (items.every(([, ok]) => ok)) {
+      return `<p class="small"><span class="badge badge-teal">✅ 该篇已完整</span>`
+        + (summary ? ` <span class="muted">${esc(summary)}</span>` : '') + '</p>';
+    }
+    const missing = items.filter(([, ok]) => !ok).map(([label]) => label).join('、');
+    const badges = items.map(([label, ok]) =>
+      `<span class="badge ${ok ? 'badge-teal' : 'badge-yellow'}">${ok ? '✅' : '⚠'} ${esc(label)}</span>`).join(' ');
+    return `<p class="small"><span class="badge badge-red">⚠ 待补全：缺${esc(missing)}</span></p>`
+      + `<p class="small">${badges}${summary ? ` <span class="muted">${esc(summary)}</span>` : ''}</p>`;
+  }
+
+  async function loadAiStatus() {
+    const id = aiSel.value;
+    if (!id) { aiStatusEl.innerHTML = ''; return; }
+    const seq = ++aiStatusSeq;  // 丢弃过期响应：快速切换篇目时只认最后一次
+    try {
+      const st = await fetchAiJson(`/api/episodes/${encodeURIComponent(id)}/ai-status`);
+      if (seq !== aiStatusSeq || aiSel.value !== id) return;
+      aiStatusEl.innerHTML = aiStatusHtml(st);
+    } catch (err) {
+      if (seq !== aiStatusSeq || aiSel.value !== id) return;
+      aiStatusEl.innerHTML = `<p class="small" style="color:var(--red)">状态加载失败：${esc(err.message)}</p>`;
+    }
+  }
+
+  container.querySelector('#btnAiComplete').addEventListener('click', async () => {
+    const btn = container.querySelector('#btnAiComplete');  // 不用 event.currentTarget：await 后会置空
+    const id = aiSel.value;
+    if (!id) { toast('先选择要补全的篇目'); return; }
+    btn.disabled = true;
+    btn.textContent = '生成中…';
+    aiResultEl.innerHTML = '<p class="small muted">生成中…（真实调用 DeepSeek，约 10-60 秒，请勿重复点击）</p>';
+    try {
+      const res = await fetchAiJson(`/api/episodes/${encodeURIComponent(id)}/ai-complete`, { method: 'POST' });
+      const g = res.generated || {};
+      const parts = [`中文 <b>${g.zh ?? 0}</b> 句`, `听力题 <b>${g.exercises ?? 0}</b> 道`, `词汇 <b>${g.glossary ?? 0}</b> 词`];
+      if (g.lines) parts.push(`行级中文 <b>${g.lines}</b> 句`);
+      aiResultEl.innerHTML = `
+        <p class="small">✅ 补全完成：${parts.join(' · ')}${res.message ? `（${esc(res.message)}）` : ''}</p>
+        <p class="small muted">模型 ${esc(res.model || 'deepseek-chat')} · 消耗 ${res.tokens_used ?? '—'} tokens。
+          去<a href="#/study/${esc(id)}">学习页</a>或刷新文库即可查看新内容。</p>`;
+      toast(res.message ? `AI 补全：${res.message}` : 'AI 补全完成，可到文库查看');
+      await loadAiStatus();
+      if (editorOpen && current() === id) await loadDetail();  // 编辑器正显示该篇时同步刷新详情
+    } catch (err) {
+      aiResultEl.innerHTML = `<p class="small" style="color:var(--red)">生成失败（HTTP ${err.status ?? '—'}）：${esc(err.message)}</p>
+        <p class="small muted">以上为服务端返回的真实原因，未做掩盖。</p>`;
+      toastErr(err);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = AI_GEN_LABEL;
+    }
+  });
+
+  aiSel.addEventListener('change', () => {
+    aiResultEl.innerHTML = '';
+    loadAiStatus();
+  });
+
   // ---------- 全局 ----------
   container.querySelector('#editorSummary').addEventListener('click', toggleEditor);
   sel.addEventListener('change', async () => {
@@ -423,8 +543,10 @@ export async function render(container) {
   });
 
   updateSummary();  // 初始摘要行取 list[0]；详情惰性加载，不自动拉取
+  refreshAiSelect();
   await loadRuns();
   await loadSyncConfig();
+  loadAiStatus();  // 不阻塞首屏：徽标异步补上
 
   // 路由切走时销毁波形编辑器（app.js 切页前已 runDestroy，不会覆盖其它页面的旧 destroy）
   setDestroy(() => {
