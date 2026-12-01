@@ -16,7 +16,6 @@ import { saveVocab, deleteVocab, savedWordsFor, syncSavedWords } from '../../voc
 import { listVocab, listAllVocab } from '../../cloud.js';
 import { esc, fmtMs, toast, toastErr, PLAYBACK_RATES, snapToNearest } from '../../util.js';
 import { buildVocabMatcher, markVocabHtml, ensureVocabMarkCss } from '../../vocab-mark.js';
-import { bindVoiceSelect } from '../../tts.js';
 
 const RATE_KEY = 'dl:training:rate';
 // 会话内记忆精听模式（模块级：同一次页面会话内切步/刷新内容后保留；页面刷新回到默认段落精听）
@@ -199,12 +198,11 @@ export function mount(ctx, host) {
         }
         /* 段落无分行时英文整段容器：enchange 用 hidden 收起（本步不加载 practice.css，就地补规则） */
         .tr-listen .tr-para-en[hidden] { display: none; }
-        .tr-para-idx {
-          flex: none; min-width: 28px; height: 28px; padding: 0 4px;
-          display: inline-flex; align-items: center; justify-content: center;
-          font-size: 13px; font-weight: 800;
-          background: var(--bg); border: 2px solid var(--ink); border-radius: 8px;
-        }
+        /* 段落卡紧凑化（与单句卡协调）：压卡片 padding/行距与卡间距，文本框不再大片留白 */
+        .tr-listen .tr-rows { gap: 8px; }
+        .tr-listen .tr-para { padding: 7px 10px; gap: 4px; }
+        .tr-listen .tr-para .tr-row-main { gap: 3px; }
+        .tr-listen .tr-para .tr-para-en { margin-top: 0; padding: 4px 8px; }
       </style>
       <div class="row-between tr-listen-head">
         <div class="seg tr-seg" id="tlModeSeg" role="group" aria-label="精听模式">
@@ -233,7 +231,6 @@ export function mount(ctx, host) {
         <select class="rate-sel" id="tlRate" title="倍速">
           ${PLAYBACK_RATES.map((r) => `<option value="${r}">${r}x</option>`).join('')}
         </select>
-        <select class="rate-sel voice-sel" id="tlVoice" title="TTS 音色" hidden></select>
       </div>
       <div id="tlBody"></div>
       <div class="row-between tr-step-foot">
@@ -259,7 +256,6 @@ export function mount(ctx, host) {
   const seekEl = $('#tlSeek');
   const timeEl = $('#tlTime');
   const rateEl = $('#tlRate');
-  const voiceEl = $('#tlVoice');
 
   let currentMode = sessionMode === 'single' ? 'single' : 'para';
   let modeCleanup = null;   // 当前视图统一收口（两模式同一套形状）
@@ -344,13 +340,6 @@ export function mount(ctx, host) {
     rateEl.value = String(savedRate);
     ctx.player.setRate(savedRate);
 
-    // TTS 模式：传输条音色下拉（文件模式保持 hidden）
-    let unbindVoice = null;
-    if (ctx.player.isTTS()) {
-      voiceEl.hidden = false;
-      unbindVoice = bindVoiceSelect(voiceEl);
-    }
-
     ctx.player.onTick = (t) => {
       syncTime(t);
       if (extraTick) extraTick(t);
@@ -371,7 +360,6 @@ export function mount(ctx, host) {
       ctx.audio.removeEventListener('pause', onAudioPause);
       ctx.audio.removeEventListener('ended', onAudioEnded);
       ctx.audio.removeEventListener('loadedmetadata', onAudioMeta);
-      if (unbindVoice) unbindVoice();
       ctx.player.onTick = null;
       ctx.range.stop();
     };
@@ -398,7 +386,6 @@ export function mount(ctx, host) {
           return `
           <div class="tr-row tr-para${paraPlayable[si] ? '' : ' noplay'}"
                data-si="${si}" data-uid="${esc(firstUid)}">
-            <span class="tr-para-idx">${si + 1}</span>
             <div class="tr-row-main">
               <div class="tr-para-en"></div>
               ${hasLines ? '' : `<div class="tr-zh" ${ctx.showChinese ? '' : 'hidden'}>${esc(s.zh)}</div>`}

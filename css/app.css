@@ -222,17 +222,26 @@ body {
   box-shadow: 2px 2px 0 var(--ink);
 }
 
-/* ---------------- 顶栏右侧：全站字号/主题控件（js/global-ui.js 渲染进 #uiThemeControls） ----------------
+/* ---------------- 顶栏右侧：全局音色 + 字号/主题控件（js/global-ui.js 渲染） ----------------
    样式沿用题组控件原款（白底 + 深描边 + 硬投影），落在深紫顶栏上形成贴纸观感；
-   桌面绝对定位右上角（不扰动品牌/导航流），窄屏转静态行避免与品牌重叠。 */
-.ui-theme-controls {
+   .ui-top-controls 统一绝对定位右上角（不扰动品牌/导航流），窄屏转静态行避免与品牌重叠。 */
+.ui-top-controls {
   position: absolute;
   top: 12px;
   right: 16px;
   display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  z-index: 2;
+}
+
+.ui-theme-controls,
+.ui-tts-controls {
+  display: flex;
   gap: 6px;
   align-items: center;
-  z-index: 2;
 }
 
 .ui-size-btn {
@@ -257,7 +266,8 @@ body {
 }
 
 .ui-size-select,
-.ui-theme-select {
+.ui-theme-select,
+.ui-tts-select {
   font-family: inherit;
   font-size: 12px;
   font-weight: 700;
@@ -734,7 +744,7 @@ fieldset.disabled-zone legend {
 /* ---------------- 响应式 ---------------- */
 @media (max-width: 760px) {
   /* 顶栏控件：窄屏转静态行（品牌下方），避免与右上角品牌副标重叠 */
-  .ui-theme-controls { position: static; margin-top: 8px; }
+  .ui-top-controls { position: static; margin-top: 8px; justify-content: flex-start; }
 }
 
 @media (max-width: 640px) {

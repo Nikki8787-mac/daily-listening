@@ -1,23 +1,25 @@
 // 文库页：episode 列表，搜索 + 来源筛选 + 加载更多，进入五步训练。
 // 「+ 发布」：把篇目暂存进 localStorage['dl:pending-publish']（仅本地版文库页有此入口），
 // 教师再去学情页（teacher-dashboard）确认起始日期后发布到云端。
-// TTS 试听/合成（仅本地教师端）：音色下拉来自 GET /api/tts/voices，试听用浏览器
-// speechSynthesis 读第 1 句；「合成并打包」走后端 edge-tts 生成整篇 mp3 供学生端静态包使用。
+// TTS 合成（仅本地教师端）：音色由顶栏全局下拉控制（localStorage 'dl:tts:voice'），
+// 「合成并打包」走后端 edge-tts 生成整篇 mp3 供学生端静态包使用。
 
 import { api } from '../api.js';
 import { esc, toast, toastErr, originalBadge } from '../util.js';
 import { getCachedToken } from '../class-cloud.js';
-import { resolveVoice } from '../tts.js';
+import { trashIconHtml } from '../icons.js';
 
 const LIMIT = 20;
 
-// 教师端音色下拉：首项「自动 (Edge 优先)」= en-US-JennyNeural；其余为后端白名单
-// （GET /api/tts/voices 返回 [{id, name}]，name 为固定显示名）。
+// 全局音色键：'auto' 或白名单 id；auto 回落 en-US-JennyNeural。
+const TTS_VOICE_KEY = 'dl:tts:voice';
 const TTS_AUTO_ID = 'en-US-JennyNeural';
-const TTS_FALLBACK_VOICES = [
-  { id: 'en-US-GuyNeural', name: 'Guy (美)' },
-  { id: 'en-US-EmmaMultilingualNeural', name: 'Emma Multilingual (美)' },
-];
+
+function readGlobalTtsVoice() {
+  let stored = '';
+  try { stored = String(localStorage.getItem(TTS_VOICE_KEY) || '').trim(); } catch { /* ignore */ }
+  return (!stored || stored === 'auto') ? TTS_AUTO_ID : stored;
+}
 
 // ---------- 待发布暂存（纯函数导出供测试 / 教师端复用） ----------
 
@@ -66,48 +68,6 @@ function writePendingPublish(list) {
   try { localStorage.setItem(PENDING_PUBLISH_KEY, JSON.stringify(list)); } catch { /* 隐私模式等忽略 */ }
 }
 
-// ---------- TTS 音色（教师端下拉） ----------
-
-/** 音色下拉默认项：恒为「自动」（空串，合成时回落 Jenny）。 */
-export function defaultVoiceId() {
-  return '';
-}
-
-/** 白名单显示名 → 浏览器语音友好名（去掉「 (美)」「 (英)」后缀，供 resolveVoice 匹配）。 */
-function browserVoiceName(name) {
-  return String(name || '').replace(/\s*\((美|英)\)\s*$/, '');
-}
-
-/** 音色 <option> 列表：首项自动 + 白名单 name（value=ShortName，自动为空串）。 */
-export function voiceOptionsHtml(voices) {
-  const auto = '<option value="" data-friendly="auto">自动 (Edge 优先)</option>';
-  return auto + (Array.isArray(voices) ? voices : []).map((v) => {
-    const id = String(v?.id ?? '');
-    const name = String(v?.name ?? v?.id ?? '');
-    return `<option value="${esc(id)}" data-friendly="${esc(browserVoiceName(name))}">${esc(name)}</option>`;
-  }).join('');
-}
-
-/** GET /api/tts/voices；失败回落内置 Jenny/Emma，保证下拉可用（合成仍由后端报错）。 */
-async function loadVoices() {
-  try {
-    const res = await fetch('/api/tts/voices');
-    let data = null;
-    try { data = await res.json(); } catch { /* 非 JSON 保持 null */ }
-    const list = Array.isArray(data) ? data : (data?.items || []);
-    if (!res.ok) throw new Error((data && (data.detail || data.message)) || `HTTP ${res.status}`);
-    if (!list.length) throw new Error('音色列表为空');
-    return list;
-  } catch (err) {
-    console.warn('[library] 音色列表加载失败，使用内置音色', err);
-    return TTS_FALLBACK_VOICES;
-  }
-}
-
-function hasSpeechSynthesis() {
-  return typeof window !== 'undefined' && 'speechSynthesis' in window;
-}
-
 export async function render(container) {
   let source = '';
   let q = '';
@@ -137,61 +97,11 @@ export async function render(container) {
 
   // TTS 控件只给本地教师端渲染；学生模式（class token 存在）用纯静态包，不显示。
   const localOnly = !getCachedToken();
-  const voices = localOnly ? await loadVoices() : [];
-  let previewEp = '';        // 正在试听的 episode id（'': 未播放）
-  let previewUtterance = null;
-
-  function paintPreviewButtons() {
-    list.querySelectorAll('.tts-controls').forEach((row) => {
-      const btn = row.querySelector('.tts-preview');
-      if (btn) btn.textContent = row.dataset.ep === previewEp ? '■ 停止' : '▶ 试听';
-    });
-  }
-
-  function stopPreview() {
-    if (hasSpeechSynthesis()) window.speechSynthesis.cancel();
-    previewEp = '';
-    previewUtterance = null;
-    paintPreviewButtons();
-  }
-
-  async function playPreview(episodeId, row) {
-    if (previewEp === episodeId) { stopPreview(); return; }
-    stopPreview();
-    if (!hasSpeechSynthesis()) { toastErr(new Error('当前浏览器不支持语音试听')); return; }
-    const select = row.querySelector('.tts-voice');
-    const option = select && select.selectedOptions && select.selectedOptions[0];
-    const friendly = option ? (option.dataset.friendly || option.textContent) : 'auto';
-    let text = '';
-    try {
-      const lesson = await api.lesson(episodeId);
-      text = String(lesson?.sentences?.[0]?.en || '').trim();
-    } catch (err) { toastErr(err); return; }
-    if (!text) { toastErr(new Error('该篇没有可试听的句子')); return; }
-
-    const utterance = new SpeechSynthesisUtterance(text);
-    const voice = resolveVoice(friendly);
-    if (voice) { utterance.voice = voice; utterance.lang = voice.lang || 'en-US'; }
-    else { utterance.lang = 'en-US'; }
-    previewEp = episodeId;
-    previewUtterance = utterance;
-    const done = () => {
-      if (previewUtterance !== utterance) return;
-      previewEp = '';
-      previewUtterance = null;
-      paintPreviewButtons();
-    };
-    utterance.onend = done;
-    utterance.onerror = done;
-    paintPreviewButtons();
-    window.speechSynthesis.speak(utterance);
-  }
 
   async function synthEpisode(row) {
     const episodeId = row.dataset.ep;
     const btn = row.querySelector('.tts-synth');
-    // 自动项（空值）用 Jenny 的 id 合成；选具体项用该项 id
-    const voice = row.querySelector('.tts-voice')?.value || TTS_AUTO_ID;
+    const voice = readGlobalTtsVoice();
     const label = btn.textContent;
     btn.disabled = true;
     btn.textContent = '合成中…';
@@ -220,9 +130,7 @@ export async function render(container) {
     if (!localOnly) return '';
     return `
       <div class="row tts-controls" data-ep="${esc(item.id)}" style="margin-top:8px">
-        <select class="tts-voice" title="试听音色（Edge 微软神经语音）">${voiceOptionsHtml(voices)}</select>
-        <button class="btn btn-sm tts-preview" type="button" title="用浏览器语音试听该篇第 1 句">▶ 试听</button>
-        <button class="btn btn-sm tts-synth" type="button" title="用所选音色合成整篇 mp3，供学生端静态包播放">✨ 合成并打包</button>
+        <button class="btn btn-sm tts-synth" type="button" title="用顶栏所选音色合成整篇 mp3，供学生端静态包播放">✨ 合成并打包</button>
       </div>`;
   }
 
@@ -232,7 +140,7 @@ export async function render(container) {
   }
 
   function deleteBtnHtml(item) {
-    return `<button class="btn btn-sm ep-del-btn" data-id="${esc(item.id)}" data-title="${esc(item.title)}" type="button" title="删除该篇及全部训练/复习记录">🗑 删除</button>`;
+    return `<button class="btn btn-sm ep-del-btn" data-id="${esc(item.id)}" data-title="${esc(item.title)}" type="button" title="删除该篇及全部训练/复习记录" style="display:inline-flex;align-items:center;gap:4px">${trashIconHtml(14)}<span>删除</span></button>`;
   }
 
   function cardOf(item, pendingIds) {
@@ -271,7 +179,6 @@ export async function render(container) {
       if (!total) {
         list.innerHTML = '<section class="card"><p class="empty">文库还是空的：先运行后端种子脚本，或等导入接口上线。</p></section>';
       }
-      paintPreviewButtons();
     } catch (err) { toastErr(err); }
   }
 
@@ -287,12 +194,6 @@ export async function render(container) {
 
   // 「+ 发布」：暂存增删切换（不离开文库页），教师去学情页确认后发布。
   list.addEventListener('click', async (e) => {
-    const preview = e.target.closest('.tts-preview');
-    if (preview) {
-      const row = preview.closest('.tts-controls');
-      if (row) playPreview(row.dataset.ep, row);
-      return;
-    }
     const synth = e.target.closest('.tts-synth');
     if (synth) {
       const row = synth.closest('.tts-controls');
