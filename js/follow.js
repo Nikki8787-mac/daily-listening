@@ -143,7 +143,7 @@ function fillGap(timings, from, to, leftHit, rightHit, sentence) {
  */
 export function createFollowReader({ container, sentence, words, onWordChange } = {}) {
   if (!container) {
-    return { element: null, tick() {}, reset() {}, destroy() {} };
+    return { element: null, tick() {}, reset() {}, finish() {}, destroy() {} };
   }
 
   let spans = [];
@@ -274,5 +274,14 @@ export function createFollowReader({ container, sentence, words, onWordChange } 
 
   render();
 
-  return { element: container, tick, reset, destroy };
+  /** 收尾：全部词标为已读（past），清除跟随高亮——跨段/整篇读完时用。 */
+  function finish() {
+    for (const span of spans) {
+      span.classList.remove('follow-cur');
+      span.classList.add('follow-past');
+    }
+    current = -1;
+  }
+
+  return { element: container, tick, reset, finish, destroy };
 }

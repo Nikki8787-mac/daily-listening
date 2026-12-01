@@ -109,12 +109,15 @@ export function mount(ctx, host) {
     });
   }
 
-  /** 单句模式：.tr-en 是纯文本容器，按行重建 markVocabHtml 输出。 */
+  /** 单句模式：逐词 reader 渲染后容器内是 .follow-word → 加收藏 class；
+   *  无 follow-word（reader 未启用/无文本）时退回按行重建 markVocabHtml。 */
   function applySingleMarks(listEl) {
     listEl.querySelectorAll('.tr-row .tr-en').forEach((enEl) => {
+      if (enEl.querySelector('.follow-word')) return;   // 交给 applyParaMarks 同款 class 逻辑
       const row = ctx.getRow(enEl.closest('.tr-row')?.dataset.uid);
       if (row) enEl.innerHTML = markVocabHtml(row.en, vocabMatcher);
     });
+    applyParaMarks(listEl);
   }
 
   function refreshVocabMarks() {
@@ -509,17 +512,17 @@ export function mount(ctx, host) {
     const curReader = paraReaders.get(curRow ? curRow.sentenceIdx : -1);
     if (curReader) curReader.tick(ctx.player.nowMs());
 
-    // onTick 喂当前段 reader：已读词逐词变蓝；整篇播放跨段推进（后退时清其后各段残留蓝）
-    // TTS 模式：无词级时间轴，词级变蓝退化为整句行高亮（rowchange 驱动），只记已读段。
+    // onTick 喂当前段 reader：已读词逐词变蓝；整篇播放跨段推进（后退时清其后各段残留蓝）。
+    // 词级轴来源：whisper（原声篇）/ edge-tts（TTS 合成篇）——均有精确词时间，统一逐词跟随。
     const unbindTransport = bindTransport((t) => {
       const idx = ctx.player.currentIdx;
       if (idx < 0 || !paraReaders.size) return;
-      if (ctx.player.isTTS()) {
-        markParaPlayed(idx);
-        return;
-      }
-      if (lastParaIdx >= 0 && idx < lastParaIdx) {
-        paraReaders.forEach((reader, i) => { if (i > idx && reader.reset) reader.reset(); });
+      if (lastParaIdx < 0 || idx !== lastParaIdx) {
+        // 跨段：旧段收尾（全部词转已读、清跟随高亮），后续段清空，只留当前段逐词
+        paraReaders.forEach((reader, i) => {
+          if (i < idx) reader.finish && reader.finish();
+          else if (i > idx) reader.reset && reader.reset();
+        });
       }
       lastParaIdx = idx;
       const reader = paraReaders.get(idx);
@@ -543,6 +546,12 @@ export function mount(ctx, host) {
   // ---- 单句精听模式（保留既有实现）----
   function renderSingleMode() {
     bodyEl.innerHTML = `
+      <style>
+        /* 单句模式逐词高亮：与段落模式同款变蓝（样式块两模式各持一份，随模板重建） */
+        .tr-listen .follow-word { transition: color .15s; }
+        .tr-listen .follow-word.follow-past,
+        .tr-listen .follow-word.follow-cur { color: #376ad5; }
+      </style>
       <div class="tr-rows" id="tlRows">
         ${rows.map((row) => {
           return `
@@ -661,25 +670,48 @@ export function mount(ctx, host) {
       }
     });
 
+    // 逐词高亮：每行英文用 follow reader 渲染成 .follow-word span（与段落模式同一套
+    // 变蓝逻辑；无词级轴时 follow 内置词长估算兜底），onTick 按当前行窗口驱动。
+    const singleReaders = new Map();
+    listEl.querySelectorAll('.tr-row').forEach((el) => {
+      const row = ctx.getRow(el.dataset.uid);
+      const enEl = el.querySelector('.tr-en');
+      if (!row || !enEl) return;
+      try {
+        singleReaders.set(el.dataset.uid, createFollowReader({ container: enEl, sentence: row }));
+      } catch (err) { console.warn('单句逐词渲染失败', err); }
+    });
+    applySingleMarks(listEl);   // reader 覆盖后重刷收藏标记
+
+    const tickFollow = (t) => {
+      let activeUid = '';
+      for (const row of rows) {
+        if (row.playable && t >= row.startMs && t < row.endMs) { activeUid = row.uid; break; }
+      }
+      singleReaders.forEach((reader, uid) => {
+        if (uid === activeUid) reader.tick(t);
+        else reader.reset();
+      });
+    };
+
     applyZh();
     highlight(ctx.currentUid);
 
-    const unbindTransport = bindTransport(null);   // 单句模式 onTick 只做时间码
+    const unbindTransport = bindTransport(tickFollow);   // 时间码 + 逐词跟随
 
     return function cleanupSingle() {
       unsub();
       unbindDict();
       unbindTrack();
       listEl.removeEventListener('click', onListClick);
+      singleReaders.forEach((reader) => { try { reader.destroy(); } catch { /* ignore */ } });
+      singleReaders.clear();
       unbindTransport();   // range.stop + onTick=null + 摘本视图 audio 监听
     };
   }
 
   // ---- 模式切换：先收口当前视图，再渲染另一模式 ----
-  const HINTS = ctx.player.isTTS() ? {
-    para: 'TTS 精听：按句高亮 · 点段落卡朗读该段 · 空格整篇朗读',
-    single: 'TTS 精听：点句子朗读 · 点英文单词查词 · H 收藏',
-  } : {
+  const HINTS = {
     para: '点段落卡播放（播到段尾停）· 点英文单词查词 · 空格整篇播放',
     single: '点句子播放 · 点英文单词查词 · H 收藏',
   };
