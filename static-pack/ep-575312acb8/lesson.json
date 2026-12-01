@@ -1,0 +1,3720 @@
+{
+  "assets": {
+    "audio": {
+      "mime": "audio/mpeg",
+      "size_bytes": 0,
+      "url": "audio.m4a"
+    },
+    "pdf": {
+      "mime": "application/pdf",
+      "size_bytes": 0,
+      "url": "https://downloads.bbc.co.uk/learningenglish/features/tae/bbc_tae_can_we_see_sounds_as_shapes.pdf"
+    }
+  },
+  "difficult_sentence_ids": [],
+  "episode": {
+    "content_hash": "f68511dd61c8a3f62bdf996b640f0205c7458e6f7763cab21ec0e789858df444",
+    "created_at": "2026-11-25T17:32:57+00:00",
+    "description": "What shapes do you imagine when you hear the words",
+    "description_zh": "早在上世纪 20 年代，心理学家就曾发现人们会把某些声音和特定的形状联系在一起。随着神经科学和语言学研究的不断深入，这一现象也有了一个有趣的名字：“the bouba-kiki effect（波巴/奇奇效应）”。科学家发现，人们往往会把 “bouba” 这个毫无意义的词与圆润流畅的形状联系起来，而 “kiki” 则更容易让人联想到棱角分明、尖锐突出的形状。阅读本文，了解我们的大脑为什么能从声音中 “看” 出不同的形状，学习相关的英语词汇和语言知识。",
+    "id": "ep-575312acb8",
+    "ingestion_status": "ready",
+    "is_original": 0,
+    "needs_review": 1,
+    "published_at": "2026-11-23",
+    "push_date": "2026-11-23",
+    "source": "bbc",
+    "source_url": "https://www.bbc.co.uk/learningenglish/chinese/features/take-away-english/ep-261123",
+    "title": "Can we see sounds as shapes?",
+    "title_zh": "声音也有对应的形状吗？",
+    "updated_at": "2026-11-25T17:32:57+00:00",
+    "version": 1
+  },
+  "exercises": [
+    {
+      "expected": "a",
+      "id": 70,
+      "idx": 0,
+      "mode": "listening",
+      "options": [
+        "The bouba-kiki effect shows that people link sounds to shapes.",
+        "German psychologists invented the words 'maluma' and 'takete'.",
+        "English nouns for round objects are more common than others."
+      ],
+      "question": "What is the main idea of the passage?",
+      "question_zh": "这篇文章的主旨是什么？",
+      "type": "choice"
+    },
+    {
+      "expected": "b",
+      "id": 71,
+      "idx": 1,
+      "mode": "listening",
+      "options": [
+        "A jagged and pointy shape.",
+        "A soft and round shape.",
+        "A spiky and sharp shape."
+      ],
+      "question": "According to the passage, which shape is often matched with the word 'bouba'?",
+      "question_zh": "根据文章，哪个形状常与单词“bouba”匹配？",
+      "type": "choice"
+    },
+    {
+      "expected": "b",
+      "id": 72,
+      "idx": 2,
+      "mode": "listening",
+      "options": [
+        "Only English speakers match shapes to sounds.",
+        "About 95% of people across languages matched shapes to sounds in the same way.",
+        "People who cannot read or write cannot match shapes to sounds."
+      ],
+      "question": "What did Aleksandra Ćwiek's study find?",
+      "question_zh": "亚历山德拉·奇维克的研究发现了什么？",
+      "type": "choice"
+    },
+    {
+      "expected": "b",
+      "id": 73,
+      "idx": 3,
+      "mode": "listening",
+      "options": [
+        "True",
+        "False",
+        "Not given"
+      ],
+      "question": "The Himba speakers in Andrew Bremner's test had learned how to read and write.",
+      "question_zh": "安德鲁·布雷姆纳测试中的赫雷罗语说话者已经学会了读写。",
+      "type": "choice"
+    },
+    {
+      "expected": "[\"takete\", \"motor\", \"bilabial\", \"95\", \"Himba\"]",
+      "id": 74,
+      "idx": 4,
+      "mode": "listening",
+      "options": {
+        "rows": [
+          {
+            "label": "In 1929, Wolfgang Köhler found people matched shapes to the nonsense words 'maluma' and ___."
+          },
+          {
+            "label": "Ramachandran and Hubbard suggest a connection between sensory and ___ areas of the brain."
+          },
+          {
+            "label": "English nouns for round objects are more likely to have round vowels and ___ sounds."
+          },
+          {
+            "label": "About ___% of people across different languages matched the round shape to 'bouba'."
+          },
+          {
+            "label": "Speakers of ___, a Bantu language, also matched the shapes accordingly."
+          }
+        ]
+      },
+      "question": "Complete the table about the bouba-kiki effect.",
+      "question_zh": "完成关于bouba-kiki效应的表格。",
+      "type": "table_fill"
+    },
+    {
+      "expected": "[\"round\", \"spiky\", \"languages\", \"brain\", \"same\"]",
+      "id": 75,
+      "idx": 5,
+      "mode": "listening",
+      "options": {
+        "bank": [
+          "round",
+          "spiky",
+          "languages",
+          "brain",
+          "same",
+          "different",
+          "writing"
+        ]
+      },
+      "question": "Complete the summary with words from the bank. The bouba-kiki effect shows that people often link sounds to shapes. For example, the word 'bouba' is matched with a 1) ___ shape, while 'kiki' is matched with a 2) ___ shape. This effect is found across different 3) ___ and cultures. Researchers suggest that sound and mouth movements work together in the 4) ___. Even people with little exposure to Western culture, like the Himba, show the 5) ___ effect.",
+      "question_zh": "用词库中的词完成摘要。bouba-kiki效应表明人们常将声音与形状联系起来。例如，单词“bouba”与1) ___形状匹配，而“kiki”与2) ___形状匹配。这一效应在不同3) ___和文化中都有发现。研究人员认为声音和嘴部运动在4) ___中共同作用。即使是对西方文化接触很少的人，如赫雷罗人，也表现出5) ___效应。",
+      "type": "bank_fill"
+    },
+    {
+      "expected": "People matched shapes to nonsense words.",
+      "id": 76,
+      "idx": 6,
+      "mode": "listening",
+      "options": [],
+      "question": "What did Köhler find in 1929?",
+      "question_zh": "科勒在1929年发现了什么？",
+      "type": "short_answer"
+    },
+    {
+      "expected": "",
+      "id": 52,
+      "idx": 0,
+      "mode": "reading",
+      "options": [
+        "The bouba-kiki effect proves that languages use the same sounds and that people everywhere interpret words and shapes in exactly the same way.",
+        "The bouba-kiki effect shows that people from different languages and cultures can associate certain speech sounds with particular shapes, although cultural differences may influence how they interpret them.",
+        "The bouba-kiki effect shows that people learn to associate words with shapes mainly through reading and understanding the meanings of words."
+      ],
+      "question": "",
+      "question_zh": "为本文选择总结句。",
+      "type": "choice"
+    },
+    {
+      "expected": "People associated certain shapes with particular nonsense words.",
+      "id": 53,
+      "idx": 1,
+      "mode": "reading",
+      "options": [
+        "People associated certain shapes with particular nonsense words.",
+        "People understood the meanings of all nonsense words.",
+        "People matched round shapes with written words in English only."
+      ],
+      "question": "What did Wolfgang Köhler discover in his 1929 experiment?",
+      "question_zh": "根据文章内容选出正确的选项。",
+      "type": "choice"
+    },
+    {
+      "expected": "The brain connects sensory and motor areas, including the movements of the lips and tongue.",
+      "id": 54,
+      "idx": 2,
+      "mode": "reading",
+      "options": [
+        "People learn these associations only through reading.",
+        "The brain connects sensory and motor areas, including the movements of the lips and tongue.",
+        "People associate shapes with words based on their meanings."
+      ],
+      "question": "According to Ramachandran and Hubbard, what may explain why people associate 'bouba' with round shapes and 'kiki' with spiky shapes?",
+      "question_zh": "根据文章内容选出正确的选项。",
+      "type": "choice"
+    },
+    {
+      "expected": "True",
+      "id": 55,
+      "idx": 3,
+      "mode": "reading",
+      "options": [
+        "True",
+        "False",
+        "Not given"
+      ],
+      "question": "English nouns for round objects are more likely to contain round vowels and bilabial sounds than nouns for angular or spiky objects.",
+      "question_zh": "根据文章内容选出正确的选项。",
+      "type": "choice"
+    },
+    {
+      "expected": "Around 95% of people across different languages, cultures and age groups matched 'bouba' with round shapes and 'kiki' with spiky shapes.",
+      "id": 56,
+      "idx": 4,
+      "mode": "reading",
+      "options": [
+        "Only people who speak languages based on Roman orthography experience the bouba-kiki effect.",
+        "Around 95% of people across different languages, cultures and age groups matched 'bouba' with round shapes and 'kiki' with spiky shapes.",
+        "People from different cultures always interpret the shapes in exactly the same way."
+      ],
+      "question": "What did Aleksandra Ćwiek's study find about the bouba-kiki effect?",
+      "question_zh": "根据文章内容选出正确的选项。",
+      "type": "choice"
+    },
+    {
+      "expected": "False",
+      "id": 57,
+      "idx": 5,
+      "mode": "reading",
+      "options": [
+        "True",
+        "False",
+        "Not given"
+      ],
+      "question": "The study found that Himba speakers does not experience the bouba-kiki effect.",
+      "question_zh": "根据文章内容选出正确的选项。",
+      "type": "choice"
+    },
+    {
+      "expected": "1) contour 2) fluid 3) angular 4) integrated 5) interpret",
+      "id": 58,
+      "idx": 6,
+      "mode": "reading",
+      "options": [
+        "angular",
+        "bilabial",
+        "contour",
+        "fluid",
+        "integrated",
+        "interpret",
+        "revive"
+      ],
+      "question": "The bouba-kiki effect explores the relationship between speech sounds and shapes. Research suggests that people associate words with shapes that reflect the sound 1) _______ of the word, such as /b/ and /d/ or /m/ and /n/ as 2) _______ shapes and sounds like /k/, /p/ or /t/ as 3) _______ shapes. Scientists suggest that this may be connected to the way areas of the brain work together in an 4) _______ network. Studies across different languages and cultures have found similar patterns, although cultural differences may influence how people 5) _______ shapes.",
+      "question_zh": "用下列单词完成对本文的总结。",
+      "type": "short_answer"
+    }
+  ],
+  "glossary": [
+    {
+      "word": "arbitrary",
+      "zh": "任意的"
+    },
+    {
+      "word": "nonsense words",
+      "zh": "无意义单词"
+    },
+    {
+      "word": "synaesthesia",
+      "zh": "通感"
+    },
+    {
+      "word": "plosive",
+      "zh": "爆破音"
+    },
+    {
+      "word": "nasal",
+      "zh": "鼻音"
+    },
+    {
+      "word": "jagged",
+      "zh": "锯齿状的"
+    },
+    {
+      "word": "sensory",
+      "zh": "感觉的"
+    },
+    {
+      "word": "motor",
+      "zh": "运动的"
+    },
+    {
+      "word": "bilabial",
+      "zh": "双唇音"
+    },
+    {
+      "word": "orthography",
+      "zh": "正字法"
+    }
+  ],
+  "progress": null,
+  "sentences": [
+    {
+      "difficult": 0,
+      "en": "Have you ever thought about how the sounds of words would look if we made them into shapes? It might seem that the way we map sounds to meanings to create words is arbitrary, but in 1929, German psychologist Wolfgang Köhler found that people matched certain shapes to the nonsense words 'maluma' and 'takete'. Years later, neuroscientists Vilayanur Ramachandran and Edward Hubbard, best known for their research on synaesthesia, revived the experiment using the words 'bouba' and 'kiki'. They found their results were like Köhler's – that the shape representing voiced plosive sounds, like /b/ and /d/, or nasal consonants, like /m/ and /n/ are often considered soft and round, as in the word 'bouba'. The shape that represents unvoiced, sharp plosive sounds like /k/, /p/ and /t/ are jagged and pointy.",
+      "end_ms": 0,
+      "id": 31,
+      "idx": 0,
+      "last_attempt": null,
+      "lines": [
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "Have"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "you"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "ever"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "thought"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "about"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "how"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "sounds"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "of"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "words"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "would"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "look"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "if"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "we"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "made"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "them"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "into"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "shapes"
+              },
+              {
+                "blank": false,
+                "text": "? "
+              },
+              {
+                "blank": false,
+                "text": "It"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "might"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "seem"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "that"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "way"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "we"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "map"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "sounds"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "meanings"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "create"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "words"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "is"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "but"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "in"
+              },
+              {
+                "blank": false,
+                "text": " 1929, "
+              },
+              {
+                "blank": false,
+                "text": "German"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "psychologist"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Wolfgang"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "K"
+              },
+              {
+                "blank": false,
+                "text": "ö"
+              },
+              {
+                "blank": false,
+                "text": "hler"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "found"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "that"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "people"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "matched"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "certain"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "shapes"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "nonsense"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "words"
+              },
+              {
+                "blank": false,
+                "text": " '"
+              },
+              {
+                "blank": false,
+                "text": "maluma'"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " '"
+              },
+              {
+                "blank": false,
+                "text": "takete'"
+              },
+              {
+                "blank": false,
+                "text": ". "
+              },
+              {
+                "blank": false,
+                "text": "Years"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "later"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "neuroscientists"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Vilayanur"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Ramachandran"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Edward"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Hubbard"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "best"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "known"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "for"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "their"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "research"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "on"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "revived"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "experiment"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "using"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "words"
+              },
+              {
+                "blank": false,
+                "text": " '"
+              },
+              {
+                "blank": false,
+                "text": "bouba'"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " '"
+              },
+              {
+                "blank": false,
+                "text": "kiki'"
+              },
+              {
+                "blank": false,
+                "text": ". "
+              },
+              {
+                "blank": false,
+                "text": "They"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "found"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "their"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "results"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "were"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "like"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "K"
+              },
+              {
+                "blank": false,
+                "text": "ö"
+              },
+              {
+                "blank": false,
+                "text": "hler's"
+              },
+              {
+                "blank": false,
+                "text": " – "
+              },
+              {
+                "blank": false,
+                "text": "that"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "shape"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "representing"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "voiced"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "sounds"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "like"
+              },
+              {
+                "blank": false,
+                "text": " /"
+              },
+              {
+                "blank": false,
+                "text": "b"
+              },
+              {
+                "blank": false,
+                "text": "/ "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " /"
+              },
+              {
+                "blank": false,
+                "text": "d"
+              },
+              {
+                "blank": false,
+                "text": "/, "
+              },
+              {
+                "blank": false,
+                "text": "or"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "nasal"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "consonants"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "like"
+              },
+              {
+                "blank": false,
+                "text": " /"
+              },
+              {
+                "blank": false,
+                "text": "m"
+              },
+              {
+                "blank": false,
+                "text": "/ "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " /"
+              },
+              {
+                "blank": false,
+                "text": "n"
+              },
+              {
+                "blank": false,
+                "text": "/ "
+              },
+              {
+                "blank": false,
+                "text": "are"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "often"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "considered"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "soft"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "round"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "as"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "in"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "word"
+              },
+              {
+                "blank": false,
+                "text": " '"
+              },
+              {
+                "blank": false,
+                "text": "bouba'"
+              },
+              {
+                "blank": false,
+                "text": ". "
+              },
+              {
+                "blank": false,
+                "text": "The"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "shape"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "that"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "represents"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "unvoiced"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "sharp"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "plosive"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "sounds"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "like"
+              },
+              {
+                "blank": false,
+                "text": " /"
+              },
+              {
+                "blank": false,
+                "text": "k"
+              },
+              {
+                "blank": false,
+                "text": "/, /"
+              },
+              {
+                "blank": false,
+                "text": "p"
+              },
+              {
+                "blank": false,
+                "text": "/ "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " /"
+              },
+              {
+                "blank": false,
+                "text": "t"
+              },
+              {
+                "blank": false,
+                "text": "/ "
+              },
+              {
+                "blank": false,
+                "text": "are"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "jagged"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "pointy"
+              },
+              {
+                "blank": false,
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "Have you ever thought about how the sounds of words would look if we made them into shapes? It might seem that the way we map sounds to meanings to create words is arbitrary, but in 1929, German psychologist Wolfgang Köhler found that people matched certain shapes to the nonsense words 'maluma' and 'takete'. Years later, neuroscientists Vilayanur Ramachandran and Edward Hubbard, best known for their research on synaesthesia, revived the experiment using the words 'bouba' and 'kiki'. They found their results were like Köhler's – that the shape representing voiced plosive sounds, like /b/ and /d/, or nasal consonants, like /m/ and /n/ are often considered soft and round, as in the word 'bouba'. The shape that represents unvoiced, sharp plosive sounds like /k/, /p/ and /t/ are jagged and pointy.",
+          "end_ms": 65733,
+          "expected_words": [
+            "arbitrary",
+            "synaesthesia",
+            "plosive"
+          ],
+          "idx": 0,
+          "last_attempt": null,
+          "start_ms": 0,
+          "timing_source": "manual",
+          "uid": "ln-84",
+          "zh": "你有没有想过，如果我们把单词的声音变成形状，它们会是什么样子？我们用来创造单词的声音与意义之间的对应方式似乎很随意，但1929年，德国心理学家沃尔夫冈·科勒发现，人们会把某些形状与无意义单词“maluma”和“takete”匹配起来。多年后，神经科学家维拉亚努尔·拉马钱德兰和爱德华·哈伯德——他们以对通感的研究而闻名——用单词“bouba”和“kiki”重新进行了实验。他们发现结果与科勒的相似——代表浊爆破音（如/b/和/d/）或鼻辅音（如/m/和/n/）的形状通常被认为是柔软和圆润的，就像单词“bouba”一样。代表清音、尖锐爆破音（如/k/、/p/和/t/）的形状则是锯齿状和尖刺的。"
+        }
+      ],
+      "note": "",
+      "start_ms": 0,
+      "timing_note": "待校正",
+      "words": [],
+      "zh": "你有没有想过，如果我们把单词的声音变成形状，它们会是什么样子？我们用来创造单词的声音与意义之间的对应方式似乎很随意，但1929年，德国心理学家沃尔夫冈·科勒发现，人们会把某些形状与无意义单词“maluma”和“takete”匹配起来。多年后，神经科学家维拉亚努尔·拉马钱德兰和爱德华·哈伯德——他们以对通感的研究而闻名——用单词“bouba”和“kiki”重新进行了实验。他们发现结果与科勒的相似——代表浊爆破音（如/b/和/d/）或鼻辅音（如/m/和/n/）的形状通常被认为是柔软和圆润的，就像单词“bouba”一样。代表清音、尖锐爆破音（如/k/、/p/和/t/）的形状则是锯齿状和尖刺的。"
+    },
+    {
+      "difficult": 0,
+      "en": "Ramachandran and Hubbard suggest a connection between sensory and motor areas of the brain. According to their findings, sound contour and lip and tongue movements work within an integrated network that allows us to recognise sounds as shapes. Research published in the article 'Sound symbolism shapes the English language: The maluma/takete effect in English nouns', found that English nouns for round objects, such as ball, balloon and hoop, are more likely to have round vowels and bilabial sounds than nouns for more angular or spiky objects, such as spike, fork, or cactus. That could explain why 'bouba' is mapped as a fluid shape and 'kiki' is mapped to reflect the quick movements of the mouth. But does the bouba-kiki effect only occur in English and other languages based on Roman orthography?",
+      "end_ms": 0,
+      "id": 32,
+      "idx": 1,
+      "last_attempt": null,
+      "lines": [
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "Ramachandran"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Hubbard"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "suggest"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "a"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "connection"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "between"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "areas"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "of"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "brain"
+              },
+              {
+                "blank": false,
+                "text": ". "
+              },
+              {
+                "blank": false,
+                "text": "According"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "their"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "findings"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "sound"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "contour"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "lip"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "tongue"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "movements"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "work"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "within"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "an"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "integrated"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "network"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "that"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "allows"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "us"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "recognise"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "sounds"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "as"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "shapes"
+              },
+              {
+                "blank": false,
+                "text": ". "
+              },
+              {
+                "blank": false,
+                "text": "Research"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "published"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "in"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "article"
+              },
+              {
+                "blank": false,
+                "text": " '"
+              },
+              {
+                "blank": false,
+                "text": "Sound"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "symbolism"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "shapes"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "English"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "language"
+              },
+              {
+                "blank": false,
+                "text": ": "
+              },
+              {
+                "blank": false,
+                "text": "The"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "maluma"
+              },
+              {
+                "blank": false,
+                "text": "/"
+              },
+              {
+                "blank": false,
+                "text": "takete"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "effect"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "in"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "English"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "nouns'"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "found"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "that"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "English"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "nouns"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "for"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "round"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "objects"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "such"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "as"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "ball"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "balloon"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "hoop"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "are"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "more"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "likely"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "have"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "round"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "vowels"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "sounds"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "than"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "nouns"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "for"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "more"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "angular"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "or"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "spiky"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "objects"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "such"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "as"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "spike"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "fork"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "or"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "cactus"
+              },
+              {
+                "blank": false,
+                "text": ". "
+              },
+              {
+                "blank": false,
+                "text": "That"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "could"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "explain"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "why"
+              },
+              {
+                "blank": false,
+                "text": " '"
+              },
+              {
+                "blank": false,
+                "text": "bouba'"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "is"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "mapped"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "as"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "a"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "fluid"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "shape"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " '"
+              },
+              {
+                "blank": false,
+                "text": "kiki'"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "is"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "mapped"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "reflect"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "quick"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "movements"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "of"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "mouth"
+              },
+              {
+                "blank": false,
+                "text": ". "
+              },
+              {
+                "blank": false,
+                "text": "But"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "does"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "bouba"
+              },
+              {
+                "blank": false,
+                "text": "-"
+              },
+              {
+                "blank": false,
+                "text": "kiki"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "effect"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "only"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "occur"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "in"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "English"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "other"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "languages"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "based"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "on"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Roman"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "orthography"
+              },
+              {
+                "blank": false,
+                "text": "?"
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "Ramachandran and Hubbard suggest a connection between sensory and motor areas of the brain. According to their findings, sound contour and lip and tongue movements work within an integrated network that allows us to recognise sounds as shapes. Research published in the article 'Sound symbolism shapes the English language: The maluma/takete effect in English nouns', found that English nouns for round objects, such as ball, balloon and hoop, are more likely to have round vowels and bilabial sounds than nouns for more angular or spiky objects, such as spike, fork, or cactus. That could explain why 'bouba' is mapped as a fluid shape and 'kiki' is mapped to reflect the quick movements of the mouth. But does the bouba-kiki effect only occur in English and other languages based on Roman orthography?",
+          "end_ms": 131466,
+          "expected_words": [
+            "sensory",
+            "motor",
+            "bilabial"
+          ],
+          "idx": 0,
+          "last_attempt": null,
+          "start_ms": 65733,
+          "timing_source": "manual",
+          "uid": "ln-85",
+          "zh": "拉马钱德兰和哈伯德提出，大脑的感觉区和运动区之间存在联系。根据他们的发现，声音轮廓以及嘴唇和舌头的运动在一个整合的网络中协同工作，使我们能够将声音识别为形状。发表在《声音象征塑造英语：英语名词中的maluma/takete效应》一文中的研究发现，英语中表示圆形物体的名词（如ball、balloon和hoop）比表示更有棱角或尖刺物体的名词（如spike、fork或cactus）更可能具有圆润的元音和双唇音。这或许可以解释为什么“bouba”被映射为流畅的形状，而“kiki”则被映射为反映嘴部快速运动的形状。但bouba-kiki效应只出现在英语和其他基于罗马正字法的语言中吗？"
+        }
+      ],
+      "note": "",
+      "start_ms": 0,
+      "timing_note": "待校正",
+      "words": [],
+      "zh": "拉马钱德兰和哈伯德提出，大脑的感觉区和运动区之间存在联系。根据他们的发现，声音轮廓以及嘴唇和舌头的运动在一个整合的网络中协同工作，使我们能够将声音识别为形状。发表在《声音象征塑造英语：英语名词中的maluma/takete效应》一文中的研究发现，英语中表示圆形物体的名词（如ball、balloon和hoop）比表示更有棱角或尖刺物体的名词（如spike、fork或cactus）更可能具有圆润的元音和双唇音。这或许可以解释为什么“bouba”被映射为流畅的形状，而“kiki”则被映射为反映嘴部快速运动的形状。但bouba-kiki效应只出现在英语和其他基于罗马正字法的语言中吗？"
+    },
+    {
+      "difficult": 0,
+      "en": "Well, despite words across languages having completely different forms, a study by experimental linguist Aleksandra Ćwiek found that around 95% of people across different languages, cultures, and age groups matched the round shape to 'bouba' and the spiky shape to 'kiki'. Professor of Developmental Psychology at the University of Birmingham Andrew Bremner also tested the bouba-kiki effect. He found that speakers of Himba, a Bantu language spoken in Namibia, also matched the shapes accordingly, even though participants hadn't learned how to read or write and had minimal exposure to Western culture. This suggests that while culture can influence how people interpret shapes, people across many languages and cultures tend to see the words bouba and kiki in the same way.",
+      "end_ms": 0,
+      "id": 33,
+      "idx": 2,
+      "last_attempt": null,
+      "lines": [
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "Well"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "despite"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "words"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "across"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "languages"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "having"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "completely"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "different"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "forms"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "a"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "study"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "by"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "linguist"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Aleksandra"
+              },
+              {
+                "blank": false,
+                "text": " Ć"
+              },
+              {
+                "blank": false,
+                "text": "wiek"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "found"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "that"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "around"
+              },
+              {
+                "blank": false,
+                "text": " 95% "
+              },
+              {
+                "blank": false,
+                "text": "of"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "people"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "across"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "different"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "languages"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "cultures"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "age"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "groups"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "matched"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "round"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "shape"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " '"
+              },
+              {
+                "blank": false,
+                "text": "bouba'"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "spiky"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "shape"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " '"
+              },
+              {
+                "blank": false,
+                "text": "kiki'"
+              },
+              {
+                "blank": false,
+                "text": ". "
+              },
+              {
+                "blank": false,
+                "text": "Professor"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "of"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Developmental"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Psychology"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "at"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "University"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "of"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Birmingham"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Andrew"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Bremner"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "also"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "tested"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "bouba"
+              },
+              {
+                "blank": false,
+                "text": "-"
+              },
+              {
+                "blank": false,
+                "text": "kiki"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "effect"
+              },
+              {
+                "blank": false,
+                "text": ". "
+              },
+              {
+                "blank": false,
+                "text": "He"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "found"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "that"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "speakers"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "of"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Himba"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "a"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Bantu"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "language"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "spoken"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "in"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Namibia"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "also"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "matched"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "shapes"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "even"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "though"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "hadn't"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "learned"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "how"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "read"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "or"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "write"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "had"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "minimal"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "exposure"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Western"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "culture"
+              },
+              {
+                "blank": false,
+                "text": ". "
+              },
+              {
+                "blank": false,
+                "text": "This"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "suggests"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "that"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "while"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "culture"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "can"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "influence"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "how"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "people"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "interpret"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "shapes"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "people"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "across"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "many"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "languages"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "cultures"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "tend"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "see"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "words"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "bouba"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "kiki"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "in"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "same"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "way"
+              },
+              {
+                "blank": false,
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "Well, despite words across languages having completely different forms, a study by experimental linguist Aleksandra Ćwiek found that around 95% of people across different languages, cultures, and age groups matched the round shape to 'bouba' and the spiky shape to 'kiki'. Professor of Developmental Psychology at the University of Birmingham Andrew Bremner also tested the bouba-kiki effect. He found that speakers of Himba, a Bantu language spoken in Namibia, also matched the shapes accordingly, even though participants hadn't learned how to read or write and had minimal exposure to Western culture. This suggests that while culture can influence how people interpret shapes, people across many languages and cultures tend to see the words bouba and kiki in the same way.",
+          "end_ms": 194989,
+          "expected_words": [
+            "experimental",
+            "accordingly",
+            "participants"
+          ],
+          "idx": 0,
+          "last_attempt": null,
+          "start_ms": 131466,
+          "timing_source": "manual",
+          "uid": "ln-86",
+          "zh": "尽管不同语言中的单词形式完全不同，实验语言学家亚历山德拉·奇维克的一项研究发现，不同语言、文化和年龄组中约95%的人会将圆形形状与“bouba”匹配，将尖刺形状与“kiki”匹配。伯明翰大学发展心理学教授安德鲁·布雷姆纳也测试了bouba-kiki效应。他发现，纳米比亚所说的班图语系语言赫雷罗语的说话者也能相应地匹配形状，尽管参与者没有学过读写，并且对西方文化的接触极少。这表明，虽然文化可以影响人们解读形状的方式，但许多语言和文化背景下的人们倾向于以相同的方式看待bouba和kiki这两个词。"
+        }
+      ],
+      "note": "",
+      "start_ms": 0,
+      "timing_note": "待校正",
+      "words": [],
+      "zh": "尽管不同语言中的单词形式完全不同，实验语言学家亚历山德拉·奇维克的一项研究发现，不同语言、文化和年龄组中约95%的人会将圆形形状与“bouba”匹配，将尖刺形状与“kiki”匹配。伯明翰大学发展心理学教授安德鲁·布雷姆纳也测试了bouba-kiki效应。他发现，纳米比亚所说的班图语系语言赫雷罗语的说话者也能相应地匹配形状，尽管参与者没有学过读写，并且对西方文化的接触极少。这表明，虽然文化可以影响人们解读形状的方式，但许多语言和文化背景下的人们倾向于以相同的方式看待bouba和kiki这两个词。"
+    },
+    {
+      "difficult": 0,
+      "en": "So, can you sense the shapes of certain words in your native language? And do those shapes change depending on the sounds in the words?",
+      "end_ms": 0,
+      "id": 34,
+      "idx": 3,
+      "last_attempt": null,
+      "lines": [
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "So"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "can"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "you"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "sense"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "shapes"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "of"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "words"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "in"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "your"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "native"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": "? "
+              },
+              {
+                "blank": false,
+                "text": "And"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "do"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "those"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "shapes"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "change"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "on"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "sounds"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "in"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "words"
+              },
+              {
+                "blank": false,
+                "text": "?"
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "So, can you sense the shapes of certain words in your native language? And do those shapes change depending on the sounds in the words?",
+          "end_ms": 206040,
+          "expected_words": [
+            "certain",
+            "language",
+            "depending"
+          ],
+          "idx": 0,
+          "last_attempt": null,
+          "start_ms": 194989,
+          "timing_source": "manual",
+          "uid": "ln-87",
+          "zh": "那么，你能感觉到母语中某些单词的形状吗？这些形状会因单词中的声音而改变吗？"
+        }
+      ],
+      "note": "",
+      "start_ms": 0,
+      "timing_note": "待校正",
+      "words": [],
+      "zh": "那么，你能感觉到母语中某些单词的形状吗？这些形状会因单词中的声音而改变吗？"
+    }
+  ]
+}

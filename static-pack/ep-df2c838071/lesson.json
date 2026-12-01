@@ -1,0 +1,3652 @@
+{
+  "assets": {
+    "audio": {
+      "mime": "audio/mpeg",
+      "size_bytes": 782784,
+      "url": "audio.m4a"
+    },
+    "pdf": {
+      "mime": "application/pdf",
+      "size_bytes": 0,
+      "url": "https://downloads.bbc.co.uk/learningenglish/features/tae/bbc_tae_a_guide_to_winter_wellbeing.pdf"
+    }
+  },
+  "difficult_sentence_ids": [],
+  "episode": {
+    "content_hash": "96886764b03e979018524ef5602646d1c6cedd7abe5f80dfb27089b296f6e5ea",
+    "created_at": "2026-11-29T18:04:00+00:00",
+    "description": "Do you hate the cold, dark days in winter?",
+    "description_zh": "寒冬已经来临，阴沉的天气是否也给你带来了 “winter blues（冬季情绪低落）”？如果你也钟爱夏日阳光，会因为寒冷漫长的冬天到来而情绪低落，那么这篇文章正适合你！其实，在冬天，多晒晒白天的阳光、保持适度运动，哪怕只是做做家务或悠闲地散散步，再和亲友保持联系，都能为身心注入温暖与能量。本期节目将带你解锁如何在冬季保持身心愉悦的方法。",
+    "id": "ep-df2c838071",
+    "ingestion_status": "ready",
+    "is_original": 0,
+    "needs_review": 1,
+    "published_at": "2026-11-30",
+    "push_date": "2026-11-30",
+    "source": "bbc",
+    "source_url": "https://www.bbc.co.uk/learningenglish/chinese/features/take-away-english/ep-261130",
+    "title": "A guide to winter wellbeing",
+    "title_zh": "如何在冬季保持身心愉悦",
+    "updated_at": "2026-11-29T18:04:00+00:00",
+    "version": 1
+  },
+  "exercises": [
+    {
+      "expected": "a",
+      "id": 77,
+      "idx": 0,
+      "mode": "listening",
+      "options": [
+        "How to stay healthy and happy in winter",
+        "Why winter weather is colder and wetter",
+        "How to exercise outdoors in winter"
+      ],
+      "question": "What is the main idea of the passage?",
+      "question_zh": "这篇文章的主旨是什么？",
+      "type": "choice"
+    },
+    {
+      "expected": "b",
+      "id": 78,
+      "idx": 1,
+      "mode": "listening",
+      "options": [
+        "Warm blankets",
+        "Natural light",
+        "Online classes"
+      ],
+      "question": "According to the passage, what helps regulate our circadian rhythm?",
+      "question_zh": "根据文章，什么有助于调节我们的生物钟？",
+      "type": "choice"
+    },
+    {
+      "expected": "a",
+      "id": 79,
+      "idx": 2,
+      "mode": "listening",
+      "options": [
+        "True",
+        "False",
+        "Not given"
+      ],
+      "question": "'Zone zero exercise' includes light housework, stretches and a gentle stroll.",
+      "question_zh": "“零区运动”包括轻松的家务、伸展运动和悠闲的散步。",
+      "type": "choice"
+    },
+    {
+      "expected": "c",
+      "id": 80,
+      "idx": 3,
+      "mode": "listening",
+      "options": [
+        "Catching the limited daylight",
+        "Keeping in contact with loved ones",
+        "Spending more money on winter clothes"
+      ],
+      "question": "Which of the following is NOT recommended by the UK's National Health Service?",
+      "question_zh": "以下哪项不是英国国家医疗服务体系推荐的？",
+      "type": "choice"
+    },
+    {
+      "expected": "[\"sunlight\", \"boost\", \"pick-me-up\", \"daylight\"]",
+      "id": 81,
+      "idx": 4,
+      "mode": "listening",
+      "options": {
+        "rows": [
+          {
+            "label": "A big risk factor for low moods is a lack of ___."
+          },
+          {
+            "label": "Movement is a well-known mood ___."
+          },
+          {
+            "label": "Keeping in touch with people can provide a ___."
+          },
+          {
+            "label": "The UK's National Health Service recommends catching the limited ___."
+          }
+        ]
+      },
+      "question": "Complete the table about winter wellbeing tips.",
+      "question_zh": "完成关于冬季健康小贴士的表格。",
+      "type": "table_fill"
+    },
+    {
+      "expected": "[\"sunlight\", \"moving\", \"pick-me-up\", \"movement\", \"expensive\"]",
+      "id": 82,
+      "idx": 5,
+      "mode": "listening",
+      "options": {
+        "bank": [
+          "sunlight",
+          "moving",
+          "pick-me-up",
+          "movement",
+          "expensive",
+          "cheap",
+          "sleeping"
+        ]
+      },
+      "question": "Winter brings colder weather and shorter days. A lack of 1) ___ can affect our mood and sleep. When it is hard to go outside, find ways to keep 2) ___ indoors. Staying connected with loved ones can give you a 3) ___ on a dark day. The UK's National Health Service recommends simple 4) ___ and catching daylight. In short, keeping well in winter doesn't have to be 5) ___.",
+      "question_zh": "冬季带来更冷的天气和更短的白昼。缺乏1) ___会影响我们的情绪和睡眠。当难以出门时，找方法在室内保持2) ___。与亲人保持联系能在黑暗的日子里给你3) ___。英国国家医疗服务体系推荐简单4) ___和抓住日光。简而言之，冬季保持健康并不一定5) ___。",
+      "type": "bank_fill"
+    },
+    {
+      "expected": "Natural light",
+      "id": 83,
+      "idx": 6,
+      "mode": "listening",
+      "options": [],
+      "question": "What can help improve our sleep quality according to the passage?",
+      "question_zh": "根据文章，什么有助于改善我们的睡眠质量？",
+      "type": "short_answer"
+    },
+    {
+      "expected": "It's about to get cold and dark",
+      "id": 59,
+      "idx": 0,
+      "mode": "reading",
+      "options": [
+        "Expensive hobbies",
+        "People",
+        "Get the light on your face",
+        "Winter wellbeing won't cost you",
+        "Move your body",
+        "It's about to get cold and dark"
+      ],
+      "question": "Paragraph 1",
+      "question_zh": "将标题和段落配对。",
+      "type": "choice"
+    },
+    {
+      "expected": "Get the light on your face",
+      "id": 60,
+      "idx": 1,
+      "mode": "reading",
+      "options": [
+        "Expensive hobbies",
+        "People",
+        "Get the light on your face",
+        "Winter wellbeing won't cost you",
+        "Move your body",
+        "It's about to get cold and dark"
+      ],
+      "question": "Paragraph 2",
+      "question_zh": "将标题和段落配对。",
+      "type": "choice"
+    },
+    {
+      "expected": "Move your body",
+      "id": 61,
+      "idx": 2,
+      "mode": "reading",
+      "options": [
+        "Expensive hobbies",
+        "People",
+        "Get the light on your face",
+        "Winter wellbeing won't cost you",
+        "Move your body",
+        "It's about to get cold and dark"
+      ],
+      "question": "Paragraph 3",
+      "question_zh": "将标题和段落配对。",
+      "type": "choice"
+    },
+    {
+      "expected": "People",
+      "id": 62,
+      "idx": 3,
+      "mode": "reading",
+      "options": [
+        "Expensive hobbies",
+        "People",
+        "Get the light on your face",
+        "Winter wellbeing won't cost you",
+        "Move your body",
+        "It's about to get cold and dark"
+      ],
+      "question": "Paragraph 4",
+      "question_zh": "将标题和段落配对。",
+      "type": "choice"
+    },
+    {
+      "expected": "Winter wellbeing won't cost you",
+      "id": 63,
+      "idx": 4,
+      "mode": "reading",
+      "options": [
+        "Expensive hobbies",
+        "People",
+        "Get the light on your face",
+        "Winter wellbeing won't cost you",
+        "Move your body",
+        "It's about to get cold and dark"
+      ],
+      "question": "Paragraph 5",
+      "question_zh": "将标题和段落配对。",
+      "type": "choice"
+    },
+    {
+      "expected": "Not given",
+      "id": 64,
+      "idx": 5,
+      "mode": "reading",
+      "options": [
+        "True",
+        "False",
+        "Not given"
+      ],
+      "question": "Having a daily routine helps maintain winter wellbeing.",
+      "question_zh": "根据文章内容选出正确的选项。",
+      "type": "choice"
+    },
+    {
+      "expected": "True",
+      "id": 65,
+      "idx": 6,
+      "mode": "reading",
+      "options": [
+        "True",
+        "False",
+        "Not given"
+      ],
+      "question": "Shorter days can negatively impact our sleep quality.",
+      "question_zh": "根据文章内容选出正确的选项。",
+      "type": "choice"
+    },
+    {
+      "expected": "False",
+      "id": 66,
+      "idx": 7,
+      "mode": "reading",
+      "options": [
+        "True",
+        "False",
+        "Not given"
+      ],
+      "question": "Staying inside is not good for our wellbeing.",
+      "question_zh": "根据文章内容选出正确的选项。",
+      "type": "choice"
+    },
+    {
+      "expected": "False",
+      "id": 67,
+      "idx": 8,
+      "mode": "reading",
+      "options": [
+        "True",
+        "False",
+        "Not given"
+      ],
+      "question": "The article recommends continuing an outdoor exercise routine during winter.",
+      "question_zh": "根据文章内容选出正确的选项。",
+      "type": "choice"
+    },
+    {
+      "expected": "low-cost",
+      "id": 68,
+      "idx": 9,
+      "mode": "reading",
+      "options": [
+        "low-cost",
+        "hard to achieve",
+        "high-energy"
+      ],
+      "question": "Which is the best description for the tips given in this article?",
+      "question_zh": "根据文章内容选出正确的选项。",
+      "type": "choice"
+    },
+    {
+      "expected": "1) hunker down 2) winter blues 3) lift your spirits 4) gloomy 5) pick-me-ups",
+      "id": 69,
+      "idx": 10,
+      "mode": "reading",
+      "options": [
+        "pick-me-ups",
+        "winter blues",
+        "gloomy",
+        "hunker down",
+        "face",
+        "risk factor",
+        "lift your mood"
+      ],
+      "question": "After a summer of fun, many people start to 1) _______ and focus on how to avoid the 2) _______. Luckily, there are many easy ways to 3) _______ during those 4) _______ days. Keep moving your body, get as much sunlight as you can, and keep in touch with loved ones. Overall, the best 5) _______ are free.",
+      "question_zh": "用下列单词完成对本文的总结。",
+      "type": "short_answer"
+    }
+  ],
+  "glossary": [
+    {
+      "word": "gloomy",
+      "zh": "阴沉的；忧郁的"
+    },
+    {
+      "word": "moods",
+      "zh": "情绪；心情"
+    },
+    {
+      "word": "sunlight",
+      "zh": "阳光"
+    },
+    {
+      "word": "circadian rhythm",
+      "zh": "生物钟；昼夜节律"
+    },
+    {
+      "word": "alert",
+      "zh": "警觉的；清醒的"
+    },
+    {
+      "word": "workouts",
+      "zh": "锻炼"
+    },
+    {
+      "word": "hunker down",
+      "zh": "宅着；蹲守"
+    },
+    {
+      "word": "cosy",
+      "zh": "舒适温暖的"
+    },
+    {
+      "word": "strenuous",
+      "zh": "剧烈的；费力的"
+    },
+    {
+      "word": "wellbeing",
+      "zh": "身心健康"
+    },
+    {
+      "word": "pick-me-up",
+      "zh": "提神的东西；振作精神的事物"
+    }
+  ],
+  "progress": null,
+  "sentences": [
+    {
+      "difficult": 0,
+      "en": "Winter is on its way. In the UK, like in many parts of the world, that means colder, wetter, and greyer weather. The days become shorter and people tend to spend less time outside. So, when the skies are gloomy, and everyone's moods gloomier, how can we lift our spirits and avoid the winter blues?",
+      "end_ms": 0,
+      "id": 35,
+      "idx": 0,
+      "last_attempt": null,
+      "lines": [
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "Winter"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "is"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "on"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "its"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "way"
+              },
+              {
+                "blank": false,
+                "text": ". "
+              },
+              {
+                "blank": false,
+                "text": "In"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "UK"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "like"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "in"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "many"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "parts"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "of"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "world"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "that"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "means"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "colder"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "wetter"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "greyer"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "weather"
+              },
+              {
+                "blank": false,
+                "text": ". "
+              },
+              {
+                "blank": false,
+                "text": "The"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "days"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "become"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "shorter"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "people"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "tend"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "spend"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "less"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "time"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "outside"
+              },
+              {
+                "blank": false,
+                "text": ". "
+              },
+              {
+                "blank": false,
+                "text": "So"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "when"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "skies"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "are"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "everyone's"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "gloomier"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "how"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "can"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "we"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "lift"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "our"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "avoid"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "winter"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "blues"
+              },
+              {
+                "blank": false,
+                "text": "?"
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "Winter is on its way. In the UK, like in many parts of the world, that means colder, wetter, and greyer weather. The days become shorter and people tend to spend less time outside. So, when the skies are gloomy, and everyone's moods gloomier, how can we lift our spirits and avoid the winter blues?",
+          "end_ms": 17403,
+          "expected_words": [
+            "gloomy",
+            "moods",
+            "spirits"
+          ],
+          "idx": 0,
+          "last_attempt": null,
+          "start_ms": 0,
+          "timing_source": "manual",
+          "uid": "ln-108",
+          "zh": "冬天即将来临。在英国，就像在世界许多地方一样，这意味着天气更冷、更潮湿、更阴沉。白天变短，人们往往更少待在户外。那么，当天空阴沉、每个人的心情更阴郁时，我们怎样才能振作精神、避免冬季忧郁呢？"
+        }
+      ],
+      "note": "",
+      "start_ms": 0,
+      "timing_note": "待校正",
+      "words": [],
+      "zh": "冬天即将来临。在英国，就像在世界许多地方一样，这意味着天气更冷、更潮湿、更阴沉。白天变短，人们往往更少待在户外。那么，当天空阴沉、每个人的心情更阴郁时，我们怎样才能振作精神、避免冬季忧郁呢？"
+    },
+    {
+      "difficult": 0,
+      "en": "A big risk factor for low moods during the winter is a lack of sunlight. Natural light helps to regulate our circadian rhythm, keeping us alert and improving our sleep quality. When the daylight hours become shorter, your body may take some time to adjust, and you may feel grumpy in the meantime if you're not sleeping properly! To minimise the effects, make the most of the daylight while it lasts. Go for a walk in your lunchbreak or sit by a window if that's available to you.",
+      "end_ms": 0,
+      "id": 36,
+      "idx": 1,
+      "last_attempt": null,
+      "lines": [
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "A"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "big"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "risk"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "factor"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "for"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "low"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "during"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "winter"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "is"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "a"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "lack"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "of"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": ". "
+              },
+              {
+                "blank": false,
+                "text": "Natural"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "light"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "helps"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "regulate"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "our"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "circadian"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "rhythm"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "keeping"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "us"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "improving"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "our"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "sleep"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "quality"
+              },
+              {
+                "blank": false,
+                "text": ". "
+              },
+              {
+                "blank": false,
+                "text": "When"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "daylight"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "hours"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "become"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "shorter"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "your"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "body"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "may"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "take"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "some"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "time"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "adjust"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "you"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "may"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "feel"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "grumpy"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "in"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "meantime"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "if"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "you're"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "not"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "sleeping"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "properly"
+              },
+              {
+                "blank": false,
+                "text": "! "
+              },
+              {
+                "blank": false,
+                "text": "To"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "minimise"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "effects"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "make"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "most"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "of"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "daylight"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "while"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "it"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "lasts"
+              },
+              {
+                "blank": false,
+                "text": ". "
+              },
+              {
+                "blank": false,
+                "text": "Go"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "for"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "a"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "walk"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "in"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "your"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "lunchbreak"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "or"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "sit"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "by"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "a"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "window"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "if"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "that's"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "available"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "you"
+              },
+              {
+                "blank": false,
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "A big risk factor for low moods during the winter is a lack of sunlight. Natural light helps to regulate our circadian rhythm, keeping us alert and improving our sleep quality. When the daylight hours become shorter, your body may take some time to adjust, and you may feel grumpy in the meantime if you're not sleeping properly! To minimise the effects, make the most of the daylight while it lasts. Go for a walk in your lunchbreak or sit by a window if that's available to you.",
+          "end_ms": 45435,
+          "expected_words": [
+            "moods",
+            "sunlight",
+            "alert"
+          ],
+          "idx": 0,
+          "last_attempt": null,
+          "start_ms": 17403,
+          "timing_source": "manual",
+          "uid": "ln-109",
+          "zh": "冬季情绪低落的一个重大风险因素是缺乏阳光。自然光有助于调节我们的生物钟，让我们保持警觉并改善睡眠质量。当白昼变短时，你的身体可能需要一些时间来适应，如果你睡眠不好，在此期间你可能会脾气暴躁！为了尽量减少影响，请在白天尽可能多利用日光。午休时去散散步，或者如果条件允许，坐在窗边。"
+        }
+      ],
+      "note": "",
+      "start_ms": 0,
+      "timing_note": "待校正",
+      "words": [],
+      "zh": "冬季情绪低落的一个重大风险因素是缺乏阳光。自然光有助于调节我们的生物钟，让我们保持警觉并改善睡眠质量。当白昼变短时，你的身体可能需要一些时间来适应，如果你睡眠不好，在此期间你可能会脾气暴躁！为了尽量减少影响，请在白天尽可能多利用日光。午休时去散散步，或者如果条件允许，坐在窗边。"
+    },
+    {
+      "difficult": 0,
+      "en": "When the weather outside is uninviting, it's very easy to skip your workouts and instead hunker down, choosing blankets and pyjamas over running trainers – understandable! While staying warm and cosy inside is one way to feel good, movement is also a well-known mood boost, so it's important to strike a balance. If you can't face going outside in miserable weather, find more appealing ways to keep moving. Try an online exercise class if you have indoor space or walk up and down the stairs for a free option. You don't even have to do anything strenuous. 'Zone zero exercise' is the low effort exercise trend gaining popularity. It includes light housework, stretches and a gentle stroll – all options for maintaining wellbeing.",
+      "end_ms": 0,
+      "id": 37,
+      "idx": 2,
+      "last_attempt": null,
+      "lines": [
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "When"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "weather"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "outside"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "is"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "uninviting"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "it's"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "very"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "easy"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "skip"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "your"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "instead"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "hunker"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "down"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "choosing"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "blankets"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "pyjamas"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "over"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "running"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "trainers"
+              },
+              {
+                "blank": false,
+                "text": " – "
+              },
+              {
+                "blank": false,
+                "text": "understandable"
+              },
+              {
+                "blank": false,
+                "text": "! "
+              },
+              {
+                "blank": false,
+                "text": "While"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "staying"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "warm"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "inside"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "is"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "one"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "way"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "feel"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "good"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "movement"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "is"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "also"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "a"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "well"
+              },
+              {
+                "blank": false,
+                "text": "-"
+              },
+              {
+                "blank": false,
+                "text": "known"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "mood"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "boost"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "so"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "it's"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "important"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "strike"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "a"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "balance"
+              },
+              {
+                "blank": false,
+                "text": ". "
+              },
+              {
+                "blank": false,
+                "text": "If"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "you"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "can't"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "face"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "going"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "outside"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "in"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "miserable"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "weather"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "find"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "more"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "appealing"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "ways"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "keep"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "moving"
+              },
+              {
+                "blank": false,
+                "text": ". "
+              },
+              {
+                "blank": false,
+                "text": "Try"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "an"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "online"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "exercise"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "class"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "if"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "you"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "have"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "indoor"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "space"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "or"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "walk"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "up"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "down"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "stairs"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "for"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "a"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "free"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "option"
+              },
+              {
+                "blank": false,
+                "text": ". "
+              },
+              {
+                "blank": false,
+                "text": "You"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "don't"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "even"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "have"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "do"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "anything"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": ". '"
+              },
+              {
+                "blank": false,
+                "text": "Zone"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "zero"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "exercise'"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "is"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "low"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "effort"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "exercise"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "trend"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "gaining"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "popularity"
+              },
+              {
+                "blank": false,
+                "text": ". "
+              },
+              {
+                "blank": false,
+                "text": "It"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "includes"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "light"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "housework"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "stretches"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "a"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "gentle"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "stroll"
+              },
+              {
+                "blank": false,
+                "text": " – "
+              },
+              {
+                "blank": false,
+                "text": "all"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "options"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "for"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "maintaining"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "wellbeing"
+              },
+              {
+                "blank": false,
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "When the weather outside is uninviting, it's very easy to skip your workouts and instead hunker down, choosing blankets and pyjamas over running trainers – understandable! While staying warm and cosy inside is one way to feel good, movement is also a well-known mood boost, so it's important to strike a balance. If you can't face going outside in miserable weather, find more appealing ways to keep moving. Try an online exercise class if you have indoor space or walk up and down the stairs for a free option. You don't even have to do anything strenuous. 'Zone zero exercise' is the low effort exercise trend gaining popularity. It includes light housework, stretches and a gentle stroll – all options for maintaining wellbeing.",
+          "end_ms": 88125,
+          "expected_words": [
+            "workouts",
+            "cosy",
+            "strenuous"
+          ],
+          "idx": 0,
+          "last_attempt": null,
+          "start_ms": 45435,
+          "timing_source": "manual",
+          "uid": "ln-110",
+          "zh": "当外面的天气不吸引人时，很容易跳过锻炼，转而宅在家里，选择毯子和睡衣而不是跑鞋——这可以理解！在室内保持温暖舒适是让自己感觉良好的一种方式，但运动也是众所周知的情绪提升剂，所以取得平衡很重要。如果你无法面对在恶劣天气中出门，就找更有吸引力的方式来保持运动。如果你有室内空间，可以试试在线健身课，或者上下楼梯作为免费选择。你甚至不必做任何剧烈运动。“零区运动”是一种低强度运动趋势，正越来越受欢迎。它包括轻松的家务、伸展运动和悠闲的散步——这些都是保持身心健康的选项。"
+        }
+      ],
+      "note": "",
+      "start_ms": 0,
+      "timing_note": "待校正",
+      "words": [],
+      "zh": "当外面的天气不吸引人时，很容易跳过锻炼，转而宅在家里，选择毯子和睡衣而不是跑鞋——这可以理解！在室内保持温暖舒适是让自己感觉良好的一种方式，但运动也是众所周知的情绪提升剂，所以取得平衡很重要。如果你无法面对在恶劣天气中出门，就找更有吸引力的方式来保持运动。如果你有室内空间，可以试试在线健身课，或者上下楼梯作为免费选择。你甚至不必做任何剧烈运动。“零区运动”是一种低强度运动趋势，正越来越受欢迎。它包括轻松的家务、伸展运动和悠闲的散步——这些都是保持身心健康的选项。"
+    },
+    {
+      "difficult": 0,
+      "en": "It's common to feel less connected to people during winter, especially if you're going out less. Keeping in touch with your favourite people can sometimes provide the pick-me-up you need on a dark, wintry day, and technology allows us to do this without leaving the house. Texting, voice or video calling are all options at your fingertips, as well as arranging a short walk and catchup, preferably in nature if it's accessible to you.",
+      "end_ms": 0,
+      "id": 38,
+      "idx": 3,
+      "last_attempt": null,
+      "lines": [
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "It's"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "common"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "feel"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "less"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "connected"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "people"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "during"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "winter"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "especially"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "if"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "you're"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "going"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "out"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "less"
+              },
+              {
+                "blank": false,
+                "text": ". "
+              },
+              {
+                "blank": false,
+                "text": "Keeping"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "in"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "touch"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "with"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "your"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "favourite"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "people"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "can"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "sometimes"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "provide"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "pick"
+              },
+              {
+                "blank": false,
+                "text": "-"
+              },
+              {
+                "blank": false,
+                "text": "me"
+              },
+              {
+                "blank": false,
+                "text": "-"
+              },
+              {
+                "blank": false,
+                "text": "up"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "you"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "need"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "on"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "a"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "dark"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "wintry"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "day"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "technology"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "allows"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "us"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "do"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "this"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "without"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "leaving"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "house"
+              },
+              {
+                "blank": false,
+                "text": ". "
+              },
+              {
+                "blank": false,
+                "text": "Texting"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "voice"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "or"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "video"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "calling"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "are"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "all"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "options"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "at"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "your"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "as"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "well"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "as"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "arranging"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "a"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "short"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "walk"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "catchup"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "in"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "nature"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "if"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "it's"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "you"
+              },
+              {
+                "blank": false,
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "It's common to feel less connected to people during winter, especially if you're going out less. Keeping in touch with your favourite people can sometimes provide the pick-me-up you need on a dark, wintry day, and technology allows us to do this without leaving the house. Texting, voice or video calling are all options at your fingertips, as well as arranging a short walk and catchup, preferably in nature if it's accessible to you.",
+          "end_ms": 113528,
+          "expected_words": [
+            "fingertips",
+            "preferably",
+            "accessible"
+          ],
+          "idx": 0,
+          "last_attempt": null,
+          "start_ms": 88125,
+          "timing_source": "manual",
+          "uid": "ln-111",
+          "zh": "在冬天，人们感到与他人联系减少是很常见的，尤其是如果你外出更少。与你最喜欢的人保持联系，有时能在黑暗的冬日给你所需的提神。科技让我们足不出户就能做到这一点。发短信、语音或视频通话都是触手可及的选择，也可以安排一次短途散步和聚会，如果方便的话，最好在大自然中。"
+        }
+      ],
+      "note": "",
+      "start_ms": 0,
+      "timing_note": "待校正",
+      "words": [],
+      "zh": "在冬天，人们感到与他人联系减少是很常见的，尤其是如果你外出更少。与你最喜欢的人保持联系，有时能在黑暗的冬日给你所需的提神。科技让我们足不出户就能做到这一点。发短信、语音或视频通话都是触手可及的选择，也可以安排一次短途散步和聚会，如果方便的话，最好在大自然中。"
+    },
+    {
+      "difficult": 0,
+      "en": "Catching the limited daylight, simple movement and keeping in contact with loved ones – these are all recommended by the UK's National Health Service. Clearly, maintaining your wellbeing in the winter doesn't have to be expensive. As the old saying goes, 'the best things in life are free!'",
+      "end_ms": 0,
+      "id": 39,
+      "idx": 4,
+      "last_attempt": null,
+      "lines": [
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "Catching"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "limited"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "daylight"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "simple"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "movement"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "keeping"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "in"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "contact"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "with"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "loved"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "ones"
+              },
+              {
+                "blank": false,
+                "text": " – "
+              },
+              {
+                "blank": false,
+                "text": "these"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "are"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "all"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "by"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "UK's"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "National"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Health"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Service"
+              },
+              {
+                "blank": false,
+                "text": ". "
+              },
+              {
+                "blank": false,
+                "text": "Clearly"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "your"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "in"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "winter"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "doesn't"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "have"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "be"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "expensive"
+              },
+              {
+                "blank": false,
+                "text": ". "
+              },
+              {
+                "blank": false,
+                "text": "As"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "old"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "saying"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "goes"
+              },
+              {
+                "blank": false,
+                "text": ", '"
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "best"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "things"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "in"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "life"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "are"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "free"
+              },
+              {
+                "blank": false,
+                "text": "!'"
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "Catching the limited daylight, simple movement and keeping in contact with loved ones – these are all recommended by the UK's National Health Service. Clearly, maintaining your wellbeing in the winter doesn't have to be expensive. As the old saying goes, 'the best things in life are free!'",
+          "end_ms": 130464,
+          "expected_words": [
+            "recommended",
+            "maintaining",
+            "wellbeing"
+          ],
+          "idx": 0,
+          "last_attempt": null,
+          "start_ms": 113528,
+          "timing_source": "manual",
+          "uid": "ln-112",
+          "zh": "抓住有限的日光、简单运动以及与亲人保持联系——这些都是英国国家医疗服务体系推荐的。显然，在冬季保持身心健康并不一定昂贵。正如老话所说：“生活中最美好的东西是免费的！”"
+        }
+      ],
+      "note": "",
+      "start_ms": 0,
+      "timing_note": "待校正",
+      "words": [],
+      "zh": "抓住有限的日光、简单运动以及与亲人保持联系——这些都是英国国家医疗服务体系推荐的。显然，在冬季保持身心健康并不一定昂贵。正如老话所说：“生活中最美好的东西是免费的！”"
+    }
+  ]
+}

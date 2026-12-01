@@ -9,6 +9,10 @@
 // （has_zh/has_exercises/has_glossary + counts）渲染「⚠ 待补全」徽标；POST /api/episodes/{id}/ai-complete
 // 一次性生成中文翻译/听力理解题/词库。api.js 不在本功能改动范围，这两个端点用原生 fetch
 // 直连同源后端（学生模式 static pack 无此端点，管理页仅教师使用）。
+// PDF 导入（图片版报纸/讲义）：POST /api/ingestion/pdf-ocr（multipart file=PDF，可选 pages 页码
+// 范围）→ 服务端 Vision OCR + DeepSeek 挑课文，返回候选列表 + ocr_id（缓存 10 分钟）；
+// 选定一篇后 POST /api/ingestion/pdf-build {ocr_id, title} → 生成逐句中文/听力题/词库并建篇。
+// 同样走原生 fetchAiJson；失败原样展示服务端真实原因。
 
 import { api } from '../api.js';
 import { esc, msToSecStr, toast, toastErr, originalBadge } from '../util.js';
@@ -91,6 +95,21 @@ export async function render(container) {
     </div>
 
     <section class="card">
+      <h3 class="card-title">🔗 文章链接导入</h3>
+      <p class="small muted">粘贴单篇文章链接即时导入（21世纪报 VIP 墙内文章正文不可获取，会明确提示）。</p>
+      <div class="row" style="margin-top:8px">
+        <select id="importSource" style="width:130px">
+          <option value="bbc">BBC 随身英语</option>
+          <option value="i21st">21世纪英文报</option>
+        </select>
+        <input id="importUrl" type="text" class="tr-input" style="flex:1"
+               placeholder="https://paper.i21st.cn/story/189586.html 或 BBC 文章页 URL">
+        <button class="btn btn-sm btn-primary" id="btnImport">导入</button>
+      </div>
+      <div id="importResult" style="margin-top:10px"></div>
+    </section>
+
+    <section class="card">
       <h3 class="card-title">BBC 栏目同步</h3>
       <p class="small muted" id="syncConfig">同步配置加载中…</p>
       <div class="row">
@@ -110,6 +129,27 @@ export async function render(container) {
       </div>
       <div id="aiStatus" style="margin-top:8px"></div>
       <div id="aiResult" style="margin-top:8px"></div>
+    </section>
+
+    <section class="card">
+      <h3 class="card-title">📄 PDF 导入（Vision OCR + DeepSeek）</h3>
+      <p class="small muted">上传报纸/讲义扫描 PDF：macOS Vision 识别版面 → DeepSeek 挑出完整英文课文 →
+        选一篇生成逐句中文、听力理解题、词汇表并建篇。OCR 工具缺失时服务端会自动编译一次；
+        编译失败可手动执行 <code>sh backend/scripts/build_pdf_ocr.sh</code>。</p>
+      <div class="row">
+        <input type="file" id="pdfOcrFile" accept=".pdf" style="flex:1;min-width:160px">
+        <input type="text" id="pdfOcrPages" placeholder="页码如 5-5（可选）" style="width:140px">
+        <button class="btn btn-sm btn-primary" id="btnPdfOcr">识别版面</button>
+      </div>
+      <div id="pdfOcrResult" style="margin-top:10px"></div>
+      <div id="pdfBuildArea" hidden>
+        <div id="pdfArticles"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="btn btn-sm btn-teal" id="btnPdfBuild">生成课程</button>
+          <span class="small muted">对选中课文生成训练内容并入库（真实调用 DeepSeek，约 30-120 秒）。</span>
+        </div>
+        <div id="pdfBuildResult" style="margin-top:8px"></div>
+      </div>
     </section>
 
     <section class="card">
@@ -369,6 +409,33 @@ export async function render(container) {
     }
   }
 
+  // 单篇链接导入（来源：BBC / 21世纪报）
+  const importResult = container.querySelector('#importResult');
+  container.querySelector('#btnImport').addEventListener('click', async () => {
+    const btn = container.querySelector('#btnImport');
+    const url = container.querySelector('#importUrl').value.trim();
+    const source = container.querySelector('#importSource').value;
+    if (!url) { importResult.innerHTML = '<p class="small" style="color:var(--red)">请先粘贴文章链接</p>'; return; }
+    btn.disabled = true;
+    btn.textContent = '导入中…';
+    importResult.innerHTML = '<p class="small muted">抓取并解析页面…</p>';
+    try {
+      const res = source === 'i21st' ? await api.i21stImport(url) : await api.bbcImport(url);
+      if (res && res.existing) {
+        importResult.innerHTML = `<p class="small">✅ 已存在（episode ${esc(res.episode_id)}），未重复导入。</p>`;
+      } else {
+        const audioTip = res && res.audio_localized === false ? '；⚠ 音频下载失败（可稍后重试或手动上传）' : '';
+        importResult.innerHTML = `<p class="small">✅ 导入成功 episode ${esc(res.episode_id)}${esc(audioTip)}</p>`;
+      }
+      refreshEpisodes && refreshEpisodes();
+    } catch (err) {
+      importResult.innerHTML = `<p class="small" style="color:var(--red)">导入失败：${esc(err.message)}</p>`;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '导入';
+    }
+  });
+
   container.querySelector('#btnSync').addEventListener('click', async () => {
     const btn = container.querySelector('#btnSync');
     btn.disabled = true;
@@ -529,6 +596,103 @@ export async function render(container) {
   aiSel.addEventListener('change', () => {
     aiResultEl.innerHTML = '';
     loadAiStatus();
+  });
+
+  // ---------- PDF 导入（Vision OCR + DeepSeek） ----------
+  const pdfOcrResultEl = container.querySelector('#pdfOcrResult');
+  const pdfBuildArea = container.querySelector('#pdfBuildArea');
+  const pdfArticlesEl = container.querySelector('#pdfArticles');
+  const pdfBuildResultEl = container.querySelector('#pdfBuildResult');
+  const BTN_PDF_OCR_LABEL = '识别版面';
+  const BTN_PDF_BUILD_LABEL = '生成课程';
+  let pdfOcrId = null;  // pdf-ocr 返回的候选缓存 id（服务端缓存 10 分钟）
+
+  container.querySelector('#btnPdfOcr').addEventListener('click', async () => {
+    const btn = container.querySelector('#btnPdfOcr');
+    const file = container.querySelector('#pdfOcrFile').files?.[0];
+    const pages = container.querySelector('#pdfOcrPages').value.trim();
+    if (!file) { toast('先选择 PDF 文件'); return; }
+    btn.disabled = true;
+    btn.textContent = '识别中…';
+    pdfOcrId = null;
+    pdfBuildArea.hidden = true;
+    pdfBuildResultEl.innerHTML = '';
+    pdfOcrResultEl.innerHTML =
+      '<p class="small muted">识别中…（Vision 逐页渲染识别，再由 DeepSeek 挑课文，约 10-120 秒）</p>';
+    try {
+      const fd = new FormData();
+      fd.append('file', file);
+      if (pages) fd.append('pages', pages);
+      const res = await fetchAiJson('/api/ingestion/pdf-ocr', { method: 'POST', body: fd });
+      const arts = res.articles || [];
+      pdfOcrId = res.ocr_id;
+      pdfOcrResultEl.innerHTML =
+        `<p class="small">✅ 识别完成：${res.pages?.length ?? 0} 页 · 挑出 <b>${arts.length}</b> 篇候选课文`
+        + `<span class="muted">（候选缓存 10 分钟，过期需重新识别）</span></p>`;
+      if (!arts.length) {
+        pdfOcrId = null;
+        pdfOcrResultEl.innerHTML +=
+          '<p class="small" style="color:var(--red)">没有挑出完整课文，请调整页码范围后重试。</p>';
+        return;
+      }
+      pdfArticlesEl.innerHTML = arts.map((a, i) => `
+        <label class="small" style="display:block;margin:2px 0">
+          <input type="radio" name="pdfArticle" value="${esc(a.title)}" ${i === 0 ? 'checked' : ''}>
+          ${esc(a.title)}（${a.chars} 字符）
+        </label>`).join('');
+      pdfBuildArea.hidden = false;
+    } catch (err) {
+      pdfOcrId = null;
+      pdfOcrResultEl.innerHTML =
+        `<p class="small" style="color:var(--red)">识别失败（HTTP ${err.status ?? '—'}）：${esc(err.message)}</p>
+         <p class="small muted">以上为服务端返回的真实原因，未做任何掩盖。</p>`;
+      toastErr(err);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = BTN_PDF_OCR_LABEL;
+    }
+  });
+
+  container.querySelector('#btnPdfBuild').addEventListener('click', async () => {
+    const btn = container.querySelector('#btnPdfBuild');
+    if (!pdfOcrId) { toast('请先识别版面'); return; }
+    const picked = pdfArticlesEl.querySelector('input[name="pdfArticle"]:checked');
+    if (!picked) { toast('先选择一篇课文'); return; }
+    btn.disabled = true;
+    btn.textContent = '生成中…';
+    pdfBuildResultEl.innerHTML =
+      '<p class="small muted">生成中…（DeepSeek 拆句翻译 + 出题，约 30-120 秒，请勿重复点击）</p>';
+    try {
+      const res = await fetchAiJson('/api/ingestion/pdf-build', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ocr_id: pdfOcrId, title: picked.value }),
+      });
+      if (res.existing) {
+        pdfBuildResultEl.innerHTML =
+          `<p class="small"><span class="badge badge-yellow">重复</span> 该课文已入库：`
+          + `<a href="#/study/${esc(res.episode_id)}">${esc(res.episode_id)}</a>（未重复生成）</p>`;
+        toast('该课文已在库中，未重复生成');
+        return;
+      }
+      const g = res.generated || {};
+      pdfBuildResultEl.innerHTML =
+        `<p class="small">✅ 建篇成功：<a href="#/study/${esc(res.episode_id)}">${esc(res.episode_id)}</a>`
+        + `${g.title_zh ? `「${esc(g.title_zh)}」` : ''} — 句子 <b>${g.sentences ?? 0}</b>`
+        + ` · 听力题 <b>${g.exercises ?? 0}</b> · 词汇 <b>${g.glossary ?? 0}</b></p>
+        <p class="small muted">模型 ${esc(res.model || '')} · 消耗 ${res.tokens_used ?? '—'} tokens。`
+        + ` 去<a href="#/library">文库</a>或<a href="#/study/${esc(res.episode_id)}">学习页</a>查看新课程。</p>`;
+      toast('PDF 课程已生成，去文库查看');
+      await refreshEpisodes(res.episode_id);
+    } catch (err) {
+      pdfBuildResultEl.innerHTML =
+        `<p class="small" style="color:var(--red)">生成失败（HTTP ${err.status ?? '—'}）：${esc(err.message)}</p>
+         <p class="small muted">以上为服务端返回的真实原因，未做任何掩盖。</p>`;
+      toastErr(err);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = BTN_PDF_BUILD_LABEL;
+    }
   });
 
   // ---------- 全局 ----------

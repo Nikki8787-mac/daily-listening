@@ -21,6 +21,7 @@
 // 题目区监听均挂在 host 内元素上随 host 卸载，无 document 级残留。
 
 import { esc, fmtMs, toastErr, toast, PLAYBACK_RATES, snapToNearest } from '../util.js';
+import { bindVoiceSelect } from '../tts.js';
 
 const RATE_KEY = 'dl:training:rate';
 
@@ -343,7 +344,10 @@ export function mountExercisePanel(host, opts = {}) {
       </div>`;
   }
 
-  const transportHint = '先听后答 · 提交前可改答案';
+  const transportHint = opts.showTransport === false ? ''
+    : (player && player.isTTS && player.isTTS()
+      ? 'TTS 朗读 · 先听后答 · 提交前可改答案'
+      : '先听后答 · 提交前可改答案');
   const transportHtml = opts.showTransport === false ? '' : `
       <div class="tr-transport">
         <button class="btn ctrl ctrl-main" data-role="play" type="button" title="播放/暂停（空格）">▶</button>
@@ -362,6 +366,7 @@ export function mountExercisePanel(host, opts = {}) {
         <select class="rate-sel" data-role="rate" title="倍速">
           ${PLAYBACK_RATES.map((r) => `<option value="${r}">${r}x</option>`).join('')}
         </select>
+        <select class="rate-sel voice-sel" data-role="voice" title="TTS 音色" hidden></select>
       </div>`;
 
   // 底部 foot 行（统一提交 + score + 完成按钮）；空题组也渲染完成按钮（不计成绩）。
@@ -421,12 +426,13 @@ export function mountExercisePanel(host, opts = {}) {
     }
 
     function syncPlayBtn() {
-      playBtn.textContent = audio.paused ? '▶' : '⏸';
+      // isPaused：文件模式=audio.paused，TTS 模式=朗读暂停态（合成事件同步按钮）
+      playBtn.textContent = player.isPaused() ? '▶' : '⏸';
     }
 
     /** 整篇播放（空格/▶ 同路）：先清区间点读，避免恢复播放被旧区间截停。 */
     function toggleWhole() {
-      if (audio.paused) {
+      if (player.isPaused()) {
         range.stop();
         player.togglePlay();
       } else {
@@ -473,6 +479,16 @@ export function mountExercisePanel(host, opts = {}) {
     player.setRate(savedRate);
     rateSel.addEventListener('change', onRateChange);
 
+    // TTS 模式：传输条音色下拉（文件模式保持 hidden）
+    let unbindVoice = null;
+    if (player.isTTS && player.isTTS()) {
+      const voiceSel = $('voice');
+      if (voiceSel) {
+        voiceSel.hidden = false;
+        unbindVoice = bindVoiceSelect(voiceSel);
+      }
+    }
+
     player.onTick = (t) => syncTime(t);
 
     const onAudioPlay = () => syncPlayBtn();
@@ -500,6 +516,7 @@ export function mountExercisePanel(host, opts = {}) {
       audio.removeEventListener('pause', onAudioPause);
       audio.removeEventListener('ended', onAudioEnded);
       audio.removeEventListener('loadedmetadata', onAudioMeta);
+      if (unbindVoice) unbindVoice();
       player.onTick = null;
       range.stop();
     };

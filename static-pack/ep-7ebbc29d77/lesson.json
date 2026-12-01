@@ -352,7 +352,7 @@
   "progress": {
     "completed": 0,
     "episode_id": "ep-7ebbc29d77",
-    "last_studied_at": "2026-11-26T00:53:14+00:00",
+    "last_studied_at": "2026-12-01T03:01:39+00:00",
     "position_ms": 39715,
     "sentence_index": 0,
     "steps_json": {
@@ -400,7 +400,7 @@
           "done": true
         }
       },
-      "updatedAt": "2026-11-26T00:53:14.611Z"
+      "updatedAt": "2026-12-01T03:01:39.332Z"
     },
     "study_seconds": 60
   },

@@ -7,6 +7,7 @@
 import { api } from '../api.js';
 import { Player } from '../player.js';
 import { audio, setDestroy, rememberEpisode } from '../state.js';
+import { ttsSupported } from '../tts.js';
 import { esc, toast } from '../util.js';
 import { deriveLineWindows } from './timing.js';
 import { createFlow, TRAIN_STEPS } from './flow.js';
@@ -50,7 +51,7 @@ export function stepFromHash() {
 }
 
 /** lesson.sentences → 展平 rows（与 dictation 页同思路，句内行窗由 timing 推导）。 */
-export function buildRows(lesson, hasAudio) {
+export function buildRows(lesson, hasAudio, { ttsPlayable = false } = {}) {
   const sentences = Array.isArray(lesson && lesson.sentences) ? lesson.sentences : [];
   const rows = [];
   sentences.forEach((s, si) => {
@@ -72,7 +73,10 @@ export function buildRows(lesson, hasAudio) {
         zh: String((line && line.zh) ?? '') || String(s.zh ?? ''),
         startMs: win.startMs,
         endMs: win.endMs,
-        playable: Boolean(hasAudio && win.playable),
+        // TTS 模式：句有英文即可朗读（行时间轴属原声，不可用）；文件模式看原声行窗
+        playable: ttsPlayable
+          ? Boolean(String((line && line.en) ?? s.en ?? '').trim())
+          : Boolean(hasAudio && win.playable),
         difficult: Boolean(lineObj.difficult ?? s.difficult),
         last_attempt: lineObj.last_attempt ?? s.last_attempt ?? null,
         cloze: (line && line.cloze) ?? s.cloze ?? null,
@@ -101,10 +105,15 @@ export async function render(container, episodeId) {
 
   const { episode, sentences, assets } = lesson;
   const audioUrl = assets && assets.audio && assets.audio.url;
-  const hasAudio = Boolean(audioUrl);
+  // 可用性判定：url 非空且带路径（'/media/…'、'https://…'）才算有原声；
+  // 裸文件名（无 '/'，如 ingestion 存的 local_path）页面加载必 404，视为无音频。
+  const hasAudio = Boolean(audioUrl) && String(audioUrl).includes('/');
+  // 无音频篇目自动切 TTS 后端：浏览器支持 speechSynthesis 且有可朗读文本
+  const useTTS = !hasAudio && ttsSupported()
+    && Array.isArray(sentences) && sentences.some((s) => s && String(s.en || '').trim());
 
   // ---- 数据层：rows（引用保持不变，refreshLesson 原地重建）----
-  const rows = buildRows(lesson, hasAudio);
+  const rows = buildRows(lesson, hasAudio, { ttsPlayable: useTTS });
   const rowByUid = new Map(rows.map((row) => [row.uid, row]));
   const firstRowOfSentence = new Map();
   rows.forEach((row) => {
@@ -116,9 +125,10 @@ export async function render(container, episodeId) {
   player.setSentences(sentences);
   player.setLoopSentence(false);   // 区间点读由 range 负责停点，禁止 tick 拉回段首
   if (hasAudio) player.load(audioUrl);
+  else if (useTTS) player.loadTTS(sentences);   // 无音频 → TTS 后端（逐句朗读）
   player.currentIdx = 0;
 
-  const range = createRange();
+  const range = createRange(player);
   const flow = createFlow({ episodeId, api });
   // 后端 steps_json 与本地进度合并（时间戳新者胜），缺失时兜底旧 progress 对象
   flow.hydrate(lesson.progress?.steps_json || lesson.progress || {});
@@ -239,7 +249,8 @@ export async function render(container, episodeId) {
       emit('rowchange', { uid, row });
     },
 
-    /** 行点读统一入口：range 驱动（到点停/循环），切句自动停旧区间。 */
+    /** 行点读统一入口：range 驱动（到点停/循环），切句自动停旧区间。
+     *  TTS 后端：ms 时间轴不可用，直接按句下标朗读到句尾。 */
     playRow(row, { loop = false, onEnd } = {}) {
       if (!row) return;
       if (!row.playable) {
@@ -247,6 +258,10 @@ export async function render(container, episodeId) {
         return;
       }
       ctx.setCurrentUid(row.uid);
+      if (player.isTTS()) {
+        range.ttsPlay(row.sentenceIdx, { loop, onEnd });
+        return;
+      }
       range.play(row.startMs, row.endMs, { loop, onEnd });
     },
 
@@ -288,7 +303,12 @@ export async function render(container, episodeId) {
       lesson.assets = fresh.assets;
       lesson.progress = fresh.progress;
       episode.title = fresh.episode.title;
-      const freshRows = buildRows(lesson, Boolean(fresh.assets && fresh.assets.audio && fresh.assets.audio.url));
+      const freshAudioUrl = fresh.assets && fresh.assets.audio && fresh.assets.audio.url;
+      const freshHasAudio = Boolean(freshAudioUrl) && String(freshAudioUrl).includes('/');
+      const freshTTS = !freshHasAudio && ttsSupported()
+        && Array.isArray(fresh.sentences)
+        && fresh.sentences.some((s) => s && String(s.en || '').trim());
+      const freshRows = buildRows(lesson, freshHasAudio, { ttsPlayable: freshTTS });
       rows.length = 0;
       rows.push(...freshRows);
       rowByUid.clear();
@@ -298,7 +318,14 @@ export async function render(container, episodeId) {
         if (!firstRowOfSentence.has(row.sentenceIdx)) firstRowOfSentence.set(row.sentenceIdx, row.uid);
       });
       if (!rowByUid.has(currentUid)) currentUid = rows.length ? rows[0].uid : '';
-      player.setSentences(fresh.sentences);
+      // 后端切换：refresh 后有原声 → 退出 TTS；仍无 → 保持/进入 TTS
+      if (freshHasAudio) {
+        player.load(freshAudioUrl);            // 内部 _ttsExit
+        player.setSentences(fresh.sentences);
+      } else {
+        if (!player.isTTS() && freshTTS) player.loadTTS(fresh.sentences);
+        else player.setSentences(fresh.sentences);   // TTS 模式下重建估算时间轴
+      }
       player.currentIdx = currentUid ? rowByUid.get(currentUid).sentenceIdx : 0;
       emit('rowschange', { rows });
       await mountStep(currentStep);   // 重新挂载当前步（保持 step 不变）

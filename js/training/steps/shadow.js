@@ -270,6 +270,10 @@ export function mount(ctx, host) {
     const recNote = recorder.isSupported
       ? ''
       : `<div class="banner banner-warn">${esc(recorder.unsupportedReason())}。仍可听原声与回放已存录音。</div>`;
+    // TTS 模式：无原声音频，"原声"由语音合成朗读（录音/对比流程不变）
+    const ttsNote = ctx.player && ctx.player.isTTS && ctx.player.isTTS()
+      ? '<div class="banner banner-warn">本篇无原声音频：▶ 原声 / 对比由 TTS 语音朗读。</div>'
+      : '';
 
     host.innerHTML = `
       <section class="card">
@@ -280,6 +284,7 @@ export function mount(ctx, host) {
           <span class="tr-muted small">原声 → 录我的 → 对比；没有 AI 评分，自己听自己判</span>
         </div>
         ${recNote}
+        ${ttsNote}
         ${degradeNote}
         <div class="tr-list" data-role="list">
           ${rows.map(rowHtml).join('')}

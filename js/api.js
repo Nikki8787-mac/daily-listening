@@ -115,6 +115,9 @@ const realApi = {
   /** BBC 页面导入：POST /api/ingestion/bbc。成功/重复返回 JSON，失败抛错（detail 如实）。 */
   bbcImport: (url) => post('/api/ingestion/bbc', { url }),
 
+  /** 21世纪英文报导入：POST /api/ingestion/i21st（body 同 bbc）。 */
+  i21stImport: (url) => post('/api/ingestion/i21st', { url }),
+
   /** 手动同步 BBC 栏目：POST /api/ingestion/sync。返回真实统计，栏目级失败 HTTP 502。 */
   bbcSync: (body = {}) => post('/api/ingestion/sync', body),
 

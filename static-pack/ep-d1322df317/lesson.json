@@ -1,0 +1,329 @@
+{
+  "assets": {
+    "audio": {
+      "mime": "audio/mpeg",
+      "size_bytes": 0,
+      "url": "audio.m4a"
+    },
+    "pdf": null
+  },
+  "difficult_sentence_ids": [],
+  "episode": {
+    "content_hash": "31ad23267dd81a3a4f58d652875398281f4532eec5f3de59049a9b6922691888",
+    "created_at": "2026-12-01T03:51:11+00:00",
+    "description": "",
+    "description_zh": "",
+    "id": "ep-d1322df317",
+    "ingestion_status": "ready",
+    "is_original": 0,
+    "needs_review": 1,
+    "published_at": "2026-11-30",
+    "push_date": "2026-11-30",
+    "source": "i21st",
+    "source_url": "https://paper.i21st.cn/story/190131.html",
+    "title": "Helping AI ‘grow’",
+    "title_zh": "",
+    "updated_at": "2026-12-01T03:51:11+00:00",
+    "version": 1
+  },
+  "exercises": [],
+  "glossary": [],
+  "progress": null,
+  "sentences": [
+    {
+      "difficult": 0,
+      "en": "How does Ulaanqab use green energy to power AI?",
+      "end_ms": 0,
+      "id": 58,
+      "idx": 0,
+      "last_attempt": null,
+      "lines": [
+        {
+          "cloze": {
+            "blank_count": 2,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "How"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "does"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Ulaanqab"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "use"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "green"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "AI"
+              },
+              {
+                "blank": false,
+                "text": "?"
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "How does Ulaanqab use green energy to power AI?",
+          "end_ms": 500,
+          "expected_words": [
+            "energy",
+            "power"
+          ],
+          "idx": 0,
+          "last_attempt": null,
+          "start_ms": 0,
+          "timing_source": "derived",
+          "uid": "ln-106",
+          "zh": ""
+        }
+      ],
+      "note": "",
+      "start_ms": 0,
+      "timing_note": "待校正",
+      "words": [],
+      "zh": ""
+    },
+    {
+      "difficult": 0,
+      "en": "Inner Mongolia’s Ulaanqab (内蒙古乌兰察布) is famous for its tasty potatoes. But now, this city is “growing” something new: AI!",
+      "end_ms": 0,
+      "id": 59,
+      "idx": 1,
+      "last_attempt": null,
+      "lines": [
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "Inner"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Mongolia"
+              },
+              {
+                "blank": false,
+                "text": "’"
+              },
+              {
+                "blank": false,
+                "text": "s"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Ulaanqab"
+              },
+              {
+                "blank": false,
+                "text": " (内蒙古乌兰察布) "
+              },
+              {
+                "blank": false,
+                "text": "is"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "for"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "its"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "tasty"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": ". "
+              },
+              {
+                "blank": false,
+                "text": "But"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "now"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "this"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "city"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "is"
+              },
+              {
+                "blank": false,
+                "text": " “"
+              },
+              {
+                "blank": false,
+                "text": "growing"
+              },
+              {
+                "blank": false,
+                "text": "” "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "new"
+              },
+              {
+                "blank": false,
+                "text": ": "
+              },
+              {
+                "blank": false,
+                "text": "AI"
+              },
+              {
+                "blank": false,
+                "text": "!"
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "Inner Mongolia’s Ulaanqab (内蒙古乌兰察布) is famous for its tasty potatoes. But now, this city is “growing” something new: AI!",
+          "end_ms": 500,
+          "expected_words": [
+            "famous",
+            "potatoes",
+            "something"
+          ],
+          "idx": 0,
+          "last_attempt": null,
+          "start_ms": 0,
+          "timing_source": "derived",
+          "uid": "ln-107",
+          "zh": ""
+        }
+      ],
+      "note": "",
+      "start_ms": 0,
+      "timing_note": "待校正",
+      "words": [],
+      "zh": ""
+    }
+  ]
+}

@@ -12,7 +12,7 @@ export function createShortcuts(ctx) {
 
   /** 整篇播放：先清掉区间点读，避免恢复播放被旧区间截停。 */
   function toggleWhole() {
-    if (ctx.audio.paused) {
+    if (ctx.player.isPaused()) {   // 文件模式=audio.paused；TTS 模式=朗读暂停态
       ctx.range.stop();
       ctx.player.togglePlay();
     } else {

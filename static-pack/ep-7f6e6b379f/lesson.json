@@ -879,7 +879,7 @@
               }
             ]
           },
-          "difficult": true,
+          "difficult": false,
           "en": "But when the fashion industry is responsible for up to 10% of global emissions, according to the UN, more than the aviation and shipping industry combined, we could all make an effort to make more conscious clothing decisions.",
           "end_ms": 27620,
           "expected_words": [

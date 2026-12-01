@@ -45,11 +45,12 @@ export function mount(ctx, host) {
 
   /** 展开原文对照：全量 rows（英文+中文），点行 playRow、点词查词。 */
   function renderScript() {
+    const ttsNote = ctx.player && ctx.player.isTTS && ctx.player.isTTS();
     scriptEl.innerHTML = `
       <div class="tr-script">
         <div class="tr-script-head">
           <span class="tr-script-title">原文对照</span>
-          <span class="small muted">点句子播放 · 点英文单词查词</span>
+          <span class="small muted">${ttsNote ? 'TTS 模式：点句子朗读该句 · 点英文单词查词' : '点句子播放 · 点英文单词查词'}</span>
         </div>
         <div class="tr-rows tr-script-rows">
           ${ctx.rows.map((row) => `

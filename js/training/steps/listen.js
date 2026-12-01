@@ -16,6 +16,7 @@ import { saveVocab, deleteVocab, savedWordsFor, syncSavedWords } from '../../voc
 import { listVocab, listAllVocab } from '../../cloud.js';
 import { esc, fmtMs, toast, toastErr, PLAYBACK_RATES, snapToNearest } from '../../util.js';
 import { buildVocabMatcher, markVocabHtml, ensureVocabMarkCss } from '../../vocab-mark.js';
+import { bindVoiceSelect } from '../../tts.js';
 
 const RATE_KEY = 'dl:training:rate';
 // 会话内记忆精听模式（模块级：同一次页面会话内切步/刷新内容后保留；页面刷新回到默认段落精听）
@@ -229,6 +230,7 @@ export function mount(ctx, host) {
         <select class="rate-sel" id="tlRate" title="倍速">
           ${PLAYBACK_RATES.map((r) => `<option value="${r}">${r}x</option>`).join('')}
         </select>
+        <select class="rate-sel voice-sel" id="tlVoice" title="TTS 音色" hidden></select>
       </div>
       <div id="tlBody"></div>
       <div class="row-between tr-step-foot">
@@ -254,6 +256,7 @@ export function mount(ctx, host) {
   const seekEl = $('#tlSeek');
   const timeEl = $('#tlTime');
   const rateEl = $('#tlRate');
+  const voiceEl = $('#tlVoice');
 
   let currentMode = sessionMode === 'single' ? 'single' : 'para';
   let modeCleanup = null;   // 当前视图统一收口（两模式同一套形状）
@@ -270,12 +273,13 @@ export function mount(ctx, host) {
   }
 
   function syncPlayBtn() {
-    playBtn.textContent = ctx.audio.paused ? '▶' : '⏸';
+    // isPaused：文件模式=audio.paused，TTS 模式=朗读暂停态（TTS 合成事件同步按钮）
+    playBtn.textContent = ctx.player.isPaused() ? '▶' : '⏸';
   }
 
   /** 整篇播放（空格/▶ 同路）：先清区间点读，避免恢复播放被旧区间截停。 */
   function toggleWhole() {
-    if (ctx.audio.paused) {
+    if (ctx.player.isPaused()) {
       ctx.range.stop();
       ctx.player.togglePlay();
     } else {
@@ -337,6 +341,13 @@ export function mount(ctx, host) {
     rateEl.value = String(savedRate);
     ctx.player.setRate(savedRate);
 
+    // TTS 模式：传输条音色下拉（文件模式保持 hidden）
+    let unbindVoice = null;
+    if (ctx.player.isTTS()) {
+      voiceEl.hidden = false;
+      unbindVoice = bindVoiceSelect(voiceEl);
+    }
+
     ctx.player.onTick = (t) => {
       syncTime(t);
       if (extraTick) extraTick(t);
@@ -357,6 +368,7 @@ export function mount(ctx, host) {
       ctx.audio.removeEventListener('pause', onAudioPause);
       ctx.audio.removeEventListener('ended', onAudioEnded);
       ctx.audio.removeEventListener('loadedmetadata', onAudioMeta);
+      if (unbindVoice) unbindVoice();
       ctx.player.onTick = null;
       ctx.range.stop();
     };
@@ -443,7 +455,8 @@ export function mount(ctx, host) {
       });
     }
 
-    /** 点段落卡：range.play 段 start→end 播到段尾停；先带当前句到段首行。 */
+    /** 点段落卡：range.play 段 start→end 播到段尾停；先带当前句到段首行。
+     *  TTS 模式：段 ms 时间轴不可用，按段（句）下标朗读到段尾停。 */
     function playPara(si) {
       const s = sentences[si];
       const firstUid = paraFirstUid.get(si);
@@ -452,13 +465,18 @@ export function mount(ctx, host) {
         toast('本段暂无音频时间信息，无法点读');
         return;
       }
+      ctx.setCurrentUid(firstUid);
+      if (ctx.player.isTTS()) {
+        ctx.range.ttsPlay(si);
+        markParaPlayed(si);
+        return;
+      }
       const startMs = Math.max(0, Number(s.start_ms) || 0);
       let endMs = Number(s.end_ms) || 0;
       if (endMs <= startMs) {
         const row = ctx.getRow(firstUid);
         endMs = row && row.endMs > startMs ? row.endMs : startMs + 300;   // 段时间缺失退回首行窗尾
       }
-      ctx.setCurrentUid(firstUid);
       ctx.range.play(startMs, endMs, { onEnd: () => {} });
       markParaPlayed(si);
     }
@@ -492,9 +510,14 @@ export function mount(ctx, host) {
     if (curReader) curReader.tick(ctx.player.nowMs());
 
     // onTick 喂当前段 reader：已读词逐词变蓝；整篇播放跨段推进（后退时清其后各段残留蓝）
+    // TTS 模式：无词级时间轴，词级变蓝退化为整句行高亮（rowchange 驱动），只记已读段。
     const unbindTransport = bindTransport((t) => {
       const idx = ctx.player.currentIdx;
       if (idx < 0 || !paraReaders.size) return;
+      if (ctx.player.isTTS()) {
+        markParaPlayed(idx);
+        return;
+      }
       if (lastParaIdx >= 0 && idx < lastParaIdx) {
         paraReaders.forEach((reader, i) => { if (i > idx && reader.reset) reader.reset(); });
       }
@@ -653,7 +676,10 @@ export function mount(ctx, host) {
   }
 
   // ---- 模式切换：先收口当前视图，再渲染另一模式 ----
-  const HINTS = {
+  const HINTS = ctx.player.isTTS() ? {
+    para: 'TTS 精听：按句高亮 · 点段落卡朗读该段 · 空格整篇朗读',
+    single: 'TTS 精听：点句子朗读 · 点英文单词查词 · H 收藏',
+  } : {
     para: '点段落卡播放（播到段尾停）· 点英文单词查词 · 空格整篇播放',
     single: '点句子播放 · 点英文单词查词 · H 收藏',
   };
