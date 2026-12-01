@@ -62,6 +62,9 @@ const realApi = {
 
   lesson: (episodeId) => get(`/api/episodes/${episodeId}/lesson`),
 
+  /** 删除篇目（连带训练记录/复习等，后端级联）。 */
+  deleteEpisode: (episodeId) => del(`/api/episodes/${episodeId}`),
+
   saveProgress: (episodeId, body) => put(`/api/episodes/${episodeId}/progress`, body),
 
   updateSentence: (sentenceId, body) => put(`/api/sentences/${sentenceId}`, body),
@@ -103,6 +106,10 @@ const realApi = {
   gradeReview: (episodeId, sentenceId, quality, lineUid = null) =>
     post(`/api/reviews/${episodeId}/${sentenceId}/grade`,
       lineUid ? { quality, line_uid: lineUid } : { quality }),
+
+  /** 删除复习记录：lineUid 非空为句级行复习（同时清除困难标记），否则段落级。 */
+  deleteReview: (episodeId, sentenceId, lineUid) =>
+    del(`/api/reviews/${episodeId}/${sentenceId}${lineUid ? `?line_uid=${encodeURIComponent(lineUid)}` : ''}`),
 
   vocab: (q = '') => get(`/api/vocab${q ? `?q=${encodeURIComponent(q)}` : ''}`),
 

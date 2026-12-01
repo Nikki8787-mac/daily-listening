@@ -11,11 +11,12 @@ import { resolveVoice } from '../tts.js';
 
 const LIMIT = 20;
 
-// 教师端试听默认音色（Edge 微软神经语音）；学生端合成固定 Emma（后端缺省）。
-const TTS_DEFAULT_FRIENDLY = 'Jenny';
+// 教师端音色下拉：首项「自动 (Edge 优先)」= en-US-JennyNeural；其余为后端白名单
+// （GET /api/tts/voices 返回 [{id, name}]，name 为固定显示名）。
+const TTS_AUTO_ID = 'en-US-JennyNeural';
 const TTS_FALLBACK_VOICES = [
-  { id: 'en-US-JennyNeural', friendly_name: 'Jenny' },
-  { id: 'en-US-EmmaMultilingualNeural', friendly_name: 'EmmaMultilingual' },
+  { id: 'en-US-GuyNeural', name: 'Guy (美)' },
+  { id: 'en-US-EmmaMultilingualNeural', name: 'Emma Multilingual (美)' },
 ];
 
 // ---------- 待发布暂存（纯函数导出供测试 / 教师端复用） ----------
@@ -67,20 +68,23 @@ function writePendingPublish(list) {
 
 // ---------- TTS 音色（教师端下拉） ----------
 
-/** 音色下拉默认项：Jenny 优先，否则列表首个。 */
-export function defaultVoiceId(voices) {
-  const list = Array.isArray(voices) ? voices : [];
-  const jenny = list.find((v) => String(v?.friendly_name) === TTS_DEFAULT_FRIENDLY
-    || String(v?.id ?? '').includes(TTS_DEFAULT_FRIENDLY));
-  return String((jenny || list[0] || {}).id ?? '');
+/** 音色下拉默认项：恒为「自动」（空串，合成时回落 Jenny）。 */
+export function defaultVoiceId() {
+  return '';
 }
 
-/** 音色 <option> 列表（value=edge-tts ShortName，data-friendly=友好名供浏览器试听匹配）。 */
+/** 白名单显示名 → 浏览器语音友好名（去掉「 (美)」「 (英)」后缀，供 resolveVoice 匹配）。 */
+function browserVoiceName(name) {
+  return String(name || '').replace(/\s*\((美|英)\)\s*$/, '');
+}
+
+/** 音色 <option> 列表：首项自动 + 白名单 name（value=ShortName，自动为空串）。 */
 export function voiceOptionsHtml(voices) {
-  const sel = defaultVoiceId(voices);
-  return (Array.isArray(voices) ? voices : []).map((v) => {
+  const auto = '<option value="" data-friendly="auto">自动 (Edge 优先)</option>';
+  return auto + (Array.isArray(voices) ? voices : []).map((v) => {
     const id = String(v?.id ?? '');
-    return `<option value="${esc(id)}" data-friendly="${esc(v?.friendly_name ?? id)}"${id === sel ? ' selected' : ''}>${esc(v?.friendly_name ?? id)}</option>`;
+    const name = String(v?.name ?? v?.id ?? '');
+    return `<option value="${esc(id)}" data-friendly="${esc(browserVoiceName(name))}">${esc(name)}</option>`;
   }).join('');
 }
 
@@ -157,7 +161,7 @@ export async function render(container) {
     if (!hasSpeechSynthesis()) { toastErr(new Error('当前浏览器不支持语音试听')); return; }
     const select = row.querySelector('.tts-voice');
     const option = select && select.selectedOptions && select.selectedOptions[0];
-    const friendly = option ? (option.dataset.friendly || option.textContent) : TTS_DEFAULT_FRIENDLY;
+    const friendly = option ? (option.dataset.friendly || option.textContent) : 'auto';
     let text = '';
     try {
       const lesson = await api.lesson(episodeId);
@@ -186,7 +190,8 @@ export async function render(container) {
   async function synthEpisode(row) {
     const episodeId = row.dataset.ep;
     const btn = row.querySelector('.tts-synth');
-    const voice = row.querySelector('.tts-voice')?.value || '';
+    // 自动项（空值）用 Jenny 的 id 合成；选具体项用该项 id
+    const voice = row.querySelector('.tts-voice')?.value || TTS_AUTO_ID;
     const label = btn.textContent;
     btn.disabled = true;
     btn.textContent = '合成中…';
@@ -226,6 +231,10 @@ export async function render(container) {
     return `<button class="btn btn-sm td-pub-btn${on ? ' btn-primary' : ''}" data-id="${esc(item.id)}" data-title="${esc(item.title)}" type="button">${on ? '✓ 已在待发布' : '+ 发布'}</button>`;
   }
 
+  function deleteBtnHtml(item) {
+    return `<button class="btn btn-sm ep-del-btn" data-id="${esc(item.id)}" data-title="${esc(item.title)}" type="button" title="删除该篇及全部训练/复习记录">🗑 删除</button>`;
+  }
+
   function cardOf(item, pendingIds) {
     const prog = item.completed
       ? '<span class="badge badge-teal">已学完</span>'
@@ -243,6 +252,7 @@ export async function render(container) {
           <span class="small muted">${item.sentence_count} 句 · ${item.push_date || item.published_at.slice(0, 10)}</span>
           <div class="row">
             ${publishBtnHtml(item, pendingIds)}
+            ${deleteBtnHtml(item)}
             <a class="btn btn-sm btn-primary" href="#/training/${esc(item.id)}" title="五步训练：练习 → 精听 → 听写 → 跟读 → 复习" style="text-decoration:none">进入训练 ›</a>
           </div>
         </div>
@@ -276,7 +286,7 @@ export async function render(container) {
   }
 
   // 「+ 发布」：暂存增删切换（不离开文库页），教师去学情页确认后发布。
-  list.addEventListener('click', (e) => {
+  list.addEventListener('click', async (e) => {
     const preview = e.target.closest('.tts-preview');
     if (preview) {
       const row = preview.closest('.tts-controls');
@@ -287,6 +297,22 @@ export async function render(container) {
     if (synth) {
       const row = synth.closest('.tts-controls');
       if (row) synthEpisode(row);
+      return;
+    }
+    const delBtn = e.target.closest('.ep-del-btn');
+    if (delBtn) {
+      const title = delBtn.dataset.title || '';
+      if (!window.confirm(`确定删除《${title}》？训练记录、复习进度等将一并删除，不可恢复`)) return;
+      delBtn.disabled = true;
+      try {
+        await api.deleteEpisode(delBtn.dataset.id);
+        delBtn.closest('.ep-card')?.remove();
+        toast('已删除');
+        if (!list.querySelector('.ep-card')) { offset = 0; await load(false); }
+      } catch (err) {
+        delBtn.disabled = false;
+        toastErr(err);
+      }
       return;
     }
     const btn = e.target.closest('.td-pub-btn');

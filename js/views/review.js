@@ -50,12 +50,36 @@ export async function render(container) {
           <span class="small muted">评分：</span>
           ${QUALITIES.map(([q, label]) =>
             `<button class="btn btn-sm" data-q="${q}">${label}(${q})</button>`).join('')}
+          <button class="btn btn-sm rv-del-btn" type="button" style="margin-left:auto">删除</button>
         </div>
       </section>`;
     }).join('');
 
     list.querySelectorAll('.review-card').forEach((card) => {
       card.querySelector('.gradebar').addEventListener('click', async (e) => {
+        const delBtn = e.target.closest('.rv-del-btn');
+        if (delBtn) {
+          if (!window.confirm('从复习列表移除这句？')) return;
+          delBtn.disabled = true;
+          try {
+            await api.deleteReview(
+              card.dataset.ep, Number(card.dataset.sid), card.dataset.lineUid || null,
+            );
+            card.remove();
+            const remaining = list.querySelectorAll('.review-card').length;
+            count.textContent = `${remaining} 条到期`;
+            if (!remaining) {
+              list.innerHTML = `<section class="card"><p class="empty">
+                🎉 当前没有到期的复习。<br><span class="small">去精听页给句子评分，或等待到期日。</span>
+                <br><a class="btn btn-sm" style="text-decoration:none;margin-top:10px" href="#/library">去文库挑一篇</a></p></section>`;
+            }
+            toast('已移除');
+          } catch (err) {
+            delBtn.disabled = false;
+            toastErr(err);
+          }
+          return;
+        }
         const btn = e.target.closest('button[data-q]');
         if (!btn) return;
         const lineUid = card.dataset.lineUid || null;   // 行级复习带 line_uid，段落复习保持 NULL
