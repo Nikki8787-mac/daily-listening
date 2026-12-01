@@ -366,7 +366,6 @@ export function mountExercisePanel(host, opts = {}) {
         <select class="rate-sel" data-role="rate" title="倍速">
           ${PLAYBACK_RATES.map((r) => `<option value="${r}">${r}x</option>`).join('')}
         </select>
-        <select class="rate-sel voice-sel" data-role="voice" title="TTS 音色" hidden></select>
       </div>`;
 
   // 底部 foot 行（统一提交 + score + 完成按钮）；空题组也渲染完成按钮（不计成绩）。
