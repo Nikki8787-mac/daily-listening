@@ -10,7 +10,7 @@
     },
     {
       "audio": "audio.m4a",
-      "durationSec": 176,
+      "durationSec": 154,
       "id": "ep-7f6e6b379f",
       "lesson": "lesson.json",
       "sentenceCount": 5,
@@ -26,6 +26,14 @@
     },
     {
       "audio": "audio.m4a",
+      "durationSec": 67,
+      "id": "ep-52d75f69ba",
+      "lesson": "lesson.json",
+      "sentenceCount": 4,
+      "title": "Remote Controller"
+    },
+    {
+      "audio": "audio.m4a",
       "durationSec": 202,
       "id": "ep-0505f0456a",
       "lesson": "lesson.json",
@@ -33,5 +41,5 @@
       "title": "Why it is so hard to start exercising"
     }
   ],
-  "generated_at": "2026-11-29T18:04:00+00:00"
+  "generated_at": "2026-12-02T15:19:04+00:00"
 }

@@ -1,0 +1,3337 @@
+{
+  "assets": {
+    "audio": {
+      "mime": "audio/mpeg",
+      "size_bytes": 400752,
+      "url": "audio.m4a"
+    },
+    "pdf": null
+  },
+  "difficult_sentence_ids": [],
+  "episode": {
+    "content_hash": "438f07d094a87c5ea4c996a4425386cc5746a8c4c32b5a18c996ec281cc36d85",
+    "created_at": "2026-12-02T15:19:04+00:00",
+    "description": "It's hard to imagine now, but people used to have to get up and walk to the TV to change the channel. This was normal before remote controls",
+    "description_zh": "",
+    "id": "ep-52d75f69ba",
+    "ingestion_status": "ready",
+    "is_original": 0,
+    "needs_review": 1,
+    "published_at": "2026-12-02T15:19:04+00:00",
+    "push_date": "2026-12-02",
+    "source": "text",
+    "source_url": null,
+    "title": "Remote Controller",
+    "title_zh": "遥控器",
+    "updated_at": "2026-12-02T15:19:04+00:00",
+    "version": 1
+  },
+  "exercises": [
+    {
+      "expected": "a",
+      "id": 105,
+      "idx": 0,
+      "mode": "listening",
+      "options": [
+        "The history of remote controls",
+        "How to use a remote control",
+        "The invention of the television"
+      ],
+      "question": "What is the main idea of the passage?",
+      "question_zh": "这篇文章的主旨是什么？",
+      "type": "choice"
+    },
+    {
+      "expected": "b",
+      "id": 106,
+      "idx": 1,
+      "mode": "listening",
+      "options": [
+        "Lazy Bones",
+        "Flashmatic",
+        "Space Command"
+      ],
+      "question": "Which remote control was the first wireless one?",
+      "question_zh": "哪个遥控器是第一个无线的？",
+      "type": "choice"
+    },
+    {
+      "expected": "a",
+      "id": 107,
+      "idx": 2,
+      "mode": "listening",
+      "options": [
+        "Because sunlight could change channels by mistake.",
+        "Because it needed batteries.",
+        "Because it had a long cable."
+      ],
+      "question": "Why didn't the Flashmatic work well on sunny days?",
+      "question_zh": "为什么Flashmatic在晴天效果不好？",
+      "type": "choice"
+    },
+    {
+      "expected": "b",
+      "id": 108,
+      "idx": 3,
+      "mode": "listening",
+      "options": [
+        "True",
+        "False",
+        "Not given"
+      ],
+      "question": "Space Command remote controls needed batteries to work.",
+      "question_zh": "Space Command遥控器需要电池才能工作。",
+      "type": "choice"
+    },
+    {
+      "expected": "[\"cable\", \"light\", \"rods\", \"infrared\"]",
+      "id": 109,
+      "idx": 4,
+      "mode": "listening",
+      "options": {
+        "rows": [
+          {
+            "label": "1950: The Lazy Bones remote had a long ___ connected to the TV."
+          },
+          {
+            "label": "1955: The Flashmatic used ___ to control the TV."
+          },
+          {
+            "label": "1956: Space Command used ultrasonic sound made by four metal ___."
+          },
+          {
+            "label": "1980s: Remote controls started using ___ light."
+          }
+        ]
+      },
+      "question": "Complete the table about the development of remote controls.",
+      "question_zh": "完成关于遥控器发展的表格。",
+      "type": "table_fill"
+    },
+    {
+      "expected": "[\"cable\", \"light\", \"ultrasonic\", \"batteries\", \"infrared\"]",
+      "id": 110,
+      "idx": 5,
+      "mode": "listening",
+      "options": {
+        "bank": [
+          "cable",
+          "light",
+          "ultrasonic",
+          "batteries",
+          "infrared",
+          "electricity",
+          "sound"
+        ]
+      },
+      "question": "Complete the summary with the words from the bank. The first remote, Lazy Bones, had a long 1) ___ that got in the way. Then the Flashmatic used 2) ___ but was affected by sunlight. Space Command used 3) ___ sound and didn't need 4) ___. Later, remote controls used 5) ___ light, which is still common today.",
+      "question_zh": "用词库中的词完成摘要。",
+      "type": "bank_fill"
+    },
+    {
+      "expected": "light",
+      "id": 111,
+      "idx": 6,
+      "mode": "listening",
+      "options": [],
+      "question": "What did the Flashmatic use to control the TV?",
+      "question_zh": "Flashmatic用什么来控制电视？",
+      "type": "short_answer"
+    }
+  ],
+  "glossary": [
+    {
+      "word": "remote control",
+      "zh": "遥控器"
+    },
+    {
+      "word": "channel",
+      "zh": "频道"
+    },
+    {
+      "word": "cable",
+      "zh": "电缆"
+    },
+    {
+      "word": "wireless",
+      "zh": "无线的"
+    },
+    {
+      "word": "ultrasonic",
+      "zh": "超声波的"
+    },
+    {
+      "word": "battery",
+      "zh": "电池"
+    },
+    {
+      "word": "metal rod",
+      "zh": "金属棒"
+    },
+    {
+      "word": "receiver",
+      "zh": "接收器"
+    },
+    {
+      "word": "infrared",
+      "zh": "红外线的"
+    },
+    {
+      "word": "signal",
+      "zh": "信号"
+    }
+  ],
+  "progress": {
+    "completed": 0,
+    "episode_id": "ep-52d75f69ba",
+    "last_studied_at": "2026-12-02T15:45:52+00:00",
+    "position_ms": 0,
+    "sentence_index": 0,
+    "steps_json": {
+      "episodeId": "ep-52d75f69ba",
+      "steps": {
+        "cloze": {
+          "at": "2026-12-02T15:21:29.012Z",
+          "detail": {
+            "avgScore": 0,
+            "count": 1,
+            "practiced": 1,
+            "total": 4
+          },
+          "done": true
+        }
+      },
+      "updatedAt": "2026-12-02T15:45:52.251Z"
+    },
+    "study_seconds": 0
+  },
+  "sentences": [
+    {
+      "difficult": 0,
+      "en": "It's hard to imagine now, but people used to have to get up and walk to the TV to change the channel. This was normal before remote controls were invented.",
+      "end_ms": 8900,
+      "id": 64,
+      "idx": 0,
+      "last_attempt": null,
+      "lines": [
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "It's"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "hard"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "now"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "but"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "people"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "used"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "have"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "get"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "up"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "walk"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "TV"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "It's hard to imagine now, but people used to have to get up and walk to the TV to change the channel.",
+          "end_ms": 5500,
+          "expected_words": [
+            "imagine",
+            "change",
+            "channel"
+          ],
+          "idx": 0,
+          "last_attempt": null,
+          "start_ms": 108,
+          "timing_source": "manual",
+          "uid": "ln-121",
+          "zh": "现在很难想象，但过去人们不得不站起来走到电视机前换频道。"
+        },
+        {
+          "cloze": {
+            "blank_count": 2,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "This"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "was"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "normal"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "before"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "remote"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "were"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "This was normal before remote controls were invented.",
+          "end_ms": 9000,
+          "expected_words": [
+            "controls",
+            "invented"
+          ],
+          "idx": 1,
+          "last_attempt": null,
+          "start_ms": 5732,
+          "timing_source": "manual",
+          "uid": "ln-122",
+          "zh": "在遥控器被发明之前，这是很正常的。"
+        }
+      ],
+      "note": "",
+      "start_ms": 138,
+      "timing_note": "待校正",
+      "words": [
+        {
+          "end_ms": 288,
+          "idx": 0,
+          "source": "edge-tts",
+          "start_ms": 138,
+          "word": "It's"
+        },
+        {
+          "end_ms": 562,
+          "idx": 1,
+          "source": "edge-tts",
+          "start_ms": 300,
+          "word": "hard"
+        },
+        {
+          "end_ms": 688,
+          "idx": 2,
+          "source": "edge-tts",
+          "start_ms": 575,
+          "word": "to"
+        },
+        {
+          "end_ms": 1150,
+          "idx": 3,
+          "source": "edge-tts",
+          "start_ms": 700,
+          "word": "imagine"
+        },
+        {
+          "end_ms": 1450,
+          "idx": 4,
+          "source": "edge-tts",
+          "start_ms": 1162,
+          "word": "now"
+        },
+        {
+          "end_ms": 1900,
+          "idx": 5,
+          "source": "edge-tts",
+          "start_ms": 1738,
+          "word": "but"
+        },
+        {
+          "end_ms": 2225,
+          "idx": 6,
+          "source": "edge-tts",
+          "start_ms": 1912,
+          "word": "people"
+        },
+        {
+          "end_ms": 2450,
+          "idx": 7,
+          "source": "edge-tts",
+          "start_ms": 2238,
+          "word": "used"
+        },
+        {
+          "end_ms": 2525,
+          "idx": 8,
+          "source": "edge-tts",
+          "start_ms": 2462,
+          "word": "to"
+        },
+        {
+          "end_ms": 2700,
+          "idx": 9,
+          "source": "edge-tts",
+          "start_ms": 2538,
+          "word": "have"
+        },
+        {
+          "end_ms": 2800,
+          "idx": 10,
+          "source": "edge-tts",
+          "start_ms": 2712,
+          "word": "to"
+        },
+        {
+          "end_ms": 3012,
+          "idx": 11,
+          "source": "edge-tts",
+          "start_ms": 2812,
+          "word": "get"
+        },
+        {
+          "end_ms": 3188,
+          "idx": 12,
+          "source": "edge-tts",
+          "start_ms": 3025,
+          "word": "up"
+        },
+        {
+          "end_ms": 3312,
+          "idx": 13,
+          "source": "edge-tts",
+          "start_ms": 3200,
+          "word": "and"
+        },
+        {
+          "end_ms": 3638,
+          "idx": 14,
+          "source": "edge-tts",
+          "start_ms": 3325,
+          "word": "walk"
+        },
+        {
+          "end_ms": 3738,
+          "idx": 15,
+          "source": "edge-tts",
+          "start_ms": 3650,
+          "word": "to"
+        },
+        {
+          "end_ms": 3850,
+          "idx": 16,
+          "source": "edge-tts",
+          "start_ms": 3750,
+          "word": "the"
+        },
+        {
+          "end_ms": 4325,
+          "idx": 17,
+          "source": "edge-tts",
+          "start_ms": 3862,
+          "word": "TV"
+        },
+        {
+          "end_ms": 4450,
+          "idx": 18,
+          "source": "edge-tts",
+          "start_ms": 4338,
+          "word": "to"
+        },
+        {
+          "end_ms": 4800,
+          "idx": 19,
+          "source": "edge-tts",
+          "start_ms": 4462,
+          "word": "change"
+        },
+        {
+          "end_ms": 4900,
+          "idx": 20,
+          "source": "edge-tts",
+          "start_ms": 4812,
+          "word": "the"
+        },
+        {
+          "end_ms": 5400,
+          "idx": 21,
+          "source": "edge-tts",
+          "start_ms": 4912,
+          "word": "channel"
+        },
+        {
+          "end_ms": 6062,
+          "idx": 22,
+          "source": "edge-tts",
+          "start_ms": 5762,
+          "word": "This"
+        },
+        {
+          "end_ms": 6238,
+          "idx": 23,
+          "source": "edge-tts",
+          "start_ms": 6075,
+          "word": "was"
+        },
+        {
+          "end_ms": 6712,
+          "idx": 24,
+          "source": "edge-tts",
+          "start_ms": 6250,
+          "word": "normal"
+        },
+        {
+          "end_ms": 7012,
+          "idx": 25,
+          "source": "edge-tts",
+          "start_ms": 6725,
+          "word": "before"
+        },
+        {
+          "end_ms": 7450,
+          "idx": 26,
+          "source": "edge-tts",
+          "start_ms": 7025,
+          "word": "remote"
+        },
+        {
+          "end_ms": 8012,
+          "idx": 27,
+          "source": "edge-tts",
+          "start_ms": 7462,
+          "word": "controls"
+        },
+        {
+          "end_ms": 8150,
+          "idx": 28,
+          "source": "edge-tts",
+          "start_ms": 8025,
+          "word": "were"
+        },
+        {
+          "end_ms": 8900,
+          "idx": 29,
+          "source": "edge-tts",
+          "start_ms": 8162,
+          "word": "invented"
+        }
+      ],
+      "zh": "现在很难想象，但过去人们必须站起来走到电视机前换频道。在遥控器发明之前，这是很正常的。"
+    },
+    {
+      "difficult": 0,
+      "en": "In 1950, a US company called Zenith created the Lazy Bones remote. Unfortunately, it had a long cable connected to the TV that often got in the way. Five years later, a Zenith engineer named Eugene Polley made the first wireless remote called the Flashmatic. It used light to control the TV, but it didn't work well when it was sunny because sunlight could change the channels by mistake.",
+      "end_ms": 33225,
+      "id": 65,
+      "idx": 1,
+      "last_attempt": null,
+      "lines": [
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "In"
+              },
+              {
+                "blank": false,
+                "text": " 1950, "
+              },
+              {
+                "blank": false,
+                "text": "a"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "US"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "called"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Zenith"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Lazy"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Bones"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "In 1950, a US company called Zenith created the Lazy Bones remote.",
+          "end_ms": 15925,
+          "expected_words": [
+            "company",
+            "created",
+            "remote"
+          ],
+          "idx": 0,
+          "last_attempt": null,
+          "start_ms": 10608,
+          "timing_source": "manual",
+          "uid": "ln-123",
+          "zh": "1950年，一家名叫Zenith的美国公司发明了“懒骨头”遥控器。"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "it"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "had"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "a"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "long"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "connected"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "TV"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "that"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "often"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "got"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "in"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "Unfortunately, it had a long cable connected to the TV that often got in the way.",
+          "end_ms": 20438,
+          "expected_words": [
+            "Unfortunately",
+            "cable",
+            "way"
+          ],
+          "idx": 1,
+          "last_attempt": null,
+          "start_ms": 15808,
+          "timing_source": "manual",
+          "uid": "ln-124",
+          "zh": "不幸的是，它有一根长长的线连在电视上，常常碍事。"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "Five"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "years"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "later"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "a"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Zenith"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "named"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Eugene"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Polley"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "made"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "first"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "remote"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Flashmatic"
+              },
+              {
+                "blank": false,
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "Five years later, a Zenith engineer named Eugene Polley made the first wireless remote called the Flashmatic.",
+          "end_ms": 26950,
+          "expected_words": [
+            "engineer",
+            "wireless",
+            "called"
+          ],
+          "idx": 2,
+          "last_attempt": null,
+          "start_ms": 20320,
+          "timing_source": "manual",
+          "uid": "ln-125",
+          "zh": "五年后，一位名叫尤金·波利的Zenith工程师制造了第一个无线遥控器，叫做“闪光机”。"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "It"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "used"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "light"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "TV"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "but"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "it"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "didn't"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "work"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "well"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "when"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "it"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "was"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "sunny"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "because"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "could"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "change"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "by"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "mistake"
+              },
+              {
+                "blank": false,
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "It used light to control the TV, but it didn't work well when it was sunny because sunlight could change the channels by mistake.",
+          "end_ms": 33325,
+          "expected_words": [
+            "control",
+            "sunlight",
+            "channels"
+          ],
+          "idx": 3,
+          "last_attempt": null,
+          "start_ms": 26832,
+          "timing_source": "manual",
+          "uid": "ln-126",
+          "zh": "它用光来控制电视，但在阳光充足时效果不好，因为阳光会误换频道。"
+        }
+      ],
+      "note": "",
+      "start_ms": 10638,
+      "timing_note": "待校正",
+      "words": [
+        {
+          "end_ms": 10662,
+          "idx": 0,
+          "source": "edge-tts",
+          "start_ms": 10638,
+          "word": "a"
+        },
+        {
+          "end_ms": 11050,
+          "idx": 1,
+          "source": "edge-tts",
+          "start_ms": 10675,
+          "word": "US"
+        },
+        {
+          "end_ms": 11525,
+          "idx": 2,
+          "source": "edge-tts",
+          "start_ms": 11062,
+          "word": "company"
+        },
+        {
+          "end_ms": 11850,
+          "idx": 3,
+          "source": "edge-tts",
+          "start_ms": 11538,
+          "word": "called"
+        },
+        {
+          "end_ms": 12225,
+          "idx": 4,
+          "source": "edge-tts",
+          "start_ms": 11862,
+          "word": "Zenith"
+        },
+        {
+          "end_ms": 12750,
+          "idx": 5,
+          "source": "edge-tts",
+          "start_ms": 12238,
+          "word": "created"
+        },
+        {
+          "end_ms": 12850,
+          "idx": 6,
+          "source": "edge-tts",
+          "start_ms": 12762,
+          "word": "the"
+        },
+        {
+          "end_ms": 13225,
+          "idx": 7,
+          "source": "edge-tts",
+          "start_ms": 12862,
+          "word": "Lazy"
+        },
+        {
+          "end_ms": 13588,
+          "idx": 8,
+          "source": "edge-tts",
+          "start_ms": 13238,
+          "word": "Bones"
+        },
+        {
+          "end_ms": 14138,
+          "idx": 9,
+          "source": "edge-tts",
+          "start_ms": 13600,
+          "word": "remote"
+        },
+        {
+          "end_ms": 15462,
+          "idx": 10,
+          "source": "edge-tts",
+          "start_ms": 14512,
+          "word": "Unfortunately"
+        },
+        {
+          "end_ms": 15825,
+          "idx": 11,
+          "source": "edge-tts",
+          "start_ms": 15738,
+          "word": "it"
+        },
+        {
+          "end_ms": 16012,
+          "idx": 12,
+          "source": "edge-tts",
+          "start_ms": 15838,
+          "word": "had"
+        },
+        {
+          "end_ms": 16088,
+          "idx": 13,
+          "source": "edge-tts",
+          "start_ms": 16025,
+          "word": "a"
+        },
+        {
+          "end_ms": 16362,
+          "idx": 14,
+          "source": "edge-tts",
+          "start_ms": 16100,
+          "word": "long"
+        },
+        {
+          "end_ms": 16800,
+          "idx": 15,
+          "source": "edge-tts",
+          "start_ms": 16375,
+          "word": "cable"
+        },
+        {
+          "end_ms": 17300,
+          "idx": 16,
+          "source": "edge-tts",
+          "start_ms": 16812,
+          "word": "connected"
+        },
+        {
+          "end_ms": 17388,
+          "idx": 17,
+          "source": "edge-tts",
+          "start_ms": 17312,
+          "word": "to"
+        },
+        {
+          "end_ms": 17500,
+          "idx": 18,
+          "source": "edge-tts",
+          "start_ms": 17400,
+          "word": "the"
+        },
+        {
+          "end_ms": 18012,
+          "idx": 19,
+          "source": "edge-tts",
+          "start_ms": 17512,
+          "word": "TV"
+        },
+        {
+          "end_ms": 18212,
+          "idx": 20,
+          "source": "edge-tts",
+          "start_ms": 18025,
+          "word": "that"
+        },
+        {
+          "end_ms": 18500,
+          "idx": 21,
+          "source": "edge-tts",
+          "start_ms": 18225,
+          "word": "often"
+        },
+        {
+          "end_ms": 18725,
+          "idx": 22,
+          "source": "edge-tts",
+          "start_ms": 18512,
+          "word": "got"
+        },
+        {
+          "end_ms": 18825,
+          "idx": 23,
+          "source": "edge-tts",
+          "start_ms": 18738,
+          "word": "in"
+        },
+        {
+          "end_ms": 18925,
+          "idx": 24,
+          "source": "edge-tts",
+          "start_ms": 18838,
+          "word": "the"
+        },
+        {
+          "end_ms": 19350,
+          "idx": 25,
+          "source": "edge-tts",
+          "start_ms": 18938,
+          "word": "way"
+        },
+        {
+          "end_ms": 20088,
+          "idx": 26,
+          "source": "edge-tts",
+          "start_ms": 19738,
+          "word": "Five"
+        },
+        {
+          "end_ms": 20338,
+          "idx": 27,
+          "source": "edge-tts",
+          "start_ms": 20100,
+          "word": "years"
+        },
+        {
+          "end_ms": 20800,
+          "idx": 28,
+          "source": "edge-tts",
+          "start_ms": 20350,
+          "word": "later"
+        },
+        {
+          "end_ms": 21112,
+          "idx": 29,
+          "source": "edge-tts",
+          "start_ms": 21075,
+          "word": "a"
+        },
+        {
+          "end_ms": 21462,
+          "idx": 30,
+          "source": "edge-tts",
+          "start_ms": 21125,
+          "word": "Zenith"
+        },
+        {
+          "end_ms": 21975,
+          "idx": 31,
+          "source": "edge-tts",
+          "start_ms": 21475,
+          "word": "engineer"
+        },
+        {
+          "end_ms": 22262,
+          "idx": 32,
+          "source": "edge-tts",
+          "start_ms": 21988,
+          "word": "named"
+        },
+        {
+          "end_ms": 22700,
+          "idx": 33,
+          "source": "edge-tts",
+          "start_ms": 22275,
+          "word": "Eugene"
+        },
+        {
+          "end_ms": 23138,
+          "idx": 34,
+          "source": "edge-tts",
+          "start_ms": 22712,
+          "word": "Polley"
+        },
+        {
+          "end_ms": 23375,
+          "idx": 35,
+          "source": "edge-tts",
+          "start_ms": 23150,
+          "word": "made"
+        },
+        {
+          "end_ms": 23475,
+          "idx": 36,
+          "source": "edge-tts",
+          "start_ms": 23388,
+          "word": "the"
+        },
+        {
+          "end_ms": 23838,
+          "idx": 37,
+          "source": "edge-tts",
+          "start_ms": 23488,
+          "word": "first"
+        },
+        {
+          "end_ms": 24275,
+          "idx": 38,
+          "source": "edge-tts",
+          "start_ms": 23850,
+          "word": "wireless"
+        },
+        {
+          "end_ms": 24738,
+          "idx": 39,
+          "source": "edge-tts",
+          "start_ms": 24288,
+          "word": "remote"
+        },
+        {
+          "end_ms": 25012,
+          "idx": 40,
+          "source": "edge-tts",
+          "start_ms": 24750,
+          "word": "called"
+        },
+        {
+          "end_ms": 25112,
+          "idx": 41,
+          "source": "edge-tts",
+          "start_ms": 25025,
+          "word": "the"
+        },
+        {
+          "end_ms": 25988,
+          "idx": 42,
+          "source": "edge-tts",
+          "start_ms": 25125,
+          "word": "Flashmatic"
+        },
+        {
+          "end_ms": 26550,
+          "idx": 43,
+          "source": "edge-tts",
+          "start_ms": 26388,
+          "word": "It"
+        },
+        {
+          "end_ms": 26850,
+          "idx": 44,
+          "source": "edge-tts",
+          "start_ms": 26562,
+          "word": "used"
+        },
+        {
+          "end_ms": 27162,
+          "idx": 45,
+          "source": "edge-tts",
+          "start_ms": 26862,
+          "word": "light"
+        },
+        {
+          "end_ms": 27250,
+          "idx": 46,
+          "source": "edge-tts",
+          "start_ms": 27175,
+          "word": "to"
+        },
+        {
+          "end_ms": 27688,
+          "idx": 47,
+          "source": "edge-tts",
+          "start_ms": 27262,
+          "word": "control"
+        },
+        {
+          "end_ms": 27788,
+          "idx": 48,
+          "source": "edge-tts",
+          "start_ms": 27700,
+          "word": "the"
+        },
+        {
+          "end_ms": 28312,
+          "idx": 49,
+          "source": "edge-tts",
+          "start_ms": 27800,
+          "word": "TV"
+        },
+        {
+          "end_ms": 28750,
+          "idx": 50,
+          "source": "edge-tts",
+          "start_ms": 28625,
+          "word": "but"
+        },
+        {
+          "end_ms": 28875,
+          "idx": 51,
+          "source": "edge-tts",
+          "start_ms": 28762,
+          "word": "it"
+        },
+        {
+          "end_ms": 29188,
+          "idx": 52,
+          "source": "edge-tts",
+          "start_ms": 28888,
+          "word": "didn't"
+        },
+        {
+          "end_ms": 29475,
+          "idx": 53,
+          "source": "edge-tts",
+          "start_ms": 29200,
+          "word": "work"
+        },
+        {
+          "end_ms": 29762,
+          "idx": 54,
+          "source": "edge-tts",
+          "start_ms": 29488,
+          "word": "well"
+        },
+        {
+          "end_ms": 29912,
+          "idx": 55,
+          "source": "edge-tts",
+          "start_ms": 29775,
+          "word": "when"
+        },
+        {
+          "end_ms": 30012,
+          "idx": 56,
+          "source": "edge-tts",
+          "start_ms": 29925,
+          "word": "it"
+        },
+        {
+          "end_ms": 30162,
+          "idx": 57,
+          "source": "edge-tts",
+          "start_ms": 30025,
+          "word": "was"
+        },
+        {
+          "end_ms": 30538,
+          "idx": 58,
+          "source": "edge-tts",
+          "start_ms": 30175,
+          "word": "sunny"
+        },
+        {
+          "end_ms": 30850,
+          "idx": 59,
+          "source": "edge-tts",
+          "start_ms": 30550,
+          "word": "because"
+        },
+        {
+          "end_ms": 31375,
+          "idx": 60,
+          "source": "edge-tts",
+          "start_ms": 30862,
+          "word": "sunlight"
+        },
+        {
+          "end_ms": 31550,
+          "idx": 61,
+          "source": "edge-tts",
+          "start_ms": 31388,
+          "word": "could"
+        },
+        {
+          "end_ms": 31888,
+          "idx": 62,
+          "source": "edge-tts",
+          "start_ms": 31562,
+          "word": "change"
+        },
+        {
+          "end_ms": 31988,
+          "idx": 63,
+          "source": "edge-tts",
+          "start_ms": 31900,
+          "word": "the"
+        },
+        {
+          "end_ms": 32412,
+          "idx": 64,
+          "source": "edge-tts",
+          "start_ms": 32000,
+          "word": "channels"
+        },
+        {
+          "end_ms": 32562,
+          "idx": 65,
+          "source": "edge-tts",
+          "start_ms": 32425,
+          "word": "by"
+        },
+        {
+          "end_ms": 33225,
+          "idx": 66,
+          "source": "edge-tts",
+          "start_ms": 32575,
+          "word": "mistake"
+        }
+      ],
+      "zh": "1950年，一家名为Zenith的美国公司发明了Lazy Bones遥控器。不幸的是，它有一根长电缆连接电视机，常常碍事。五年后，一位名叫尤金·波利的Zenith工程师制造了第一个无线遥控器，名为Flashmatic。它利用光来控制电视，但在阳光充足时效果不佳，因为阳光可能会误换频道。"
+    },
+    {
+      "difficult": 0,
+      "en": "The next year, a better remote control called Space Command was introduced by Zenith. It was based on ultrasonic sound without needing batteries. Inside, it had four metal rods that made ultrasonic sounds when tapped. Each rod came in a different size to make a different sound that controlled receivers built into the television.",
+      "end_ms": 53675,
+      "id": 66,
+      "idx": 2,
+      "last_attempt": null,
+      "lines": [
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "The"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "next"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "year"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "a"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "remote"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "called"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Space"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Command"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "was"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "by"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "Zenith"
+              },
+              {
+                "blank": false,
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "The next year, a better remote control called Space Command was introduced by Zenith.",
+          "end_ms": 38638,
+          "expected_words": [
+            "better",
+            "control",
+            "introduced"
+          ],
+          "idx": 0,
+          "last_attempt": null,
+          "start_ms": 33595,
+          "timing_source": "manual",
+          "uid": "ln-127",
+          "zh": "第二年，Zenith推出了一种更好的遥控器，叫做“太空指令”。"
+        },
+        {
+          "cloze": {
+            "blank_count": 2,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "It"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "was"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "based"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "on"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "sound"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "without"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "needing"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "It was based on ultrasonic sound without needing batteries.",
+          "end_ms": 42675,
+          "expected_words": [
+            "ultrasonic",
+            "batteries"
+          ],
+          "idx": 1,
+          "last_attempt": null,
+          "start_ms": 38908,
+          "timing_source": "manual",
+          "uid": "ln-128",
+          "zh": "它基于超声波，不需要电池。"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "it"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "had"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "four"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "metal"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "rods"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "that"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "made"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "sounds"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "when"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "Inside, it had four metal rods that made ultrasonic sounds when tapped.",
+          "end_ms": 47612,
+          "expected_words": [
+            "Inside",
+            "ultrasonic",
+            "tapped"
+          ],
+          "idx": 2,
+          "last_attempt": null,
+          "start_ms": 42945,
+          "timing_source": "manual",
+          "uid": "ln-129",
+          "zh": "它内部有四根金属棒，敲击时会发出超声波。"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "Each"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "rod"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "came"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "in"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "a"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "different"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "size"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "make"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "a"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "sound"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "that"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "receivers"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "built"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "into"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "Each rod came in a different size to make a different sound that controlled receivers built into the television.",
+          "end_ms": 53775,
+          "expected_words": [
+            "different",
+            "controlled",
+            "television"
+          ],
+          "idx": 3,
+          "last_attempt": null,
+          "start_ms": 47858,
+          "timing_source": "manual",
+          "uid": "ln-130",
+          "zh": "每根金属棒大小不同，发出不同的声音，从而控制电视机内置的接收器。"
+        }
+      ],
+      "note": "",
+      "start_ms": 33625,
+      "timing_note": "待校正",
+      "words": [
+        {
+          "end_ms": 33725,
+          "idx": 0,
+          "source": "edge-tts",
+          "start_ms": 33625,
+          "word": "The"
+        },
+        {
+          "end_ms": 34088,
+          "idx": 1,
+          "source": "edge-tts",
+          "start_ms": 33738,
+          "word": "next"
+        },
+        {
+          "end_ms": 34425,
+          "idx": 2,
+          "source": "edge-tts",
+          "start_ms": 34100,
+          "word": "year"
+        },
+        {
+          "end_ms": 34738,
+          "idx": 3,
+          "source": "edge-tts",
+          "start_ms": 34688,
+          "word": "a"
+        },
+        {
+          "end_ms": 35050,
+          "idx": 4,
+          "source": "edge-tts",
+          "start_ms": 34750,
+          "word": "better"
+        },
+        {
+          "end_ms": 35438,
+          "idx": 5,
+          "source": "edge-tts",
+          "start_ms": 35062,
+          "word": "remote"
+        },
+        {
+          "end_ms": 35962,
+          "idx": 6,
+          "source": "edge-tts",
+          "start_ms": 35450,
+          "word": "control"
+        },
+        {
+          "end_ms": 36250,
+          "idx": 7,
+          "source": "edge-tts",
+          "start_ms": 35975,
+          "word": "called"
+        },
+        {
+          "end_ms": 36600,
+          "idx": 8,
+          "source": "edge-tts",
+          "start_ms": 36262,
+          "word": "Space"
+        },
+        {
+          "end_ms": 37062,
+          "idx": 9,
+          "source": "edge-tts",
+          "start_ms": 36612,
+          "word": "Command"
+        },
+        {
+          "end_ms": 37238,
+          "idx": 10,
+          "source": "edge-tts",
+          "start_ms": 37075,
+          "word": "was"
+        },
+        {
+          "end_ms": 37825,
+          "idx": 11,
+          "source": "edge-tts",
+          "start_ms": 37250,
+          "word": "introduced"
+        },
+        {
+          "end_ms": 37962,
+          "idx": 12,
+          "source": "edge-tts",
+          "start_ms": 37838,
+          "word": "by"
+        },
+        {
+          "end_ms": 38538,
+          "idx": 13,
+          "source": "edge-tts",
+          "start_ms": 37975,
+          "word": "Zenith"
+        },
+        {
+          "end_ms": 39062,
+          "idx": 14,
+          "source": "edge-tts",
+          "start_ms": 38938,
+          "word": "It"
+        },
+        {
+          "end_ms": 39250,
+          "idx": 15,
+          "source": "edge-tts",
+          "start_ms": 39075,
+          "word": "was"
+        },
+        {
+          "end_ms": 39638,
+          "idx": 16,
+          "source": "edge-tts",
+          "start_ms": 39262,
+          "word": "based"
+        },
+        {
+          "end_ms": 39838,
+          "idx": 17,
+          "source": "edge-tts",
+          "start_ms": 39650,
+          "word": "on"
+        },
+        {
+          "end_ms": 40500,
+          "idx": 18,
+          "source": "edge-tts",
+          "start_ms": 39850,
+          "word": "ultrasonic"
+        },
+        {
+          "end_ms": 41025,
+          "idx": 19,
+          "source": "edge-tts",
+          "start_ms": 40512,
+          "word": "sound"
+        },
+        {
+          "end_ms": 41462,
+          "idx": 20,
+          "source": "edge-tts",
+          "start_ms": 41038,
+          "word": "without"
+        },
+        {
+          "end_ms": 41838,
+          "idx": 21,
+          "source": "edge-tts",
+          "start_ms": 41475,
+          "word": "needing"
+        },
+        {
+          "end_ms": 42575,
+          "idx": 22,
+          "source": "edge-tts",
+          "start_ms": 41850,
+          "word": "batteries"
+        },
+        {
+          "end_ms": 43600,
+          "idx": 23,
+          "source": "edge-tts",
+          "start_ms": 42975,
+          "word": "Inside"
+        },
+        {
+          "end_ms": 43950,
+          "idx": 24,
+          "source": "edge-tts",
+          "start_ms": 43888,
+          "word": "it"
+        },
+        {
+          "end_ms": 44175,
+          "idx": 25,
+          "source": "edge-tts",
+          "start_ms": 43962,
+          "word": "had"
+        },
+        {
+          "end_ms": 44438,
+          "idx": 26,
+          "source": "edge-tts",
+          "start_ms": 44188,
+          "word": "four"
+        },
+        {
+          "end_ms": 44800,
+          "idx": 27,
+          "source": "edge-tts",
+          "start_ms": 44450,
+          "word": "metal"
+        },
+        {
+          "end_ms": 45200,
+          "idx": 28,
+          "source": "edge-tts",
+          "start_ms": 44812,
+          "word": "rods"
+        },
+        {
+          "end_ms": 45388,
+          "idx": 29,
+          "source": "edge-tts",
+          "start_ms": 45212,
+          "word": "that"
+        },
+        {
+          "end_ms": 45688,
+          "idx": 30,
+          "source": "edge-tts",
+          "start_ms": 45400,
+          "word": "made"
+        },
+        {
+          "end_ms": 46325,
+          "idx": 31,
+          "source": "edge-tts",
+          "start_ms": 45700,
+          "word": "ultrasonic"
+        },
+        {
+          "end_ms": 46800,
+          "idx": 32,
+          "source": "edge-tts",
+          "start_ms": 46338,
+          "word": "sounds"
+        },
+        {
+          "end_ms": 46975,
+          "idx": 33,
+          "source": "edge-tts",
+          "start_ms": 46812,
+          "word": "when"
+        },
+        {
+          "end_ms": 47512,
+          "idx": 34,
+          "source": "edge-tts",
+          "start_ms": 46988,
+          "word": "tapped"
+        },
+        {
+          "end_ms": 48150,
+          "idx": 35,
+          "source": "edge-tts",
+          "start_ms": 47888,
+          "word": "Each"
+        },
+        {
+          "end_ms": 48512,
+          "idx": 36,
+          "source": "edge-tts",
+          "start_ms": 48162,
+          "word": "rod"
+        },
+        {
+          "end_ms": 48762,
+          "idx": 37,
+          "source": "edge-tts",
+          "start_ms": 48525,
+          "word": "came"
+        },
+        {
+          "end_ms": 48862,
+          "idx": 38,
+          "source": "edge-tts",
+          "start_ms": 48775,
+          "word": "in"
+        },
+        {
+          "end_ms": 48938,
+          "idx": 39,
+          "source": "edge-tts",
+          "start_ms": 48875,
+          "word": "a"
+        },
+        {
+          "end_ms": 49338,
+          "idx": 40,
+          "source": "edge-tts",
+          "start_ms": 48950,
+          "word": "different"
+        },
+        {
+          "end_ms": 49812,
+          "idx": 41,
+          "source": "edge-tts",
+          "start_ms": 49350,
+          "word": "size"
+        },
+        {
+          "end_ms": 49938,
+          "idx": 42,
+          "source": "edge-tts",
+          "start_ms": 49825,
+          "word": "to"
+        },
+        {
+          "end_ms": 50150,
+          "idx": 43,
+          "source": "edge-tts",
+          "start_ms": 49950,
+          "word": "make"
+        },
+        {
+          "end_ms": 50225,
+          "idx": 44,
+          "source": "edge-tts",
+          "start_ms": 50162,
+          "word": "a"
+        },
+        {
+          "end_ms": 50625,
+          "idx": 45,
+          "source": "edge-tts",
+          "start_ms": 50238,
+          "word": "different"
+        },
+        {
+          "end_ms": 51125,
+          "idx": 46,
+          "source": "edge-tts",
+          "start_ms": 50638,
+          "word": "sound"
+        },
+        {
+          "end_ms": 51300,
+          "idx": 47,
+          "source": "edge-tts",
+          "start_ms": 51138,
+          "word": "that"
+        },
+        {
+          "end_ms": 51775,
+          "idx": 48,
+          "source": "edge-tts",
+          "start_ms": 51312,
+          "word": "controlled"
+        },
+        {
+          "end_ms": 52350,
+          "idx": 49,
+          "source": "edge-tts",
+          "start_ms": 51788,
+          "word": "receivers"
+        },
+        {
+          "end_ms": 52675,
+          "idx": 50,
+          "source": "edge-tts",
+          "start_ms": 52362,
+          "word": "built"
+        },
+        {
+          "end_ms": 52888,
+          "idx": 51,
+          "source": "edge-tts",
+          "start_ms": 52688,
+          "word": "into"
+        },
+        {
+          "end_ms": 52988,
+          "idx": 52,
+          "source": "edge-tts",
+          "start_ms": 52900,
+          "word": "the"
+        },
+        {
+          "end_ms": 53675,
+          "idx": 53,
+          "source": "edge-tts",
+          "start_ms": 53000,
+          "word": "television"
+        }
+      ],
+      "zh": "第二年，Zenith推出了一款更好的遥控器，名为Space Command。它基于超声波，不需要电池。内部有四根金属棒，敲击时会发出超声波。每根金属棒大小不同，发出不同的声音，以控制电视机内置的接收器。"
+    },
+    {
+      "difficult": 0,
+      "en": "By the 1980s, remote controls started using infrared light, which is common today. The remote control sends an infrared light signal to a receiver in the TV to turn it on and off and change channels.",
+      "end_ms": 66412,
+      "id": 67,
+      "idx": 3,
+      "last_attempt": null,
+      "lines": [
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "By"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " 1980"
+              },
+              {
+                "blank": false,
+                "text": "s"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "remote"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "started"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "using"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "light"
+              },
+              {
+                "blank": false,
+                "text": ", "
+              },
+              {
+                "blank": false,
+                "text": "which"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "is"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "today"
+              },
+              {
+                "blank": false,
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "By the 1980s, remote controls started using infrared light, which is common today.",
+          "end_ms": 59712,
+          "expected_words": [
+            "controls",
+            "infrared",
+            "common"
+          ],
+          "idx": 0,
+          "last_attempt": null,
+          "start_ms": 54020,
+          "timing_source": "manual",
+          "uid": "ln-131",
+          "zh": "到了20世纪80年代，遥控器开始使用红外光，这在今天很常见。"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "The"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "remote"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "control"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "sends"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "an"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "light"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "a"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": true,
+                "text": "____"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "in"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "the"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "TV"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "to"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "turn"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "it"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "on"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "off"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "and"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "change"
+              },
+              {
+                "blank": false,
+                "text": " "
+              },
+              {
+                "blank": false,
+                "text": "channels"
+              },
+              {
+                "blank": false,
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "The remote control sends an infrared light signal to a receiver in the TV to turn it on and off and change channels.",
+          "end_ms": 66512,
+          "expected_words": [
+            "infrared",
+            "signal",
+            "receiver"
+          ],
+          "idx": 1,
+          "last_attempt": null,
+          "start_ms": 59982,
+          "timing_source": "manual",
+          "uid": "ln-132",
+          "zh": "遥控器向电视里的接收器发送红外光信号，来开关电视和换频道。"
+        }
+      ],
+      "note": "",
+      "start_ms": 54050,
+      "timing_note": "待校正",
+      "words": [
+        {
+          "end_ms": 54200,
+          "idx": 0,
+          "source": "edge-tts",
+          "start_ms": 54050,
+          "word": "By"
+        },
+        {
+          "end_ms": 54312,
+          "idx": 1,
+          "source": "edge-tts",
+          "start_ms": 54212,
+          "word": "the"
+        },
+        {
+          "end_ms": 55262,
+          "idx": 2,
+          "source": "edge-tts",
+          "start_ms": 54325,
+          "word": "1980s"
+        },
+        {
+          "end_ms": 55875,
+          "idx": 3,
+          "source": "edge-tts",
+          "start_ms": 55512,
+          "word": "remote"
+        },
+        {
+          "end_ms": 56450,
+          "idx": 4,
+          "source": "edge-tts",
+          "start_ms": 55888,
+          "word": "controls"
+        },
+        {
+          "end_ms": 56950,
+          "idx": 5,
+          "source": "edge-tts",
+          "start_ms": 56462,
+          "word": "started"
+        },
+        {
+          "end_ms": 57350,
+          "idx": 6,
+          "source": "edge-tts",
+          "start_ms": 56962,
+          "word": "using"
+        },
+        {
+          "end_ms": 57838,
+          "idx": 7,
+          "source": "edge-tts",
+          "start_ms": 57362,
+          "word": "infrared"
+        },
+        {
+          "end_ms": 58225,
+          "idx": 8,
+          "source": "edge-tts",
+          "start_ms": 57850,
+          "word": "light"
+        },
+        {
+          "end_ms": 58650,
+          "idx": 9,
+          "source": "edge-tts",
+          "start_ms": 58475,
+          "word": "which"
+        },
+        {
+          "end_ms": 58762,
+          "idx": 10,
+          "source": "edge-tts",
+          "start_ms": 58662,
+          "word": "is"
+        },
+        {
+          "end_ms": 59100,
+          "idx": 11,
+          "source": "edge-tts",
+          "start_ms": 58775,
+          "word": "common"
+        },
+        {
+          "end_ms": 59612,
+          "idx": 12,
+          "source": "edge-tts",
+          "start_ms": 59112,
+          "word": "today"
+        },
+        {
+          "end_ms": 60112,
+          "idx": 13,
+          "source": "edge-tts",
+          "start_ms": 60012,
+          "word": "The"
+        },
+        {
+          "end_ms": 60488,
+          "idx": 14,
+          "source": "edge-tts",
+          "start_ms": 60125,
+          "word": "remote"
+        },
+        {
+          "end_ms": 61038,
+          "idx": 15,
+          "source": "edge-tts",
+          "start_ms": 60500,
+          "word": "control"
+        },
+        {
+          "end_ms": 61362,
+          "idx": 16,
+          "source": "edge-tts",
+          "start_ms": 61050,
+          "word": "sends"
+        },
+        {
+          "end_ms": 61475,
+          "idx": 17,
+          "source": "edge-tts",
+          "start_ms": 61375,
+          "word": "an"
+        },
+        {
+          "end_ms": 62000,
+          "idx": 18,
+          "source": "edge-tts",
+          "start_ms": 61488,
+          "word": "infrared"
+        },
+        {
+          "end_ms": 62275,
+          "idx": 19,
+          "source": "edge-tts",
+          "start_ms": 62012,
+          "word": "light"
+        },
+        {
+          "end_ms": 62738,
+          "idx": 20,
+          "source": "edge-tts",
+          "start_ms": 62288,
+          "word": "signal"
+        },
+        {
+          "end_ms": 62888,
+          "idx": 21,
+          "source": "edge-tts",
+          "start_ms": 62750,
+          "word": "to"
+        },
+        {
+          "end_ms": 62950,
+          "idx": 22,
+          "source": "edge-tts",
+          "start_ms": 62900,
+          "word": "a"
+        },
+        {
+          "end_ms": 63488,
+          "idx": 23,
+          "source": "edge-tts",
+          "start_ms": 62962,
+          "word": "receiver"
+        },
+        {
+          "end_ms": 63600,
+          "idx": 24,
+          "source": "edge-tts",
+          "start_ms": 63500,
+          "word": "in"
+        },
+        {
+          "end_ms": 63712,
+          "idx": 25,
+          "source": "edge-tts",
+          "start_ms": 63612,
+          "word": "the"
+        },
+        {
+          "end_ms": 64238,
+          "idx": 26,
+          "source": "edge-tts",
+          "start_ms": 63725,
+          "word": "TV"
+        },
+        {
+          "end_ms": 64375,
+          "idx": 27,
+          "source": "edge-tts",
+          "start_ms": 64250,
+          "word": "to"
+        },
+        {
+          "end_ms": 64650,
+          "idx": 28,
+          "source": "edge-tts",
+          "start_ms": 64388,
+          "word": "turn"
+        },
+        {
+          "end_ms": 64788,
+          "idx": 29,
+          "source": "edge-tts",
+          "start_ms": 64662,
+          "word": "it"
+        },
+        {
+          "end_ms": 64962,
+          "idx": 30,
+          "source": "edge-tts",
+          "start_ms": 64800,
+          "word": "on"
+        },
+        {
+          "end_ms": 65088,
+          "idx": 31,
+          "source": "edge-tts",
+          "start_ms": 64975,
+          "word": "and"
+        },
+        {
+          "end_ms": 65338,
+          "idx": 32,
+          "source": "edge-tts",
+          "start_ms": 65100,
+          "word": "off"
+        },
+        {
+          "end_ms": 65450,
+          "idx": 33,
+          "source": "edge-tts",
+          "start_ms": 65350,
+          "word": "and"
+        },
+        {
+          "end_ms": 65800,
+          "idx": 34,
+          "source": "edge-tts",
+          "start_ms": 65462,
+          "word": "change"
+        },
+        {
+          "end_ms": 66412,
+          "idx": 35,
+          "source": "edge-tts",
+          "start_ms": 65812,
+          "word": "channels"
+        }
+      ],
+      "zh": "到20世纪80年代，遥控器开始使用红外光，这在今天很常见。遥控器向电视机内的接收器发送红外光信号，以开关电视和更换频道。"
+    }
+  ]
+}

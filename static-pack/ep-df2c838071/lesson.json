@@ -362,7 +362,30 @@
       "zh": "提神的东西；振作精神的事物"
     }
   ],
-  "progress": null,
+  "progress": {
+    "completed": 0,
+    "episode_id": "ep-df2c838071",
+    "last_studied_at": "2026-12-02T12:57:42+00:00",
+    "position_ms": 0,
+    "sentence_index": 0,
+    "steps_json": {
+      "episodeId": "ep-df2c838071",
+      "steps": {
+        "cloze": {
+          "at": "2026-12-02T03:21:55.123Z",
+          "detail": {
+            "avgScore": 33,
+            "count": 1,
+            "practiced": 1,
+            "total": 5
+          },
+          "done": true
+        }
+      },
+      "updatedAt": "2026-12-02T12:57:42.840Z"
+    },
+    "study_seconds": 0
+  },
   "sentences": [
     {
       "difficult": 0,
@@ -374,11 +397,11 @@
       "lines": [
         {
           "cloze": {
-            "blank_count": 3,
+            "blank_count": 1,
             "tokens": [
               {
-                "blank": false,
-                "text": "Winter"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -414,8 +437,27 @@
               },
               {
                 "blank": false,
-                "text": ". "
-              },
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "Winter is on its way.",
+          "end_ms": 1475,
+          "expected_words": [
+            "Winter"
+          ],
+          "idx": 0,
+          "last_attempt": null,
+          "start_ms": 70,
+          "timing_source": "manual",
+          "uid": "ln-133",
+          "zh": "冬天即将来临。"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
               {
                 "blank": false,
                 "text": "In"
@@ -465,8 +507,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "parts"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -521,8 +563,8 @@
                 "text": ", "
               },
               {
-                "blank": false,
-                "text": "wetter"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -545,13 +587,34 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "weather"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
-                "text": ". "
-              },
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "In the UK, like in many parts of the world, that means colder, wetter, and greyer weather.",
+          "end_ms": 7188,
+          "expected_words": [
+            "parts",
+            "wetter",
+            "weather"
+          ],
+          "idx": 1,
+          "last_attempt": null,
+          "start_ms": 1745,
+          "timing_source": "manual",
+          "uid": "ln-134",
+          "zh": "在英国，就像在世界许多地方一样，这意味着天气更冷、更潮湿、更阴沉。"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
               {
                 "blank": false,
                 "text": "The"
@@ -577,8 +640,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "shorter"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -593,8 +656,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "people"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -641,13 +704,34 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "outside"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
-                "text": ". "
-              },
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "The days become shorter and people tend to spend less time outside.",
+          "end_ms": 11338,
+          "expected_words": [
+            "shorter",
+            "people",
+            "outside"
+          ],
+          "idx": 2,
+          "last_attempt": null,
+          "start_ms": 7470,
+          "timing_source": "manual",
+          "uid": "ln-135",
+          "zh": "白天变短了，人们往往花更少的时间在户外。"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
               {
                 "blank": false,
                 "text": "So"
@@ -819,19 +903,19 @@
             ]
           },
           "difficult": false,
-          "en": "Winter is on its way. In the UK, like in many parts of the world, that means colder, wetter, and greyer weather. The days become shorter and people tend to spend less time outside. So, when the skies are gloomy, and everyone's moods gloomier, how can we lift our spirits and avoid the winter blues?",
-          "end_ms": 18600,
+          "en": "So, when the skies are gloomy, and everyone's moods gloomier, how can we lift our spirits and avoid the winter blues?",
+          "end_ms": 18700,
           "expected_words": [
             "gloomy",
             "moods",
             "spirits"
           ],
-          "idx": 0,
+          "idx": 3,
           "last_attempt": null,
-          "start_ms": 100,
+          "start_ms": 11608,
           "timing_source": "manual",
-          "uid": "ln-108",
-          "zh": "冬天即将来临。在英国，就像在世界许多地方一样，这意味着天气更冷、更潮湿、更阴沉。白天变短，人们往往更少待在户外。那么，当天空阴沉、每个人的心情更阴郁时，我们怎样才能振作精神、避免冬季忧郁呢？"
+          "uid": "ln-136",
+          "zh": "那么，当天空阴沉、每个人的心情更郁闷时，我们怎样才能振作精神、避免冬季忧郁呢？"
         }
       ],
       "note": "",
@@ -1311,8 +1395,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "winter"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -1356,8 +1440,29 @@
               },
               {
                 "blank": false,
-                "text": ". "
-              },
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "A big risk factor for low moods during the winter is a lack of sunlight.",
+          "end_ms": 22950,
+          "expected_words": [
+            "moods",
+            "winter",
+            "sunlight"
+          ],
+          "idx": 0,
+          "last_attempt": null,
+          "start_ms": 18970,
+          "timing_source": "manual",
+          "uid": "ln-137",
+          "zh": "冬季情绪低落的一个主要风险因素是缺乏阳光。"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
               {
                 "blank": false,
                 "text": "Natural"
@@ -1407,8 +1512,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "circadian"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -1455,8 +1560,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "improving"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -1484,8 +1589,29 @@
               },
               {
                 "blank": false,
-                "text": ". "
-              },
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "Natural light helps to regulate our circadian rhythm, keeping us alert and improving our sleep quality.",
+          "end_ms": 29525,
+          "expected_words": [
+            "circadian",
+            "alert",
+            "improving"
+          ],
+          "idx": 1,
+          "last_attempt": null,
+          "start_ms": 23220,
+          "timing_source": "manual",
+          "uid": "ln-138",
+          "zh": "自然光有助于调节我们的生物钟，让我们保持警觉，并改善我们的睡眠质量。"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
               {
                 "blank": false,
                 "text": "When"
@@ -1503,8 +1629,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "daylight"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -1655,8 +1781,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "meantime"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -1687,8 +1813,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "sleeping"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -1700,8 +1826,29 @@
               },
               {
                 "blank": false,
-                "text": "! "
-              },
+                "text": "!"
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "When the daylight hours become shorter, your body may take some time to adjust, and you may feel grumpy in the meantime if you're not sleeping properly!",
+          "end_ms": 37988,
+          "expected_words": [
+            "daylight",
+            "meantime",
+            "sleeping"
+          ],
+          "idx": 2,
+          "last_attempt": null,
+          "start_ms": 29808,
+          "timing_source": "manual",
+          "uid": "ln-139",
+          "zh": "当日照时间变短时，你的身体可能需要一些时间来适应，在此期间如果你睡眠不好，可能会感到脾气暴躁！"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
               {
                 "blank": false,
                 "text": "To"
@@ -1711,8 +1858,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "minimise"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -1727,8 +1874,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "effects"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -1775,8 +1922,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "daylight"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -1804,8 +1951,29 @@
               },
               {
                 "blank": false,
-                "text": ". "
-              },
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "To minimise the effects, make the most of the daylight while it lasts.",
+          "end_ms": 42300,
+          "expected_words": [
+            "minimise",
+            "effects",
+            "daylight"
+          ],
+          "idx": 3,
+          "last_attempt": null,
+          "start_ms": 38258,
+          "timing_source": "manual",
+          "uid": "ln-140",
+          "zh": "为了尽量减少这些影响，要趁着白天还在时充分利用它。"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
               {
                 "blank": false,
                 "text": "Go"
@@ -1855,8 +2023,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "lunchbreak"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -1895,8 +2063,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "window"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -1919,8 +2087,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "available"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -1945,19 +2113,19 @@
             ]
           },
           "difficult": false,
-          "en": "A big risk factor for low moods during the winter is a lack of sunlight. Natural light helps to regulate our circadian rhythm, keeping us alert and improving our sleep quality. When the daylight hours become shorter, your body may take some time to adjust, and you may feel grumpy in the meantime if you're not sleeping properly! To minimise the effects, make the most of the daylight while it lasts. Go for a walk in your lunchbreak or sit by a window if that's available to you.",
-          "end_ms": 46688,
+          "en": "Go for a walk in your lunchbreak or sit by a window if that's available to you.",
+          "end_ms": 46788,
           "expected_words": [
-            "moods",
-            "sunlight",
-            "alert"
+            "lunchbreak",
+            "window",
+            "available"
           ],
-          "idx": 0,
+          "idx": 4,
           "last_attempt": null,
-          "start_ms": 19000,
+          "start_ms": 42582,
           "timing_source": "manual",
-          "uid": "ln-109",
-          "zh": "冬季情绪低落的一个重大风险因素是缺乏阳光。自然光有助于调节我们的生物钟，让我们保持警觉并改善睡眠质量。当白昼变短时，你的身体可能需要一些时间来适应，如果你睡眠不好，在此期间你可能会脾气暴躁！为了尽量减少影响，请在白天尽可能多利用日光。午休时去散散步，或者如果条件允许，坐在窗边。"
+          "uid": "ln-141",
+          "zh": "午休时去散散步，或者如果条件允许，坐在窗边。"
         }
       ],
       "note": "",
@@ -2636,8 +2804,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "uninviting"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -2788,13 +2956,34 @@
                 "text": " – "
               },
               {
-                "blank": false,
-                "text": "understandable"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
-                "text": "! "
-              },
+                "text": "!"
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "When the weather outside is uninviting, it's very easy to skip your workouts and instead hunker down, choosing blankets and pyjamas over running trainers – understandable!",
+          "end_ms": 57225,
+          "expected_words": [
+            "uninviting",
+            "workouts",
+            "understandable"
+          ],
+          "idx": 0,
+          "last_attempt": null,
+          "start_ms": 47082,
+          "timing_source": "manual",
+          "uid": "ln-142",
+          "zh": "当外面的天气让人不想出门时，很容易就跳过锻炼，转而窝在家里，选择毯子和睡衣而不是跑鞋——这可以理解！"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
               {
                 "blank": false,
                 "text": "While"
@@ -2892,8 +3081,8 @@
                 "text": ", "
               },
               {
-                "blank": false,
-                "text": "movement"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -2972,8 +3161,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "important"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -3009,8 +3198,29 @@
               },
               {
                 "blank": false,
-                "text": ". "
-              },
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "While staying warm and cosy inside is one way to feel good, movement is also a well-known mood boost, so it's important to strike a balance.",
+          "end_ms": 65688,
+          "expected_words": [
+            "cosy",
+            "movement",
+            "important"
+          ],
+          "idx": 1,
+          "last_attempt": null,
+          "start_ms": 57508,
+          "timing_source": "manual",
+          "uid": "ln-143",
+          "zh": "虽然待在室内保持温暖舒适是让自己感觉良好的一种方式，但运动也是众所周知的提升情绪的方法，所以保持平衡很重要。"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
               {
                 "blank": false,
                 "text": "If"
@@ -3052,8 +3262,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "outside"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -3068,8 +3278,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "miserable"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -3100,8 +3310,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "appealing"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -3137,8 +3347,29 @@
               },
               {
                 "blank": false,
-                "text": ". "
-              },
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "If you can't face going outside in miserable weather, find more appealing ways to keep moving.",
+          "end_ms": 71112,
+          "expected_words": [
+            "outside",
+            "miserable",
+            "appealing"
+          ],
+          "idx": 2,
+          "last_attempt": null,
+          "start_ms": 65970,
+          "timing_source": "manual",
+          "uid": "ln-144",
+          "zh": "如果你无法面对在恶劣天气里出门，那就找些更有吸引力的方式来保持运动。"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
               {
                 "blank": false,
                 "text": "Try"
@@ -3164,8 +3395,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "exercise"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -3204,8 +3435,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "indoor"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -3300,13 +3531,34 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "option"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
-                "text": ". "
-              },
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "Try an online exercise class if you have indoor space or walk up and down the stairs for a free option.",
+          "end_ms": 77138,
+          "expected_words": [
+            "exercise",
+            "indoor",
+            "option"
+          ],
+          "idx": 3,
+          "last_attempt": null,
+          "start_ms": 71382,
+          "timing_source": "manual",
+          "uid": "ln-145",
+          "zh": "如果你有室内空间，可以试试在线健身课，或者选择免费的方式——上下走楼梯。"
+        },
+        {
+          "cloze": {
+            "blank_count": 2,
+            "tokens": [
               {
                 "blank": false,
                 "text": "You"
@@ -3316,8 +3568,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "don't"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -3369,7 +3621,31 @@
               },
               {
                 "blank": false,
-                "text": ". '"
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "You don't even have to do anything strenuous.",
+          "end_ms": 80025,
+          "expected_words": [
+            "don't",
+            "strenuous"
+          ],
+          "idx": 4,
+          "last_attempt": null,
+          "start_ms": 77408,
+          "timing_source": "manual",
+          "uid": "ln-146",
+          "zh": "你甚至不必做任何剧烈的事情。"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
+              {
+                "blank": false,
+                "text": "'"
               },
               {
                 "blank": false,
@@ -3388,8 +3664,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "exercise'"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -3428,8 +3704,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "exercise"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -3452,13 +3728,34 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "popularity"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
-                "text": ". "
-              },
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "'Zone zero exercise' is the low effort exercise trend gaining popularity.",
+          "end_ms": 85275,
+          "expected_words": [
+            "exercise'",
+            "exercise",
+            "popularity"
+          ],
+          "idx": 5,
+          "last_attempt": null,
+          "start_ms": 80395,
+          "timing_source": "manual",
+          "uid": "ln-147",
+          "zh": "“零区运动”是一种低强度运动潮流，正越来越受欢迎。"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
               {
                 "blank": false,
                 "text": "It"
@@ -3468,8 +3765,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "includes"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -3492,8 +3789,8 @@
                 "text": ", "
               },
               {
-                "blank": false,
-                "text": "stretches"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -3564,8 +3861,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "wellbeing"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -3574,19 +3871,19 @@
             ]
           },
           "difficult": false,
-          "en": "When the weather outside is uninviting, it's very easy to skip your workouts and instead hunker down, choosing blankets and pyjamas over running trainers – understandable! While staying warm and cosy inside is one way to feel good, movement is also a well-known mood boost, so it's important to strike a balance. If you can't face going outside in miserable weather, find more appealing ways to keep moving. Try an online exercise class if you have indoor space or walk up and down the stairs for a free option. You don't even have to do anything strenuous. 'Zone zero exercise' is the low effort exercise trend gaining popularity. It includes light housework, stretches and a gentle stroll – all options for maintaining wellbeing.",
-          "end_ms": 91600,
+          "en": "It includes light housework, stretches and a gentle stroll – all options for maintaining wellbeing.",
+          "end_ms": 91700,
           "expected_words": [
-            "workouts",
-            "cosy",
-            "strenuous"
+            "includes",
+            "stretches",
+            "wellbeing"
           ],
-          "idx": 0,
+          "idx": 6,
           "last_attempt": null,
-          "start_ms": 47112,
+          "start_ms": 85558,
           "timing_source": "manual",
-          "uid": "ln-110",
-          "zh": "当外面的天气不吸引人时，很容易跳过锻炼，转而宅在家里，选择毯子和睡衣而不是跑鞋——这可以理解！在室内保持温暖舒适是让自己感觉良好的一种方式，但运动也是众所周知的情绪提升剂，所以取得平衡很重要。如果你无法面对在恶劣天气中出门，就找更有吸引力的方式来保持运动。如果你有室内空间，可以试试在线健身课，或者上下楼梯作为免费选择。你甚至不必做任何剧烈运动。“零区运动”是一种低强度运动趋势，正越来越受欢迎。它包括轻松的家务、伸展运动和悠闲的散步——这些都是保持身心健康的选项。"
+          "uid": "ln-148",
+          "zh": "它包括轻松的家务、伸展运动和悠闲的散步——这些都是保持身心健康的选项。"
         }
       ],
       "note": "",
@@ -4496,8 +4793,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "connected"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -4512,8 +4809,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "people"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -4536,8 +4833,8 @@
                 "text": ", "
               },
               {
-                "blank": false,
-                "text": "especially"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -4581,8 +4878,29 @@
               },
               {
                 "blank": false,
-                "text": ". "
-              },
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "It's common to feel less connected to people during winter, especially if you're going out less.",
+          "end_ms": 97112,
+          "expected_words": [
+            "connected",
+            "people",
+            "especially"
+          ],
+          "idx": 0,
+          "last_attempt": null,
+          "start_ms": 91982,
+          "timing_source": "manual",
+          "uid": "ln-149",
+          "zh": "在冬天，人们常常感到与他人的联系变少了，尤其是如果你出门更少的话。"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
               {
                 "blank": false,
                 "text": "Keeping"
@@ -4624,8 +4942,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "favourite"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -4648,8 +4966,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "sometimes"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -4760,8 +5078,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "technology"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -4837,8 +5155,29 @@
               },
               {
                 "blank": false,
-                "text": ". "
-              },
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "Keeping in touch with your favourite people can sometimes provide the pick-me-up you need on a dark, wintry day, and technology allows us to do this without leaving the house.",
+          "end_ms": 107112,
+          "expected_words": [
+            "favourite",
+            "sometimes",
+            "technology"
+          ],
+          "idx": 1,
+          "last_attempt": null,
+          "start_ms": 97395,
+          "timing_source": "manual",
+          "uid": "ln-150",
+          "zh": "与你最喜欢的人保持联系，有时能在阴暗的冬日给你带来所需的提神效果，而科技让我们足不出户就能做到这一点。"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
               {
                 "blank": false,
                 "text": "Texting"
@@ -5066,19 +5405,19 @@
             ]
           },
           "difficult": false,
-          "en": "It's common to feel less connected to people during winter, especially if you're going out less. Keeping in touch with your favourite people can sometimes provide the pick-me-up you need on a dark, wintry day, and technology allows us to do this without leaving the house. Texting, voice or video calling are all options at your fingertips, as well as arranging a short walk and catchup, preferably in nature if it's accessible to you.",
-          "end_ms": 116675,
+          "en": "Texting, voice or video calling are all options at your fingertips, as well as arranging a short walk and catchup, preferably in nature if it's accessible to you.",
+          "end_ms": 116775,
           "expected_words": [
             "fingertips",
             "preferably",
             "accessible"
           ],
-          "idx": 0,
+          "idx": 2,
           "last_attempt": null,
-          "start_ms": 92012,
+          "start_ms": 107395,
           "timing_source": "manual",
-          "uid": "ln-111",
-          "zh": "在冬天，人们感到与他人联系减少是很常见的，尤其是如果你外出更少。与你最喜欢的人保持联系，有时能在黑暗的冬日给你所需的提神。科技让我们足不出户就能做到这一点。发短信、语音或视频通话都是触手可及的选择，也可以安排一次短途散步和聚会，如果方便的话，最好在大自然中。"
+          "uid": "ln-151",
+          "zh": "发短信、语音或视频通话都是触手可及的选择，还可以安排一次短暂的散步和聚会，如果方便的话，最好是在大自然中。"
         }
       ],
       "note": "",
@@ -5619,8 +5958,8 @@
             "blank_count": 3,
             "tokens": [
               {
-                "blank": false,
-                "text": "Catching"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -5659,8 +5998,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "movement"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -5800,8 +6139,29 @@
               },
               {
                 "blank": false,
-                "text": ". "
-              },
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "Catching the limited daylight, simple movement and keeping in contact with loved ones – these are all recommended by the UK's National Health Service.",
+          "end_ms": 125638,
+          "expected_words": [
+            "Catching",
+            "movement",
+            "recommended"
+          ],
+          "idx": 0,
+          "last_attempt": null,
+          "start_ms": 117045,
+          "timing_source": "manual",
+          "uid": "ln-152",
+          "zh": "抓住有限的日光、简单的运动和与亲人保持联系——这些都是英国国家医疗服务体系所推荐的。"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
               {
                 "blank": false,
                 "text": "Clearly"
@@ -5891,13 +6251,34 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "expensive"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
-                "text": ". "
-              },
+                "text": "."
+              }
+            ]
+          },
+          "difficult": false,
+          "en": "Clearly, maintaining your wellbeing in the winter doesn't have to be expensive.",
+          "end_ms": 130088,
+          "expected_words": [
+            "maintaining",
+            "wellbeing",
+            "expensive"
+          ],
+          "idx": 1,
+          "last_attempt": null,
+          "start_ms": 125920,
+          "timing_source": "manual",
+          "uid": "ln-153",
+          "zh": "显然，在冬天保持身心健康并不一定要花很多钱。"
+        },
+        {
+          "cloze": {
+            "blank_count": 3,
+            "tokens": [
               {
                 "blank": false,
                 "text": "As"
@@ -5923,8 +6304,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "saying"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -5955,8 +6336,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "things"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -5987,8 +6368,8 @@
                 "text": " "
               },
               {
-                "blank": false,
-                "text": "free"
+                "blank": true,
+                "text": "____"
               },
               {
                 "blank": false,
@@ -5997,19 +6378,19 @@
             ]
           },
           "difficult": false,
-          "en": "Catching the limited daylight, simple movement and keeping in contact with loved ones – these are all recommended by the UK's National Health Service. Clearly, maintaining your wellbeing in the winter doesn't have to be expensive. As the old saying goes, 'the best things in life are free!'",
-          "end_ms": 133800,
+          "en": "As the old saying goes, 'the best things in life are free!'",
+          "end_ms": 133900,
           "expected_words": [
-            "recommended",
-            "maintaining",
-            "wellbeing"
+            "saying",
+            "things",
+            "free"
           ],
-          "idx": 0,
+          "idx": 2,
           "last_attempt": null,
-          "start_ms": 117075,
+          "start_ms": 130370,
           "timing_source": "manual",
-          "uid": "ln-112",
-          "zh": "抓住有限的日光、简单运动以及与亲人保持联系——这些都是英国国家医疗服务体系推荐的。显然，在冬季保持身心健康并不一定昂贵。正如老话所说：“生活中最美好的东西是免费的！”"
+          "uid": "ln-154",
+          "zh": "正如那句老话所说：“生活中最美好的东西是免费的！”"
         }
       ],
       "note": "",

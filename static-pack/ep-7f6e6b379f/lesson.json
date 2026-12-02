@@ -2,7 +2,7 @@
   "assets": {
     "audio": {
       "mime": "audio/mpeg",
-      "size_bytes": 2224733,
+      "size_bytes": 922464,
       "url": "audio.m4a"
     },
     "pdf": {
@@ -314,24 +314,24 @@
   "progress": {
     "completed": 1,
     "episode_id": "ep-7f6e6b379f",
-    "last_studied_at": "2026-11-24T18:03:18+00:00",
+    "last_studied_at": "2026-12-02T13:11:12+00:00",
     "position_ms": 173688,
     "sentence_index": 4,
     "steps_json": {
       "episodeId": "ep-7f6e6b379f",
       "steps": {
-        "practice": {
-          "at": "2026-11-24T18:03:18.667Z",
+        "cloze": {
+          "at": "2026-12-02T12:54:26.098Z",
           "detail": {
-            "answered": 7,
-            "correct": 5,
-            "count": 7,
-            "total": 7
+            "avgScore": 67,
+            "count": 1,
+            "practiced": 1,
+            "total": 21
           },
           "done": true
         }
       },
-      "updatedAt": "2026-11-24T18:03:18.667Z"
+      "updatedAt": "2026-12-02T13:11:12.950Z"
     },
     "study_seconds": 1030
   },
@@ -339,7 +339,7 @@
     {
       "difficult": 0,
       "en": "Social media brings influencer and celebrity culture to our phone screens, making it hard to resist the temptation of jumping on all the latest fashion trends. But when the fashion industry is responsible for up to 10% of global emissions, according to the UN, more than the aviation and shipping industry combined, we could all make an effort to make more conscious clothing decisions.",
-      "end_ms": 27520,
+      "end_ms": 22438,
       "id": 5,
       "idx": 0,
       "last_attempt": null,
@@ -560,7 +560,7 @@
           },
           "difficult": false,
           "en": "Social media brings influencer and celebrity culture to our phone screens, making it hard to resist the temptation of jumping on all the latest fashion trends.",
-          "end_ms": 14240,
+          "end_ms": 9162,
           "expected_words": [
             "influencer",
             "temptation",
@@ -568,11 +568,11 @@
           ],
           "idx": 0,
           "last_attempt": {
-            "created_at": "2026-11-24T16:01:51+00:00",
-            "draft": "influencercelebrityculturetemptationjumpingfashion",
-            "score": 1.0
+            "created_at": "2026-12-02T12:54:26+00:00",
+            "draft": "influencer temptation industry",
+            "score": 0.6667
           },
-          "start_ms": 5310,
+          "start_ms": 70,
           "timing_source": "manual",
           "uid": "ln-1",
           "zh": "社交媒体把网红和名人文化带到手机屏幕上，让人很难抗拒紧跟最新时尚潮流的诱惑。"
@@ -881,7 +881,7 @@
           },
           "difficult": false,
           "en": "But when the fashion industry is responsible for up to 10% of global emissions, according to the UN, more than the aviation and shipping industry combined, we could all make an effort to make more conscious clothing decisions.",
-          "end_ms": 27620,
+          "end_ms": 22538,
           "expected_words": [
             "responsible",
             "emissions",
@@ -889,462 +889,462 @@
           ],
           "idx": 1,
           "last_attempt": null,
-          "start_ms": 14770,
+          "start_ms": 9445,
           "timing_source": "manual",
           "uid": "ln-2",
           "zh": "但据联合国统计，时尚产业造成的碳排放最高可达全球排放量的 10%，超过航空和航运业的总和，我们其实都可以更加有意识地做出穿衣选择。"
         }
       ],
       "note": "",
-      "start_ms": 5340,
+      "start_ms": 100,
       "timing_note": "AI对齐 faster-whisper base.en 2026-11-12",
       "words": [
         {
-          "end_ms": 5640,
+          "end_ms": 500,
           "idx": 0,
-          "source": "whisper",
-          "start_ms": 5340,
+          "source": "edge-tts",
+          "start_ms": 100,
           "word": "Social"
         },
         {
-          "end_ms": 6160,
+          "end_ms": 888,
           "idx": 1,
-          "source": "whisper",
-          "start_ms": 5640,
+          "source": "edge-tts",
+          "start_ms": 512,
           "word": "media"
         },
         {
-          "end_ms": 6520,
+          "end_ms": 1212,
           "idx": 2,
-          "source": "whisper",
-          "start_ms": 6160,
+          "source": "edge-tts",
+          "start_ms": 900,
           "word": "brings"
         },
         {
-          "end_ms": 7200,
+          "end_ms": 2012,
           "idx": 3,
-          "source": "whisper",
-          "start_ms": 6520,
+          "source": "edge-tts",
+          "start_ms": 1225,
           "word": "influencer"
         },
         {
-          "end_ms": 7420,
+          "end_ms": 2138,
           "idx": 4,
-          "source": "whisper",
-          "start_ms": 7200,
+          "source": "edge-tts",
+          "start_ms": 2025,
           "word": "and"
         },
         {
-          "end_ms": 7700,
+          "end_ms": 2650,
           "idx": 5,
-          "source": "whisper",
-          "start_ms": 7420,
+          "source": "edge-tts",
+          "start_ms": 2150,
           "word": "celebrity"
         },
         {
-          "end_ms": 8160,
+          "end_ms": 3088,
           "idx": 6,
-          "source": "whisper",
-          "start_ms": 7700,
+          "source": "edge-tts",
+          "start_ms": 2662,
           "word": "culture"
         },
         {
-          "end_ms": 8600,
+          "end_ms": 3288,
           "idx": 7,
-          "source": "whisper",
-          "start_ms": 8160,
+          "source": "edge-tts",
+          "start_ms": 3100,
           "word": "to"
         },
         {
-          "end_ms": 8760,
+          "end_ms": 3425,
           "idx": 8,
-          "source": "whisper",
-          "start_ms": 8600,
+          "source": "edge-tts",
+          "start_ms": 3300,
           "word": "our"
         },
         {
-          "end_ms": 8980,
+          "end_ms": 3738,
           "idx": 9,
-          "source": "whisper",
-          "start_ms": 8760,
+          "source": "edge-tts",
+          "start_ms": 3438,
           "word": "phone"
         },
         {
-          "end_ms": 9280,
+          "end_ms": 4262,
           "idx": 10,
-          "source": "whisper",
-          "start_ms": 8980,
+          "source": "edge-tts",
+          "start_ms": 3750,
           "word": "screens"
         },
         {
-          "end_ms": 10020,
+          "end_ms": 4925,
           "idx": 11,
-          "source": "whisper",
-          "start_ms": 9740,
+          "source": "edge-tts",
+          "start_ms": 4600,
           "word": "making"
         },
         {
-          "end_ms": 10240,
+          "end_ms": 5012,
           "idx": 12,
-          "source": "whisper",
-          "start_ms": 10020,
+          "source": "edge-tts",
+          "start_ms": 4938,
           "word": "it"
         },
         {
-          "end_ms": 10500,
+          "end_ms": 5325,
           "idx": 13,
-          "source": "whisper",
-          "start_ms": 10240,
+          "source": "edge-tts",
+          "start_ms": 5025,
           "word": "hard"
         },
         {
-          "end_ms": 10800,
+          "end_ms": 5450,
           "idx": 14,
-          "source": "whisper",
-          "start_ms": 10500,
+          "source": "edge-tts",
+          "start_ms": 5338,
           "word": "to"
         },
         {
-          "end_ms": 11020,
+          "end_ms": 5875,
           "idx": 15,
-          "source": "whisper",
-          "start_ms": 10800,
+          "source": "edge-tts",
+          "start_ms": 5462,
           "word": "resist"
         },
         {
-          "end_ms": 11280,
+          "end_ms": 5962,
           "idx": 16,
-          "source": "whisper",
-          "start_ms": 11020,
+          "source": "edge-tts",
+          "start_ms": 5888,
           "word": "the"
         },
         {
-          "end_ms": 11720,
+          "end_ms": 6662,
           "idx": 17,
-          "source": "whisper",
-          "start_ms": 11280,
+          "source": "edge-tts",
+          "start_ms": 5975,
           "word": "temptation"
         },
         {
-          "end_ms": 12060,
+          "end_ms": 6788,
           "idx": 18,
-          "source": "whisper",
-          "start_ms": 11720,
+          "source": "edge-tts",
+          "start_ms": 6675,
           "word": "of"
         },
         {
-          "end_ms": 12280,
+          "end_ms": 7200,
           "idx": 19,
-          "source": "whisper",
-          "start_ms": 12060,
+          "source": "edge-tts",
+          "start_ms": 6800,
           "word": "jumping"
         },
         {
-          "end_ms": 12640,
+          "end_ms": 7375,
           "idx": 20,
-          "source": "whisper",
-          "start_ms": 12280,
+          "source": "edge-tts",
+          "start_ms": 7212,
           "word": "on"
         },
         {
-          "end_ms": 12780,
+          "end_ms": 7550,
           "idx": 21,
-          "source": "whisper",
-          "start_ms": 12640,
+          "source": "edge-tts",
+          "start_ms": 7388,
           "word": "all"
         },
         {
-          "end_ms": 12900,
+          "end_ms": 7675,
           "idx": 22,
-          "source": "whisper",
-          "start_ms": 12780,
+          "source": "edge-tts",
+          "start_ms": 7562,
           "word": "the"
         },
         {
-          "end_ms": 13180,
+          "end_ms": 8062,
           "idx": 23,
-          "source": "whisper",
-          "start_ms": 12900,
+          "source": "edge-tts",
+          "start_ms": 7688,
           "word": "latest"
         },
         {
-          "end_ms": 13500,
+          "end_ms": 8462,
           "idx": 24,
-          "source": "whisper",
-          "start_ms": 13180,
+          "source": "edge-tts",
+          "start_ms": 8075,
           "word": "fashion"
         },
         {
-          "end_ms": 14140,
+          "end_ms": 9062,
           "idx": 25,
-          "source": "whisper",
-          "start_ms": 13500,
+          "source": "edge-tts",
+          "start_ms": 8475,
           "word": "trends"
         },
         {
-          "end_ms": 15080,
+          "end_ms": 9588,
           "idx": 26,
-          "source": "whisper",
-          "start_ms": 14800,
+          "source": "edge-tts",
+          "start_ms": 9475,
           "word": "But"
         },
         {
-          "end_ms": 15320,
+          "end_ms": 9750,
           "idx": 27,
-          "source": "whisper",
-          "start_ms": 15080,
+          "source": "edge-tts",
+          "start_ms": 9600,
           "word": "when"
         },
         {
-          "end_ms": 15460,
+          "end_ms": 9850,
           "idx": 28,
-          "source": "whisper",
-          "start_ms": 15320,
+          "source": "edge-tts",
+          "start_ms": 9762,
           "word": "the"
         },
         {
-          "end_ms": 15760,
+          "end_ms": 10325,
           "idx": 29,
-          "source": "whisper",
-          "start_ms": 15460,
+          "source": "edge-tts",
+          "start_ms": 9862,
           "word": "fashion"
         },
         {
-          "end_ms": 16260,
+          "end_ms": 10925,
           "idx": 30,
-          "source": "whisper",
-          "start_ms": 15760,
+          "source": "edge-tts",
+          "start_ms": 10338,
           "word": "industry"
         },
         {
-          "end_ms": 16560,
+          "end_ms": 11075,
           "idx": 31,
-          "source": "whisper",
-          "start_ms": 16260,
+          "source": "edge-tts",
+          "start_ms": 10938,
           "word": "is"
         },
         {
-          "end_ms": 16900,
+          "end_ms": 11775,
           "idx": 32,
-          "source": "whisper",
-          "start_ms": 16560,
+          "source": "edge-tts",
+          "start_ms": 11088,
           "word": "responsible"
         },
         {
-          "end_ms": 17420,
+          "end_ms": 12000,
           "idx": 33,
-          "source": "whisper",
-          "start_ms": 16900,
+          "source": "edge-tts",
+          "start_ms": 11788,
           "word": "for"
         },
         {
-          "end_ms": 17620,
+          "end_ms": 12138,
           "idx": 34,
-          "source": "whisper",
-          "start_ms": 17420,
+          "source": "edge-tts",
+          "start_ms": 12012,
           "word": "up"
         },
         {
-          "end_ms": 17800,
+          "end_ms": 12262,
           "idx": 35,
-          "source": "whisper",
-          "start_ms": 17620,
+          "source": "edge-tts",
+          "start_ms": 12150,
           "word": "to"
         },
         {
-          "end_ms": 18100,
+          "end_ms": 12962,
           "idx": 36,
-          "source": "whisper",
-          "start_ms": 17800,
+          "source": "edge-tts",
+          "start_ms": 12275,
           "word": "10"
         },
         {
-          "end_ms": 18780,
+          "end_ms": 13088,
           "idx": 37,
-          "source": "whisper",
-          "start_ms": 18480,
+          "source": "edge-tts",
+          "start_ms": 12975,
           "word": "of"
         },
         {
-          "end_ms": 18960,
+          "end_ms": 13488,
           "idx": 38,
-          "source": "whisper",
-          "start_ms": 18780,
+          "source": "edge-tts",
+          "start_ms": 13100,
           "word": "global"
         },
         {
-          "end_ms": 19460,
+          "end_ms": 14125,
           "idx": 39,
-          "source": "whisper",
-          "start_ms": 18960,
+          "source": "edge-tts",
+          "start_ms": 13500,
           "word": "emissions"
         },
         {
-          "end_ms": 20240,
+          "end_ms": 14825,
           "idx": 40,
-          "source": "whisper",
-          "start_ms": 20040,
+          "source": "edge-tts",
+          "start_ms": 14425,
           "word": "according"
         },
         {
-          "end_ms": 20480,
+          "end_ms": 14950,
           "idx": 41,
-          "source": "whisper",
-          "start_ms": 20240,
+          "source": "edge-tts",
+          "start_ms": 14838,
           "word": "to"
         },
         {
-          "end_ms": 20580,
+          "end_ms": 15038,
           "idx": 42,
-          "source": "whisper",
-          "start_ms": 20480,
+          "source": "edge-tts",
+          "start_ms": 14962,
           "word": "the"
         },
         {
-          "end_ms": 20840,
+          "end_ms": 15525,
           "idx": 43,
-          "source": "whisper",
-          "start_ms": 20580,
+          "source": "edge-tts",
+          "start_ms": 15050,
           "word": "UN"
         },
         {
-          "end_ms": 21500,
+          "end_ms": 16025,
           "idx": 44,
-          "source": "whisper",
-          "start_ms": 21220,
+          "source": "edge-tts",
+          "start_ms": 15825,
           "word": "more"
         },
         {
-          "end_ms": 21680,
+          "end_ms": 16188,
           "idx": 45,
-          "source": "whisper",
-          "start_ms": 21500,
+          "source": "edge-tts",
+          "start_ms": 16038,
           "word": "than"
         },
         {
-          "end_ms": 21800,
+          "end_ms": 16288,
           "idx": 46,
-          "source": "whisper",
-          "start_ms": 21680,
+          "source": "edge-tts",
+          "start_ms": 16200,
           "word": "the"
         },
         {
-          "end_ms": 22200,
+          "end_ms": 16988,
           "idx": 47,
-          "source": "whisper",
-          "start_ms": 21800,
+          "source": "edge-tts",
+          "start_ms": 16300,
           "word": "aviation"
         },
         {
-          "end_ms": 22780,
+          "end_ms": 17100,
           "idx": 48,
-          "source": "whisper",
-          "start_ms": 22200,
+          "source": "edge-tts",
+          "start_ms": 17000,
           "word": "and"
         },
         {
-          "end_ms": 23140,
+          "end_ms": 17512,
           "idx": 49,
-          "source": "whisper",
-          "start_ms": 22780,
+          "source": "edge-tts",
+          "start_ms": 17112,
           "word": "shipping"
         },
         {
-          "end_ms": 23660,
+          "end_ms": 17950,
           "idx": 50,
-          "source": "whisper",
-          "start_ms": 23140,
+          "source": "edge-tts",
+          "start_ms": 17525,
           "word": "industry"
         },
         {
-          "end_ms": 23980,
+          "end_ms": 18562,
           "idx": 51,
-          "source": "whisper",
-          "start_ms": 23660,
+          "source": "edge-tts",
+          "start_ms": 17962,
           "word": "combined"
         },
         {
-          "end_ms": 24820,
+          "end_ms": 19225,
           "idx": 52,
-          "source": "whisper",
-          "start_ms": 24660,
+          "source": "edge-tts",
+          "start_ms": 19100,
           "word": "we"
         },
         {
-          "end_ms": 24940,
+          "end_ms": 19388,
           "idx": 53,
-          "source": "whisper",
-          "start_ms": 24820,
+          "source": "edge-tts",
+          "start_ms": 19238,
           "word": "could"
         },
         {
-          "end_ms": 25140,
+          "end_ms": 19562,
           "idx": 54,
-          "source": "whisper",
-          "start_ms": 24940,
+          "source": "edge-tts",
+          "start_ms": 19400,
           "word": "all"
         },
         {
-          "end_ms": 25400,
+          "end_ms": 19775,
           "idx": 55,
-          "source": "whisper",
-          "start_ms": 25140,
+          "source": "edge-tts",
+          "start_ms": 19575,
           "word": "make"
         },
         {
-          "end_ms": 25540,
+          "end_ms": 19912,
           "idx": 56,
-          "source": "whisper",
-          "start_ms": 25400,
+          "source": "edge-tts",
+          "start_ms": 19788,
           "word": "an"
         },
         {
-          "end_ms": 25780,
+          "end_ms": 20275,
           "idx": 57,
-          "source": "whisper",
-          "start_ms": 25540,
+          "source": "edge-tts",
+          "start_ms": 19925,
           "word": "effort"
         },
         {
-          "end_ms": 26020,
+          "end_ms": 20400,
           "idx": 58,
-          "source": "whisper",
-          "start_ms": 25780,
+          "source": "edge-tts",
+          "start_ms": 20288,
           "word": "to"
         },
         {
-          "end_ms": 26160,
+          "end_ms": 20600,
           "idx": 59,
-          "source": "whisper",
-          "start_ms": 26020,
+          "source": "edge-tts",
+          "start_ms": 20412,
           "word": "make"
         },
         {
-          "end_ms": 26360,
+          "end_ms": 20788,
           "idx": 60,
-          "source": "whisper",
-          "start_ms": 26160,
+          "source": "edge-tts",
+          "start_ms": 20612,
           "word": "more"
         },
         {
-          "end_ms": 26740,
+          "end_ms": 21262,
           "idx": 61,
-          "source": "whisper",
-          "start_ms": 26360,
+          "source": "edge-tts",
+          "start_ms": 20800,
           "word": "conscious"
         },
         {
-          "end_ms": 27220,
+          "end_ms": 21675,
           "idx": 62,
-          "source": "whisper",
-          "start_ms": 26740,
+          "source": "edge-tts",
+          "start_ms": 21275,
           "word": "clothing"
         },
         {
-          "end_ms": 27520,
+          "end_ms": 22438,
           "idx": 63,
-          "source": "whisper",
-          "start_ms": 27220,
+          "source": "edge-tts",
+          "start_ms": 21688,
           "word": "decisions"
         }
       ],
@@ -1353,7 +1353,7 @@
     {
       "difficult": 0,
       "en": "Most of the environmental impact comes from the use of raw materials – a huge amount of oil is needed to produce synthetic materials like polyester, for example. According to the waste charity Wrap, making a pair of jeans requires 10,000 litres of water! Many clothing companies have launched \"eco\" collections, using organic or recycled materials, but critic say this does not address the biggest problem – overconsumption. One rubbish truck of textiles is thrown away every second globally, according to the Ellen MacArthur Foundation. So, how can we have fun with fashion without costing the planet?",
-      "end_ms": 68800,
+      "end_ms": 59600,
       "id": 6,
       "idx": 1,
       "last_attempt": null,
@@ -1582,15 +1582,19 @@
           },
           "difficult": false,
           "en": "Most of the environmental impact comes from the use of raw materials – a huge amount of oil is needed to produce synthetic materials like polyester, for example.",
-          "end_ms": 38880,
+          "end_ms": 32375,
           "expected_words": [
             "environmental",
             "synthetic",
             "polyester"
           ],
           "idx": 0,
-          "last_attempt": null,
-          "start_ms": 29090,
+          "last_attempt": {
+            "created_at": "2026-12-02T02:50:45+00:00",
+            "draft": "",
+            "score": 0.0
+          },
+          "start_ms": 22808,
           "timing_source": "manual",
           "uid": "ln-3",
           "zh": "大部分环境影响都来自原材料的使用——例如，生产涤纶等合成材料需要消耗大量石油。"
@@ -1723,15 +1727,19 @@
           },
           "difficult": false,
           "en": "According to the waste charity Wrap, making a pair of jeans requires 10,000 litres of water!",
-          "end_ms": 46060,
+          "end_ms": 38938,
           "expected_words": [
             "According",
             "charity",
             "requires"
           ],
           "idx": 1,
-          "last_attempt": null,
-          "start_ms": 39850,
+          "last_attempt": {
+            "created_at": "2026-12-02T02:51:42+00:00",
+            "draft": "",
+            "score": 0.0
+          },
+          "start_ms": 32658,
           "timing_source": "manual",
           "uid": "ln-4",
           "zh": "据废弃物慈善机构 Wrap 介绍，做一条牛仔裤需要 10000 升水！"
@@ -1928,15 +1936,19 @@
           },
           "difficult": false,
           "en": "Many clothing companies have launched \"eco\" collections, using organic or recycled materials, but critic say this does not address the biggest problem – overconsumption.",
-          "end_ms": 56660,
+          "end_ms": 49388,
           "expected_words": [
             "companies",
             "collections",
             "overconsumption"
           ],
           "idx": 2,
-          "last_attempt": null,
-          "start_ms": 46670,
+          "last_attempt": {
+            "created_at": "2026-12-02T02:52:53+00:00",
+            "draft": "",
+            "score": 0.0
+          },
+          "start_ms": 38820,
           "timing_source": "manual",
           "uid": "ln-5",
           "zh": "许多服装公司推出了使用有机或再生材料的“环保系列”，但有批评者认为这并没有解决最大的问题——过度消费。"
@@ -2085,15 +2097,19 @@
           },
           "difficult": false,
           "en": "One rubbish truck of textiles is thrown away every second globally, according to the Ellen MacArthur Foundation.",
-          "end_ms": 64100,
+          "end_ms": 56425,
           "expected_words": [
             "rubbish",
             "textiles",
             "according"
           ],
           "idx": 3,
-          "last_attempt": null,
-          "start_ms": 57610,
+          "last_attempt": {
+            "created_at": "2026-12-02T02:59:30+00:00",
+            "draft": "",
+            "score": 0.0
+          },
+          "start_ms": 49270,
           "timing_source": "manual",
           "uid": "ln-6",
           "zh": "艾伦·麦克阿瑟基金会指出，全球每秒钟就有一卡车纺织品被丢弃。"
@@ -2202,687 +2218,684 @@
           },
           "difficult": false,
           "en": "So, how can we have fun with fashion without costing the planet?",
-          "end_ms": 68900,
+          "end_ms": 59700,
           "expected_words": [
             "fashion",
             "costing",
             "planet"
           ],
           "idx": 4,
-          "last_attempt": null,
-          "start_ms": 65130,
+          "last_attempt": {
+            "created_at": "2026-12-02T02:59:39+00:00",
+            "draft": "",
+            "score": 0.0
+          },
+          "start_ms": 56432,
           "timing_source": "manual",
           "uid": "ln-7",
           "zh": "那么，我们如何在享受时尚的同时不给地球带来负担呢？"
         }
       ],
       "note": "",
-      "start_ms": 29120,
+      "start_ms": 22838,
       "timing_note": "AI对齐 faster-whisper base.en 2026-11-12",
       "words": [
         {
-          "end_ms": 29760,
+          "end_ms": 23162,
           "idx": 0,
-          "source": "whisper",
-          "start_ms": 29120,
+          "source": "edge-tts",
+          "start_ms": 22838,
           "word": "Most"
         },
         {
-          "end_ms": 29900,
+          "end_ms": 23262,
           "idx": 1,
-          "source": "whisper",
-          "start_ms": 29760,
+          "source": "edge-tts",
+          "start_ms": 23175,
           "word": "of"
         },
         {
-          "end_ms": 30000,
+          "end_ms": 23350,
           "idx": 2,
-          "source": "whisper",
-          "start_ms": 29900,
+          "source": "edge-tts",
+          "start_ms": 23275,
           "word": "the"
         },
         {
-          "end_ms": 30340,
+          "end_ms": 24112,
           "idx": 3,
-          "source": "whisper",
-          "start_ms": 30000,
+          "source": "edge-tts",
+          "start_ms": 23362,
           "word": "environmental"
         },
         {
-          "end_ms": 30980,
+          "end_ms": 24638,
           "idx": 4,
-          "source": "whisper",
-          "start_ms": 30340,
+          "source": "edge-tts",
+          "start_ms": 24125,
           "word": "impact"
         },
         {
-          "end_ms": 31320,
+          "end_ms": 24938,
           "idx": 5,
-          "source": "whisper",
-          "start_ms": 30980,
+          "source": "edge-tts",
+          "start_ms": 24650,
           "word": "comes"
         },
         {
-          "end_ms": 31600,
+          "end_ms": 25112,
           "idx": 6,
-          "source": "whisper",
-          "start_ms": 31320,
+          "source": "edge-tts",
+          "start_ms": 24950,
           "word": "from"
         },
         {
-          "end_ms": 31740,
+          "end_ms": 25188,
           "idx": 7,
-          "source": "whisper",
-          "start_ms": 31600,
+          "source": "edge-tts",
+          "start_ms": 25125,
           "word": "the"
         },
         {
-          "end_ms": 31960,
+          "end_ms": 25475,
           "idx": 8,
-          "source": "whisper",
-          "start_ms": 31740,
+          "source": "edge-tts",
+          "start_ms": 25200,
           "word": "use"
         },
         {
-          "end_ms": 32160,
+          "end_ms": 25600,
           "idx": 9,
-          "source": "whisper",
-          "start_ms": 31960,
+          "source": "edge-tts",
+          "start_ms": 25488,
           "word": "of"
         },
         {
-          "end_ms": 32340,
+          "end_ms": 25762,
           "idx": 10,
-          "source": "whisper",
-          "start_ms": 32160,
+          "source": "edge-tts",
+          "start_ms": 25612,
           "word": "raw"
         },
         {
-          "end_ms": 32660,
+          "end_ms": 26525,
           "idx": 11,
-          "source": "whisper",
-          "start_ms": 32340,
+          "source": "edge-tts",
+          "start_ms": 25775,
           "word": "materials"
         },
         {
-          "end_ms": 33720,
+          "end_ms": 27050,
           "idx": 12,
-          "source": "whisper",
-          "start_ms": 33620,
+          "source": "edge-tts",
+          "start_ms": 27025,
           "word": "a"
         },
         {
-          "end_ms": 34060,
+          "end_ms": 27400,
           "idx": 13,
-          "source": "whisper",
-          "start_ms": 33720,
+          "source": "edge-tts",
+          "start_ms": 27062,
           "word": "huge"
         },
         {
-          "end_ms": 34400,
+          "end_ms": 27688,
           "idx": 14,
-          "source": "whisper",
-          "start_ms": 34060,
+          "source": "edge-tts",
+          "start_ms": 27412,
           "word": "amount"
         },
         {
-          "end_ms": 34660,
+          "end_ms": 27825,
           "idx": 15,
-          "source": "whisper",
-          "start_ms": 34400,
+          "source": "edge-tts",
+          "start_ms": 27700,
           "word": "of"
         },
         {
-          "end_ms": 34980,
+          "end_ms": 28150,
           "idx": 16,
-          "source": "whisper",
-          "start_ms": 34660,
+          "source": "edge-tts",
+          "start_ms": 27838,
           "word": "oil"
         },
         {
-          "end_ms": 35320,
+          "end_ms": 28312,
           "idx": 17,
-          "source": "whisper",
-          "start_ms": 34980,
+          "source": "edge-tts",
+          "start_ms": 28162,
           "word": "is"
         },
         {
-          "end_ms": 35560,
+          "end_ms": 28650,
           "idx": 18,
-          "source": "whisper",
-          "start_ms": 35320,
+          "source": "edge-tts",
+          "start_ms": 28325,
           "word": "needed"
         },
         {
-          "end_ms": 35780,
+          "end_ms": 28762,
           "idx": 19,
-          "source": "whisper",
-          "start_ms": 35560,
+          "source": "edge-tts",
+          "start_ms": 28662,
           "word": "to"
         },
         {
-          "end_ms": 36100,
+          "end_ms": 29150,
           "idx": 20,
-          "source": "whisper",
-          "start_ms": 35780,
+          "source": "edge-tts",
+          "start_ms": 28775,
           "word": "produce"
         },
         {
-          "end_ms": 36420,
+          "end_ms": 29688,
           "idx": 21,
-          "source": "whisper",
-          "start_ms": 36100,
+          "source": "edge-tts",
+          "start_ms": 29162,
           "word": "synthetic"
         },
         {
-          "end_ms": 37180,
+          "end_ms": 30388,
           "idx": 22,
-          "source": "whisper",
-          "start_ms": 36420,
+          "source": "edge-tts",
+          "start_ms": 29700,
           "word": "materials"
         },
         {
-          "end_ms": 37620,
+          "end_ms": 30575,
           "idx": 23,
-          "source": "whisper",
-          "start_ms": 37180,
+          "source": "edge-tts",
+          "start_ms": 30400,
           "word": "like"
         },
         {
-          "end_ms": 38120,
+          "end_ms": 31375,
           "idx": 24,
-          "source": "whisper",
-          "start_ms": 37620,
+          "source": "edge-tts",
+          "start_ms": 30588,
           "word": "polyester"
         },
         {
-          "end_ms": 38500,
+          "end_ms": 31638,
           "idx": 25,
-          "source": "whisper",
-          "start_ms": 38460,
+          "source": "edge-tts",
+          "start_ms": 31488,
           "word": "for"
         },
         {
-          "end_ms": 38780,
+          "end_ms": 32275,
           "idx": 26,
-          "source": "whisper",
-          "start_ms": 38500,
+          "source": "edge-tts",
+          "start_ms": 31650,
           "word": "example"
         },
         {
-          "end_ms": 40200,
+          "end_ms": 33138,
           "idx": 27,
-          "source": "whisper",
-          "start_ms": 39880,
+          "source": "edge-tts",
+          "start_ms": 32688,
           "word": "According"
         },
         {
-          "end_ms": 40500,
+          "end_ms": 33262,
           "idx": 28,
-          "source": "whisper",
-          "start_ms": 40200,
+          "source": "edge-tts",
+          "start_ms": 33150,
           "word": "to"
         },
         {
-          "end_ms": 40600,
+          "end_ms": 33388,
           "idx": 29,
-          "source": "whisper",
-          "start_ms": 40500,
+          "source": "edge-tts",
+          "start_ms": 33275,
           "word": "the"
         },
         {
-          "end_ms": 40840,
+          "end_ms": 33675,
           "idx": 30,
-          "source": "whisper",
-          "start_ms": 40600,
+          "source": "edge-tts",
+          "start_ms": 33400,
           "word": "waste"
         },
         {
-          "end_ms": 41280,
+          "end_ms": 34050,
           "idx": 31,
-          "source": "whisper",
-          "start_ms": 40840,
+          "source": "edge-tts",
+          "start_ms": 33688,
           "word": "charity"
         },
         {
-          "end_ms": 41800,
+          "end_ms": 34438,
           "idx": 32,
-          "source": "whisper",
-          "start_ms": 41280,
+          "source": "edge-tts",
+          "start_ms": 34062,
           "word": "Wrap"
         },
         {
-          "end_ms": 42480,
+          "end_ms": 35088,
           "idx": 33,
-          "source": "whisper",
-          "start_ms": 42200,
+          "source": "edge-tts",
+          "start_ms": 34750,
           "word": "making"
         },
         {
-          "end_ms": 42620,
+          "end_ms": 35175,
           "idx": 34,
-          "source": "whisper",
-          "start_ms": 42480,
+          "source": "edge-tts",
+          "start_ms": 35100,
           "word": "a"
         },
         {
-          "end_ms": 42820,
+          "end_ms": 35425,
           "idx": 35,
-          "source": "whisper",
-          "start_ms": 42620,
+          "source": "edge-tts",
+          "start_ms": 35188,
           "word": "pair"
         },
         {
-          "end_ms": 42940,
+          "end_ms": 35550,
           "idx": 36,
-          "source": "whisper",
-          "start_ms": 42820,
+          "source": "edge-tts",
+          "start_ms": 35438,
           "word": "of"
         },
         {
-          "end_ms": 43160,
+          "end_ms": 35938,
           "idx": 37,
-          "source": "whisper",
-          "start_ms": 42940,
+          "source": "edge-tts",
+          "start_ms": 35562,
           "word": "jeans"
         },
         {
-          "end_ms": 43700,
+          "end_ms": 36450,
           "idx": 38,
-          "source": "whisper",
-          "start_ms": 43160,
+          "source": "edge-tts",
+          "start_ms": 35950,
           "word": "requires"
         },
         {
-          "end_ms": 44980,
+          "end_ms": 37562,
           "idx": 39,
-          "source": "whisper",
-          "start_ms": 43700,
-          "word": "10,000"
-        },
-        {
-          "end_ms": 45260,
-          "idx": 40,
-          "source": "whisper",
-          "start_ms": 44980,
+          "source": "edge-tts",
+          "start_ms": 37188,
           "word": "litres"
         },
         {
-          "end_ms": 45560,
-          "idx": 41,
-          "source": "whisper",
-          "start_ms": 45260,
+          "end_ms": 37675,
+          "idx": 40,
+          "source": "edge-tts",
+          "start_ms": 37575,
           "word": "of"
         },
         {
-          "end_ms": 45960,
-          "idx": 42,
-          "source": "whisper",
-          "start_ms": 45560,
+          "end_ms": 38162,
+          "idx": 41,
+          "source": "edge-tts",
+          "start_ms": 37688,
           "word": "water"
         },
         {
-          "end_ms": 46880,
-          "idx": 43,
-          "source": "whisper",
-          "start_ms": 46700,
+          "end_ms": 38838,
+          "idx": 42,
+          "source": "edge-tts",
+          "start_ms": 38562,
           "word": "Many"
         },
         {
-          "end_ms": 47180,
-          "idx": 44,
-          "source": "whisper",
-          "start_ms": 46880,
+          "end_ms": 39250,
+          "idx": 43,
+          "source": "edge-tts",
+          "start_ms": 38850,
           "word": "clothing"
         },
         {
-          "end_ms": 47740,
-          "idx": 45,
-          "source": "whisper",
-          "start_ms": 47180,
+          "end_ms": 39738,
+          "idx": 44,
+          "source": "edge-tts",
+          "start_ms": 39262,
           "word": "companies"
         },
         {
-          "end_ms": 48060,
-          "idx": 46,
-          "source": "whisper",
-          "start_ms": 47740,
+          "end_ms": 39900,
+          "idx": 45,
+          "source": "edge-tts",
+          "start_ms": 39750,
           "word": "have"
         },
         {
-          "end_ms": 48280,
-          "idx": 47,
-          "source": "whisper",
-          "start_ms": 48060,
+          "end_ms": 40288,
+          "idx": 46,
+          "source": "edge-tts",
+          "start_ms": 39912,
           "word": "launched"
         },
         {
-          "end_ms": 48660,
-          "idx": 48,
-          "source": "whisper",
-          "start_ms": 48280,
+          "end_ms": 40625,
+          "idx": 47,
+          "source": "edge-tts",
+          "start_ms": 40325,
           "word": "eco"
         },
         {
-          "end_ms": 49340,
-          "idx": 49,
-          "source": "whisper",
-          "start_ms": 48660,
+          "end_ms": 41325,
+          "idx": 48,
+          "source": "edge-tts",
+          "start_ms": 40650,
           "word": "collections"
         },
         {
-          "end_ms": 50160,
-          "idx": 50,
-          "source": "whisper",
-          "start_ms": 49340,
+          "end_ms": 42112,
+          "idx": 49,
+          "source": "edge-tts",
+          "start_ms": 41825,
           "word": "using"
         },
         {
-          "end_ms": 50620,
-          "idx": 51,
-          "source": "whisper",
-          "start_ms": 50160,
+          "end_ms": 42688,
+          "idx": 50,
+          "source": "edge-tts",
+          "start_ms": 42125,
           "word": "organic"
         },
         {
-          "end_ms": 50960,
-          "idx": 52,
-          "source": "whisper",
-          "start_ms": 50620,
+          "end_ms": 42825,
+          "idx": 51,
+          "source": "edge-tts",
+          "start_ms": 42700,
           "word": "or"
         },
         {
-          "end_ms": 51320,
-          "idx": 53,
-          "source": "whisper",
-          "start_ms": 50960,
+          "end_ms": 43338,
+          "idx": 52,
+          "source": "edge-tts",
+          "start_ms": 42838,
           "word": "recycled"
         },
         {
-          "end_ms": 51860,
-          "idx": 54,
-          "source": "whisper",
-          "start_ms": 51320,
+          "end_ms": 44112,
+          "idx": 53,
+          "source": "edge-tts",
+          "start_ms": 43350,
           "word": "materials"
         },
         {
-          "end_ms": 52760,
-          "idx": 55,
-          "source": "whisper",
-          "start_ms": 52440,
+          "end_ms": 44612,
+          "idx": 54,
+          "source": "edge-tts",
+          "start_ms": 44450,
           "word": "but"
         },
         {
-          "end_ms": 52920,
-          "idx": 56,
-          "source": "interpolated",
-          "start_ms": 52760,
+          "end_ms": 44962,
+          "idx": 55,
+          "source": "edge-tts",
+          "start_ms": 44625,
           "word": "critic"
         },
         {
-          "end_ms": 53380,
-          "idx": 57,
-          "source": "whisper",
-          "start_ms": 52920,
+          "end_ms": 45238,
+          "idx": 56,
+          "source": "edge-tts",
+          "start_ms": 44975,
           "word": "say"
         },
         {
-          "end_ms": 53680,
-          "idx": 58,
-          "source": "whisper",
-          "start_ms": 53380,
+          "end_ms": 45438,
+          "idx": 57,
+          "source": "edge-tts",
+          "start_ms": 45250,
           "word": "this"
         },
         {
-          "end_ms": 53820,
-          "idx": 59,
-          "source": "whisper",
-          "start_ms": 53680,
+          "end_ms": 45625,
+          "idx": 58,
+          "source": "edge-tts",
+          "start_ms": 45450,
           "word": "does"
         },
         {
-          "end_ms": 54100,
-          "idx": 60,
-          "source": "whisper",
-          "start_ms": 53820,
+          "end_ms": 45850,
+          "idx": 59,
+          "source": "edge-tts",
+          "start_ms": 45638,
           "word": "not"
         },
         {
-          "end_ms": 54440,
-          "idx": 61,
-          "source": "whisper",
-          "start_ms": 54100,
+          "end_ms": 46238,
+          "idx": 60,
+          "source": "edge-tts",
+          "start_ms": 45862,
           "word": "address"
         },
         {
-          "end_ms": 54740,
-          "idx": 62,
-          "source": "whisper",
-          "start_ms": 54440,
+          "end_ms": 46362,
+          "idx": 61,
+          "source": "edge-tts",
+          "start_ms": 46250,
           "word": "the"
         },
         {
-          "end_ms": 55000,
-          "idx": 63,
-          "source": "whisper",
-          "start_ms": 54740,
+          "end_ms": 46775,
+          "idx": 62,
+          "source": "edge-tts",
+          "start_ms": 46375,
           "word": "biggest"
         },
         {
-          "end_ms": 55380,
-          "idx": 64,
-          "source": "whisper",
-          "start_ms": 55000,
+          "end_ms": 47262,
+          "idx": 63,
+          "source": "edge-tts",
+          "start_ms": 46788,
           "word": "problem"
         },
         {
-          "end_ms": 56560,
-          "idx": 65,
-          "source": "whisper",
-          "start_ms": 55380,
+          "end_ms": 48638,
+          "idx": 64,
+          "source": "edge-tts",
+          "start_ms": 47688,
           "word": "overconsumption"
         },
         {
-          "end_ms": 57780,
-          "idx": 66,
-          "source": "whisper",
-          "start_ms": 57640,
+          "end_ms": 49288,
+          "idx": 65,
+          "source": "edge-tts",
+          "start_ms": 49050,
           "word": "One"
         },
         {
-          "end_ms": 58140,
-          "idx": 67,
-          "source": "whisper",
-          "start_ms": 57780,
+          "end_ms": 49612,
+          "idx": 66,
+          "source": "edge-tts",
+          "start_ms": 49300,
           "word": "rubbish"
         },
         {
-          "end_ms": 58400,
-          "idx": 68,
-          "source": "whisper",
-          "start_ms": 58140,
+          "end_ms": 49888,
+          "idx": 67,
+          "source": "edge-tts",
+          "start_ms": 49625,
           "word": "truck"
         },
         {
-          "end_ms": 58600,
-          "idx": 69,
-          "source": "whisper",
-          "start_ms": 58400,
+          "end_ms": 50000,
+          "idx": 68,
+          "source": "edge-tts",
+          "start_ms": 49900,
           "word": "of"
         },
         {
-          "end_ms": 59100,
-          "idx": 70,
-          "source": "whisper",
-          "start_ms": 58600,
+          "end_ms": 50725,
+          "idx": 69,
+          "source": "edge-tts",
+          "start_ms": 50012,
           "word": "textiles"
         },
         {
-          "end_ms": 59380,
-          "idx": 71,
-          "source": "whisper",
-          "start_ms": 59100,
+          "end_ms": 50900,
+          "idx": 70,
+          "source": "edge-tts",
+          "start_ms": 50738,
           "word": "is"
         },
         {
-          "end_ms": 59620,
-          "idx": 72,
-          "source": "whisper",
-          "start_ms": 59380,
+          "end_ms": 51200,
+          "idx": 71,
+          "source": "edge-tts",
+          "start_ms": 50912,
           "word": "thrown"
         },
         {
-          "end_ms": 59960,
-          "idx": 73,
-          "source": "whisper",
-          "start_ms": 59620,
+          "end_ms": 51562,
+          "idx": 72,
+          "source": "edge-tts",
+          "start_ms": 51212,
           "word": "away"
         },
         {
-          "end_ms": 60540,
-          "idx": 74,
-          "source": "whisper",
-          "start_ms": 59960,
+          "end_ms": 51888,
+          "idx": 73,
+          "source": "edge-tts",
+          "start_ms": 51575,
           "word": "every"
         },
         {
-          "end_ms": 61160,
-          "idx": 75,
-          "source": "whisper",
-          "start_ms": 60540,
+          "end_ms": 52300,
+          "idx": 74,
+          "source": "edge-tts",
+          "start_ms": 51900,
           "word": "second"
         },
         {
-          "end_ms": 61540,
-          "idx": 76,
-          "source": "whisper",
-          "start_ms": 61160,
+          "end_ms": 52875,
+          "idx": 75,
+          "source": "edge-tts",
+          "start_ms": 52312,
           "word": "globally"
         },
         {
-          "end_ms": 62500,
-          "idx": 77,
-          "source": "whisper",
-          "start_ms": 62080,
+          "end_ms": 53712,
+          "idx": 76,
+          "source": "edge-tts",
+          "start_ms": 53325,
           "word": "according"
         },
         {
-          "end_ms": 62780,
-          "idx": 78,
-          "source": "whisper",
-          "start_ms": 62500,
+          "end_ms": 53838,
+          "idx": 77,
+          "source": "edge-tts",
+          "start_ms": 53725,
           "word": "to"
         },
         {
-          "end_ms": 62860,
-          "idx": 79,
-          "source": "whisper",
-          "start_ms": 62780,
+          "end_ms": 53975,
+          "idx": 78,
+          "source": "edge-tts",
+          "start_ms": 53850,
           "word": "the"
         },
         {
-          "end_ms": 63100,
-          "idx": 80,
-          "source": "whisper",
-          "start_ms": 62860,
+          "end_ms": 54275,
+          "idx": 79,
+          "source": "edge-tts",
+          "start_ms": 53988,
           "word": "Ellen"
         },
         {
-          "end_ms": 63300,
-          "idx": 81,
-          "source": "whisper",
-          "start_ms": 63100,
+          "end_ms": 54788,
+          "idx": 80,
+          "source": "edge-tts",
+          "start_ms": 54288,
           "word": "MacArthur"
         },
         {
-          "end_ms": 64000,
-          "idx": 82,
-          "source": "whisper",
-          "start_ms": 63300,
+          "end_ms": 55600,
+          "idx": 81,
+          "source": "edge-tts",
+          "start_ms": 54800,
           "word": "Foundation"
         },
         {
-          "end_ms": 65300,
-          "idx": 83,
-          "source": "whisper",
-          "start_ms": 65160,
+          "end_ms": 56325,
+          "idx": 82,
+          "source": "edge-tts",
+          "start_ms": 56012,
           "word": "So"
         },
         {
-          "end_ms": 65660,
-          "idx": 84,
-          "source": "whisper",
-          "start_ms": 65300,
+          "end_ms": 56625,
+          "idx": 83,
+          "source": "edge-tts",
+          "start_ms": 56462,
           "word": "how"
         },
         {
-          "end_ms": 65840,
-          "idx": 85,
-          "source": "whisper",
-          "start_ms": 65660,
+          "end_ms": 56800,
+          "idx": 84,
+          "source": "edge-tts",
+          "start_ms": 56638,
           "word": "can"
         },
         {
-          "end_ms": 65980,
-          "idx": 86,
-          "source": "whisper",
-          "start_ms": 65840,
+          "end_ms": 56925,
+          "idx": 85,
+          "source": "edge-tts",
+          "start_ms": 56812,
           "word": "we"
         },
         {
-          "end_ms": 66180,
-          "idx": 87,
-          "source": "whisper",
-          "start_ms": 65980,
+          "end_ms": 57125,
+          "idx": 86,
+          "source": "edge-tts",
+          "start_ms": 56938,
           "word": "have"
         },
         {
-          "end_ms": 66440,
-          "idx": 88,
-          "source": "whisper",
-          "start_ms": 66180,
+          "end_ms": 57388,
+          "idx": 87,
+          "source": "edge-tts",
+          "start_ms": 57138,
           "word": "fun"
         },
         {
-          "end_ms": 66660,
-          "idx": 89,
-          "source": "whisper",
-          "start_ms": 66440,
+          "end_ms": 57562,
+          "idx": 88,
+          "source": "edge-tts",
+          "start_ms": 57400,
           "word": "with"
         },
         {
-          "end_ms": 66980,
-          "idx": 90,
-          "source": "whisper",
-          "start_ms": 66660,
+          "end_ms": 58062,
+          "idx": 89,
+          "source": "edge-tts",
+          "start_ms": 57575,
           "word": "fashion"
         },
         {
-          "end_ms": 67480,
-          "idx": 91,
-          "source": "whisper",
-          "start_ms": 66980,
+          "end_ms": 58425,
+          "idx": 90,
+          "source": "edge-tts",
+          "start_ms": 58075,
           "word": "without"
         },
         {
-          "end_ms": 68160,
-          "idx": 92,
-          "source": "whisper",
-          "start_ms": 67480,
+          "end_ms": 58875,
+          "idx": 91,
+          "source": "edge-tts",
+          "start_ms": 58438,
           "word": "costing"
         },
         {
-          "end_ms": 68480,
-          "idx": 93,
-          "source": "whisper",
-          "start_ms": 68160,
+          "end_ms": 58975,
+          "idx": 92,
+          "source": "edge-tts",
+          "start_ms": 58888,
           "word": "the"
         },
         {
-          "end_ms": 68800,
-          "idx": 94,
-          "source": "whisper",
-          "start_ms": 68480,
+          "end_ms": 59600,
+          "idx": 93,
+          "source": "edge-tts",
+          "start_ms": 58988,
           "word": "planet"
         }
       ],
@@ -2891,7 +2904,7 @@
     {
       "difficult": 0,
       "en": "An answer usually given is to buy second hand. High quality items that might usually cost an arm and a leg at retail price can cost you a fraction. Though buying second-hand clothing is more sustainable than buying new, it often doesn't replace fast fashion habits, rather it supplements them. One of the things we can do instead, writes professor of consumer psychology Cathrine Jansson-Boyd, is 'shopping your closet'. Creating new looks with existing pieces in your wardrobe can be a fun, creative process. She suggests setting yourself a ten-day challenge to wear combinations of your clothes that you have not worn before.",
-      "end_ms": 109580,
+      "end_ms": 97412,
       "id": 7,
       "idx": 2,
       "last_attempt": null,
@@ -2976,14 +2989,14 @@
           },
           "difficult": false,
           "en": "An answer usually given is to buy second hand.",
-          "end_ms": 73040,
+          "end_ms": 62800,
           "expected_words": [
             "usually",
             "second"
           ],
           "idx": 0,
           "last_attempt": null,
-          "start_ms": 70090,
+          "start_ms": 59970,
           "timing_source": "manual",
           "uid": "ln-8",
           "zh": "常见的建议是购买二手衣物。"
@@ -3156,7 +3169,7 @@
           },
           "difficult": false,
           "en": "High quality items that might usually cost an arm and a leg at retail price can cost you a fraction.",
-          "end_ms": 79060,
+          "end_ms": 68912,
           "expected_words": [
             "quality",
             "usually",
@@ -3164,7 +3177,7 @@
           ],
           "idx": 1,
           "last_attempt": null,
-          "start_ms": 73430,
+          "start_ms": 63082,
           "timing_source": "manual",
           "uid": "ln-9",
           "zh": "那些零售价原本可能高得离谱的优质单品，二手价往往只是其中的一小部分。"
@@ -3353,7 +3366,7 @@
           },
           "difficult": false,
           "en": "Though buying second-hand clothing is more sustainable than buying new, it often doesn't replace fast fashion habits, rather it supplements them.",
-          "end_ms": 89020,
+          "end_ms": 77438,
           "expected_words": [
             "clothing",
             "sustainable",
@@ -3361,7 +3374,7 @@
           ],
           "idx": 2,
           "last_attempt": null,
-          "start_ms": 80350,
+          "start_ms": 69182,
           "timing_source": "manual",
           "uid": "ln-10",
           "zh": "虽然买二手衣服比买新衣更可持续，但它通常并不能取代快时尚习惯，反而常常成为一种补充。"
@@ -3534,7 +3547,7 @@
           },
           "difficult": false,
           "en": "One of the things we can do instead, writes professor of consumer psychology Cathrine Jansson-Boyd, is 'shopping your closet'.",
-          "end_ms": 97240,
+          "end_ms": 85012,
           "expected_words": [
             "professor",
             "psychology",
@@ -3542,7 +3555,7 @@
           ],
           "idx": 3,
           "last_attempt": null,
-          "start_ms": 89870,
+          "start_ms": 77720,
           "timing_source": "manual",
           "uid": "ln-11",
           "zh": "消费心理学教授 Cathrine Jansson-Boyd 提出，另一个可行做法是“整理并重新搭配衣橱”。"
@@ -3675,7 +3688,7 @@
           },
           "difficult": false,
           "en": "Creating new looks with existing pieces in your wardrobe can be a fun, creative process.",
-          "end_ms": 103220,
+          "end_ms": 91000,
           "expected_words": [
             "existing",
             "wardrobe",
@@ -3683,7 +3696,7 @@
           ],
           "idx": 4,
           "last_attempt": null,
-          "start_ms": 98130,
+          "start_ms": 85520,
           "timing_source": "manual",
           "uid": "ln-12",
           "zh": "用已有的衣物创造出新造型，可以成为一件有趣且富有创意的事。"
@@ -3856,7 +3869,7 @@
           },
           "difficult": false,
           "en": "She suggests setting yourself a ten-day challenge to wear combinations of your clothes that you have not worn before.",
-          "end_ms": 109680,
+          "end_ms": 97512,
           "expected_words": [
             "yourself",
             "challenge",
@@ -3864,735 +3877,735 @@
           ],
           "idx": 5,
           "last_attempt": null,
-          "start_ms": 103850,
+          "start_ms": 91270,
           "timing_source": "manual",
           "uid": "ln-13",
           "zh": "她建议给自己设定一个十天挑战，尝试以前没有穿过的搭配组合。"
         }
       ],
       "note": "",
-      "start_ms": 70120,
+      "start_ms": 60000,
       "timing_note": "AI对齐 faster-whisper base.en 2026-11-12",
       "words": [
         {
-          "end_ms": 70220,
+          "end_ms": 60138,
           "idx": 0,
-          "source": "whisper",
-          "start_ms": 70120,
+          "source": "edge-tts",
+          "start_ms": 60000,
           "word": "An"
         },
         {
-          "end_ms": 70600,
+          "end_ms": 60512,
           "idx": 1,
-          "source": "whisper",
-          "start_ms": 70220,
+          "source": "edge-tts",
+          "start_ms": 60150,
           "word": "answer"
         },
         {
-          "end_ms": 70940,
+          "end_ms": 60938,
           "idx": 2,
-          "source": "whisper",
-          "start_ms": 70600,
+          "source": "edge-tts",
+          "start_ms": 60525,
           "word": "usually"
         },
         {
-          "end_ms": 71440,
+          "end_ms": 61300,
           "idx": 3,
-          "source": "whisper",
-          "start_ms": 70940,
+          "source": "edge-tts",
+          "start_ms": 60950,
           "word": "given"
         },
         {
-          "end_ms": 71780,
+          "end_ms": 61462,
           "idx": 4,
-          "source": "whisper",
-          "start_ms": 71440,
+          "source": "edge-tts",
+          "start_ms": 61312,
           "word": "is"
         },
         {
-          "end_ms": 71900,
+          "end_ms": 61588,
           "idx": 5,
-          "source": "whisper",
-          "start_ms": 71780,
+          "source": "edge-tts",
+          "start_ms": 61475,
           "word": "to"
         },
         {
-          "end_ms": 72120,
+          "end_ms": 61788,
           "idx": 6,
-          "source": "whisper",
-          "start_ms": 71900,
+          "source": "edge-tts",
+          "start_ms": 61600,
           "word": "buy"
         },
         {
-          "end_ms": 72540,
+          "end_ms": 62212,
           "idx": 7,
-          "source": "whisper",
-          "start_ms": 72120,
+          "source": "edge-tts",
+          "start_ms": 61800,
           "word": "second"
         },
         {
-          "end_ms": 72940,
+          "end_ms": 62700,
           "idx": 8,
-          "source": "whisper",
-          "start_ms": 72540,
+          "source": "edge-tts",
+          "start_ms": 62225,
           "word": "hand"
         },
         {
-          "end_ms": 73800,
+          "end_ms": 63275,
           "idx": 9,
-          "source": "whisper",
-          "start_ms": 73460,
+          "source": "edge-tts",
+          "start_ms": 63112,
           "word": "High"
         },
         {
-          "end_ms": 74080,
+          "end_ms": 63812,
           "idx": 10,
-          "source": "whisper",
-          "start_ms": 73800,
+          "source": "edge-tts",
+          "start_ms": 63288,
           "word": "quality"
         },
         {
-          "end_ms": 74560,
+          "end_ms": 64188,
           "idx": 11,
-          "source": "whisper",
-          "start_ms": 74080,
+          "source": "edge-tts",
+          "start_ms": 63825,
           "word": "items"
         },
         {
-          "end_ms": 74860,
+          "end_ms": 64338,
           "idx": 12,
-          "source": "whisper",
-          "start_ms": 74560,
+          "source": "edge-tts",
+          "start_ms": 64200,
           "word": "that"
         },
         {
-          "end_ms": 75080,
+          "end_ms": 64588,
           "idx": 13,
-          "source": "whisper",
-          "start_ms": 74860,
+          "source": "edge-tts",
+          "start_ms": 64350,
           "word": "might"
         },
         {
-          "end_ms": 75500,
+          "end_ms": 65012,
           "idx": 14,
-          "source": "whisper",
-          "start_ms": 75080,
+          "source": "edge-tts",
+          "start_ms": 64600,
           "word": "usually"
         },
         {
-          "end_ms": 75820,
+          "end_ms": 65425,
           "idx": 15,
-          "source": "whisper",
-          "start_ms": 75500,
+          "source": "edge-tts",
+          "start_ms": 65025,
           "word": "cost"
         },
         {
-          "end_ms": 76020,
+          "end_ms": 65562,
           "idx": 16,
-          "source": "whisper",
-          "start_ms": 75820,
+          "source": "edge-tts",
+          "start_ms": 65438,
           "word": "an"
         },
         {
-          "end_ms": 76260,
+          "end_ms": 65850,
           "idx": 17,
-          "source": "whisper",
-          "start_ms": 76020,
+          "source": "edge-tts",
+          "start_ms": 65575,
           "word": "arm"
         },
         {
-          "end_ms": 76400,
+          "end_ms": 65975,
           "idx": 18,
-          "source": "whisper",
-          "start_ms": 76260,
+          "source": "edge-tts",
+          "start_ms": 65875,
           "word": "and"
         },
         {
-          "end_ms": 76480,
+          "end_ms": 66050,
           "idx": 19,
-          "source": "whisper",
-          "start_ms": 76400,
+          "source": "edge-tts",
+          "start_ms": 65988,
           "word": "a"
         },
         {
-          "end_ms": 76700,
+          "end_ms": 66312,
           "idx": 20,
-          "source": "whisper",
-          "start_ms": 76480,
+          "source": "edge-tts",
+          "start_ms": 66062,
           "word": "leg"
         },
         {
-          "end_ms": 76920,
+          "end_ms": 66488,
           "idx": 21,
-          "source": "whisper",
-          "start_ms": 76700,
+          "source": "edge-tts",
+          "start_ms": 66325,
           "word": "at"
         },
         {
-          "end_ms": 77120,
+          "end_ms": 66875,
           "idx": 22,
-          "source": "whisper",
-          "start_ms": 76920,
+          "source": "edge-tts",
+          "start_ms": 66500,
           "word": "retail"
         },
         {
-          "end_ms": 77680,
+          "end_ms": 67325,
           "idx": 23,
-          "source": "whisper",
-          "start_ms": 77120,
+          "source": "edge-tts",
+          "start_ms": 66888,
           "word": "price"
         },
         {
-          "end_ms": 78200,
+          "end_ms": 67662,
           "idx": 24,
-          "source": "whisper",
-          "start_ms": 77680,
+          "source": "edge-tts",
+          "start_ms": 67488,
           "word": "can"
         },
         {
-          "end_ms": 78420,
+          "end_ms": 67988,
           "idx": 25,
-          "source": "whisper",
-          "start_ms": 78200,
+          "source": "edge-tts",
+          "start_ms": 67675,
           "word": "cost"
         },
         {
-          "end_ms": 78660,
+          "end_ms": 68100,
           "idx": 26,
-          "source": "whisper",
-          "start_ms": 78420,
+          "source": "edge-tts",
+          "start_ms": 68000,
           "word": "you"
         },
         {
-          "end_ms": 78740,
+          "end_ms": 68162,
           "idx": 27,
-          "source": "whisper",
-          "start_ms": 78660,
+          "source": "edge-tts",
+          "start_ms": 68112,
           "word": "a"
         },
         {
-          "end_ms": 78960,
+          "end_ms": 68812,
           "idx": 28,
-          "source": "whisper",
-          "start_ms": 78740,
+          "source": "edge-tts",
+          "start_ms": 68175,
           "word": "fraction"
         },
         {
-          "end_ms": 80640,
+          "end_ms": 69362,
           "idx": 29,
-          "source": "whisper",
-          "start_ms": 80380,
+          "source": "edge-tts",
+          "start_ms": 69212,
           "word": "Though"
         },
         {
-          "end_ms": 80920,
+          "end_ms": 69688,
           "idx": 30,
-          "source": "whisper",
-          "start_ms": 80640,
+          "source": "edge-tts",
+          "start_ms": 69375,
           "word": "buying"
         },
         {
-          "end_ms": 81460,
+          "end_ms": 70338,
           "idx": 31,
-          "source": "whisper",
-          "start_ms": 80920,
+          "source": "edge-tts",
+          "start_ms": 69700,
           "word": "second-hand"
         },
         {
-          "end_ms": 81780,
+          "end_ms": 70788,
           "idx": 32,
-          "source": "whisper",
-          "start_ms": 81460,
+          "source": "edge-tts",
+          "start_ms": 70350,
           "word": "clothing"
         },
         {
-          "end_ms": 82220,
+          "end_ms": 70938,
           "idx": 33,
-          "source": "whisper",
-          "start_ms": 81780,
+          "source": "edge-tts",
+          "start_ms": 70800,
           "word": "is"
         },
         {
-          "end_ms": 82520,
+          "end_ms": 71162,
           "idx": 34,
-          "source": "whisper",
-          "start_ms": 82220,
+          "source": "edge-tts",
+          "start_ms": 70950,
           "word": "more"
         },
         {
-          "end_ms": 82880,
+          "end_ms": 71838,
           "idx": 35,
-          "source": "whisper",
-          "start_ms": 82520,
+          "source": "edge-tts",
+          "start_ms": 71175,
           "word": "sustainable"
         },
         {
-          "end_ms": 83380,
+          "end_ms": 72025,
           "idx": 36,
-          "source": "whisper",
-          "start_ms": 82880,
+          "source": "edge-tts",
+          "start_ms": 71850,
           "word": "than"
         },
         {
-          "end_ms": 83660,
+          "end_ms": 72388,
           "idx": 37,
-          "source": "whisper",
-          "start_ms": 83380,
+          "source": "edge-tts",
+          "start_ms": 72038,
           "word": "buying"
         },
         {
-          "end_ms": 83920,
+          "end_ms": 72712,
           "idx": 38,
-          "source": "whisper",
-          "start_ms": 83660,
+          "source": "edge-tts",
+          "start_ms": 72400,
           "word": "new"
         },
         {
-          "end_ms": 84580,
+          "end_ms": 73338,
           "idx": 39,
-          "source": "whisper",
-          "start_ms": 84340,
+          "source": "edge-tts",
+          "start_ms": 73225,
           "word": "it"
         },
         {
-          "end_ms": 84860,
+          "end_ms": 73662,
           "idx": 40,
-          "source": "whisper",
-          "start_ms": 84580,
+          "source": "edge-tts",
+          "start_ms": 73350,
           "word": "often"
         },
         {
-          "end_ms": 85260,
+          "end_ms": 74000,
           "idx": 41,
-          "source": "whisper",
-          "start_ms": 84860,
+          "source": "edge-tts",
+          "start_ms": 73675,
           "word": "doesn't"
         },
         {
-          "end_ms": 85660,
+          "end_ms": 74425,
           "idx": 42,
-          "source": "whisper",
-          "start_ms": 85260,
+          "source": "edge-tts",
+          "start_ms": 74012,
           "word": "replace"
         },
         {
-          "end_ms": 86100,
+          "end_ms": 74775,
           "idx": 43,
-          "source": "whisper",
-          "start_ms": 85660,
+          "source": "edge-tts",
+          "start_ms": 74438,
           "word": "fast"
         },
         {
-          "end_ms": 86440,
+          "end_ms": 75175,
           "idx": 44,
-          "source": "whisper",
-          "start_ms": 86100,
+          "source": "edge-tts",
+          "start_ms": 74788,
           "word": "fashion"
         },
         {
-          "end_ms": 86800,
+          "end_ms": 75712,
           "idx": 45,
-          "source": "whisper",
-          "start_ms": 86440,
+          "source": "edge-tts",
+          "start_ms": 75188,
           "word": "habits"
         },
         {
-          "end_ms": 87700,
+          "end_ms": 76288,
           "idx": 46,
-          "source": "whisper",
-          "start_ms": 87480,
+          "source": "edge-tts",
+          "start_ms": 75975,
           "word": "rather"
         },
         {
-          "end_ms": 88200,
+          "end_ms": 76400,
           "idx": 47,
-          "source": "whisper",
-          "start_ms": 88080,
+          "source": "edge-tts",
+          "start_ms": 76300,
           "word": "it"
         },
         {
-          "end_ms": 88500,
+          "end_ms": 77038,
           "idx": 48,
-          "source": "whisper",
-          "start_ms": 88200,
+          "source": "edge-tts",
+          "start_ms": 76412,
           "word": "supplements"
         },
         {
-          "end_ms": 88920,
+          "end_ms": 77338,
           "idx": 49,
-          "source": "whisper",
-          "start_ms": 88500,
+          "source": "edge-tts",
+          "start_ms": 77050,
           "word": "them"
         },
         {
-          "end_ms": 90080,
+          "end_ms": 77912,
           "idx": 50,
-          "source": "whisper",
-          "start_ms": 89900,
+          "source": "edge-tts",
+          "start_ms": 77750,
           "word": "One"
         },
         {
-          "end_ms": 90180,
+          "end_ms": 78012,
           "idx": 51,
-          "source": "whisper",
-          "start_ms": 90080,
+          "source": "edge-tts",
+          "start_ms": 77925,
           "word": "of"
         },
         {
-          "end_ms": 90300,
+          "end_ms": 78125,
           "idx": 52,
-          "source": "whisper",
-          "start_ms": 90180,
+          "source": "edge-tts",
+          "start_ms": 78025,
           "word": "the"
         },
         {
-          "end_ms": 90520,
+          "end_ms": 78462,
           "idx": 53,
-          "source": "whisper",
-          "start_ms": 90300,
+          "source": "edge-tts",
+          "start_ms": 78138,
           "word": "things"
         },
         {
-          "end_ms": 90700,
+          "end_ms": 78575,
           "idx": 54,
-          "source": "whisper",
-          "start_ms": 90520,
+          "source": "edge-tts",
+          "start_ms": 78475,
           "word": "we"
         },
         {
-          "end_ms": 90820,
+          "end_ms": 78738,
           "idx": 55,
-          "source": "whisper",
-          "start_ms": 90700,
+          "source": "edge-tts",
+          "start_ms": 78588,
           "word": "can"
         },
         {
-          "end_ms": 91020,
+          "end_ms": 78912,
           "idx": 56,
-          "source": "whisper",
-          "start_ms": 90820,
+          "source": "edge-tts",
+          "start_ms": 78750,
           "word": "do"
         },
         {
-          "end_ms": 91420,
+          "end_ms": 79500,
           "idx": 57,
-          "source": "whisper",
-          "start_ms": 91020,
+          "source": "edge-tts",
+          "start_ms": 78925,
           "word": "instead"
         },
         {
-          "end_ms": 92040,
+          "end_ms": 80075,
           "idx": 58,
-          "source": "whisper",
-          "start_ms": 91940,
+          "source": "edge-tts",
+          "start_ms": 79825,
           "word": "writes"
         },
         {
-          "end_ms": 92460,
+          "end_ms": 80612,
           "idx": 59,
-          "source": "whisper",
-          "start_ms": 92040,
+          "source": "edge-tts",
+          "start_ms": 80088,
           "word": "professor"
         },
         {
-          "end_ms": 92860,
+          "end_ms": 80712,
           "idx": 60,
-          "source": "whisper",
-          "start_ms": 92460,
+          "source": "edge-tts",
+          "start_ms": 80625,
           "word": "of"
         },
         {
-          "end_ms": 93040,
+          "end_ms": 81225,
           "idx": 61,
-          "source": "whisper",
-          "start_ms": 92860,
+          "source": "edge-tts",
+          "start_ms": 80725,
           "word": "consumer"
         },
         {
-          "end_ms": 93840,
+          "end_ms": 81938,
           "idx": 62,
-          "source": "whisper",
-          "start_ms": 93040,
+          "source": "edge-tts",
+          "start_ms": 81238,
           "word": "psychology"
         },
         {
-          "end_ms": 94598,
+          "end_ms": 82375,
           "idx": 63,
-          "source": "interpolated",
-          "start_ms": 93840,
+          "source": "edge-tts",
+          "start_ms": 81950,
           "word": "Cathrine"
         },
         {
-          "end_ms": 95640,
+          "end_ms": 83212,
           "idx": 64,
-          "source": "interpolated",
-          "start_ms": 94598,
+          "source": "edge-tts",
+          "start_ms": 82388,
           "word": "Jansson-Boyd"
         },
         {
-          "end_ms": 95840,
+          "end_ms": 83650,
           "idx": 65,
-          "source": "whisper",
-          "start_ms": 95640,
+          "source": "edge-tts",
+          "start_ms": 83525,
           "word": "is"
         },
         {
-          "end_ms": 96180,
+          "end_ms": 84075,
           "idx": 66,
-          "source": "whisper",
-          "start_ms": 95840,
+          "source": "edge-tts",
+          "start_ms": 83675,
           "word": "'shopping"
         },
         {
-          "end_ms": 96660,
+          "end_ms": 84225,
           "idx": 67,
-          "source": "whisper",
-          "start_ms": 96180,
+          "source": "edge-tts",
+          "start_ms": 84088,
           "word": "your"
         },
         {
-          "end_ms": 97140,
+          "end_ms": 84912,
           "idx": 68,
-          "source": "whisper",
-          "start_ms": 96660,
+          "source": "edge-tts",
+          "start_ms": 84238,
           "word": "closet'"
         },
         {
-          "end_ms": 98480,
+          "end_ms": 86025,
           "idx": 69,
-          "source": "whisper",
-          "start_ms": 98160,
+          "source": "edge-tts",
+          "start_ms": 85550,
           "word": "Creating"
         },
         {
-          "end_ms": 98900,
+          "end_ms": 86225,
           "idx": 70,
-          "source": "whisper",
-          "start_ms": 98480,
+          "source": "edge-tts",
+          "start_ms": 86038,
           "word": "new"
         },
         {
-          "end_ms": 99220,
+          "end_ms": 86638,
           "idx": 71,
-          "source": "whisper",
-          "start_ms": 98900,
+          "source": "edge-tts",
+          "start_ms": 86238,
           "word": "looks"
         },
         {
-          "end_ms": 99480,
+          "end_ms": 86812,
           "idx": 72,
-          "source": "whisper",
-          "start_ms": 99220,
+          "source": "edge-tts",
+          "start_ms": 86650,
           "word": "with"
         },
         {
-          "end_ms": 99680,
+          "end_ms": 87388,
           "idx": 73,
-          "source": "whisper",
-          "start_ms": 99480,
+          "source": "edge-tts",
+          "start_ms": 86825,
           "word": "existing"
         },
         {
-          "end_ms": 100340,
+          "end_ms": 87850,
           "idx": 74,
-          "source": "whisper",
-          "start_ms": 99680,
+          "source": "edge-tts",
+          "start_ms": 87400,
           "word": "pieces"
         },
         {
-          "end_ms": 100600,
+          "end_ms": 87962,
           "idx": 75,
-          "source": "whisper",
-          "start_ms": 100340,
+          "source": "edge-tts",
+          "start_ms": 87862,
           "word": "in"
         },
         {
-          "end_ms": 100740,
+          "end_ms": 88125,
           "idx": 76,
-          "source": "whisper",
-          "start_ms": 100600,
+          "source": "edge-tts",
+          "start_ms": 87975,
           "word": "your"
         },
         {
-          "end_ms": 101020,
+          "end_ms": 88612,
           "idx": 77,
-          "source": "whisper",
-          "start_ms": 100740,
+          "source": "edge-tts",
+          "start_ms": 88138,
           "word": "wardrobe"
         },
         {
-          "end_ms": 101500,
+          "end_ms": 88775,
           "idx": 78,
-          "source": "whisper",
-          "start_ms": 101020,
+          "source": "edge-tts",
+          "start_ms": 88625,
           "word": "can"
         },
         {
-          "end_ms": 101640,
+          "end_ms": 88900,
           "idx": 79,
-          "source": "whisper",
-          "start_ms": 101500,
+          "source": "edge-tts",
+          "start_ms": 88788,
           "word": "be"
         },
         {
-          "end_ms": 101740,
+          "end_ms": 88975,
           "idx": 80,
-          "source": "whisper",
-          "start_ms": 101640,
+          "source": "edge-tts",
+          "start_ms": 88912,
           "word": "a"
         },
         {
-          "end_ms": 102000,
+          "end_ms": 89388,
           "idx": 81,
-          "source": "whisper",
-          "start_ms": 101740,
+          "source": "edge-tts",
+          "start_ms": 88988,
           "word": "fun"
         },
         {
-          "end_ms": 102540,
+          "end_ms": 90112,
           "idx": 82,
-          "source": "whisper",
-          "start_ms": 102000,
+          "source": "edge-tts",
+          "start_ms": 89612,
           "word": "creative"
         },
         {
-          "end_ms": 103120,
+          "end_ms": 90900,
           "idx": 83,
-          "source": "whisper",
-          "start_ms": 102540,
+          "source": "edge-tts",
+          "start_ms": 90125,
           "word": "process"
         },
         {
-          "end_ms": 104120,
+          "end_ms": 91488,
           "idx": 84,
-          "source": "whisper",
-          "start_ms": 103880,
+          "source": "edge-tts",
+          "start_ms": 91300,
           "word": "She"
         },
         {
-          "end_ms": 104300,
+          "end_ms": 92025,
           "idx": 85,
-          "source": "whisper",
-          "start_ms": 104120,
+          "source": "edge-tts",
+          "start_ms": 91500,
           "word": "suggests"
         },
         {
-          "end_ms": 104780,
+          "end_ms": 92325,
           "idx": 86,
-          "source": "whisper",
-          "start_ms": 104300,
+          "source": "edge-tts",
+          "start_ms": 92038,
           "word": "setting"
         },
         {
-          "end_ms": 105080,
+          "end_ms": 92775,
           "idx": 87,
-          "source": "whisper",
-          "start_ms": 104780,
+          "source": "edge-tts",
+          "start_ms": 92338,
           "word": "yourself"
         },
         {
-          "end_ms": 105420,
+          "end_ms": 92862,
           "idx": 88,
-          "source": "whisper",
-          "start_ms": 105080,
+          "source": "edge-tts",
+          "start_ms": 92788,
           "word": "a"
         },
         {
-          "end_ms": 105860,
+          "end_ms": 93262,
           "idx": 89,
-          "source": "interpolated",
-          "start_ms": 105420,
+          "source": "edge-tts",
+          "start_ms": 92875,
           "word": "ten-day"
         },
         {
-          "end_ms": 106120,
+          "end_ms": 93850,
           "idx": 90,
-          "source": "whisper",
-          "start_ms": 105860,
+          "source": "edge-tts",
+          "start_ms": 93275,
           "word": "challenge"
         },
         {
-          "end_ms": 106500,
+          "end_ms": 94150,
           "idx": 91,
-          "source": "whisper",
-          "start_ms": 106120,
+          "source": "edge-tts",
+          "start_ms": 94038,
           "word": "to"
         },
         {
-          "end_ms": 106620,
+          "end_ms": 94425,
           "idx": 92,
-          "source": "whisper",
-          "start_ms": 106500,
+          "source": "edge-tts",
+          "start_ms": 94162,
           "word": "wear"
         },
         {
-          "end_ms": 107100,
+          "end_ms": 95212,
           "idx": 93,
-          "source": "whisper",
-          "start_ms": 106620,
+          "source": "edge-tts",
+          "start_ms": 94438,
           "word": "combinations"
         },
         {
-          "end_ms": 107480,
+          "end_ms": 95300,
           "idx": 94,
-          "source": "whisper",
-          "start_ms": 107100,
+          "source": "edge-tts",
+          "start_ms": 95225,
           "word": "of"
         },
         {
-          "end_ms": 107600,
+          "end_ms": 95462,
           "idx": 95,
-          "source": "whisper",
-          "start_ms": 107480,
+          "source": "edge-tts",
+          "start_ms": 95312,
           "word": "your"
         },
         {
-          "end_ms": 107900,
+          "end_ms": 95912,
           "idx": 96,
-          "source": "whisper",
-          "start_ms": 107600,
+          "source": "edge-tts",
+          "start_ms": 95475,
           "word": "clothes"
         },
         {
-          "end_ms": 108260,
+          "end_ms": 96075,
           "idx": 97,
-          "source": "whisper",
-          "start_ms": 107900,
+          "source": "edge-tts",
+          "start_ms": 95925,
           "word": "that"
         },
         {
-          "end_ms": 108400,
+          "end_ms": 96162,
           "idx": 98,
-          "source": "whisper",
-          "start_ms": 108260,
+          "source": "edge-tts",
+          "start_ms": 96088,
           "word": "you"
         },
         {
-          "end_ms": 108540,
+          "end_ms": 96312,
           "idx": 99,
-          "source": "whisper",
-          "start_ms": 108400,
+          "source": "edge-tts",
+          "start_ms": 96175,
           "word": "have"
         },
         {
-          "end_ms": 108820,
+          "end_ms": 96588,
           "idx": 100,
-          "source": "whisper",
-          "start_ms": 108540,
+          "source": "edge-tts",
+          "start_ms": 96325,
           "word": "not"
         },
         {
-          "end_ms": 109120,
+          "end_ms": 96838,
           "idx": 101,
-          "source": "whisper",
-          "start_ms": 108820,
+          "source": "edge-tts",
+          "start_ms": 96600,
           "word": "worn"
         },
         {
-          "end_ms": 109580,
+          "end_ms": 97412,
           "idx": 102,
-          "source": "whisper",
-          "start_ms": 109120,
+          "source": "edge-tts",
+          "start_ms": 96850,
           "word": "before"
         }
       ],
@@ -4601,7 +4614,7 @@
     {
       "difficult": 0,
       "en": "Another idea is to get comfortable with having fewer clothes. Decision paralysis may be a familiar feeling when you're getting ready in the morning and thinking 'What on earth am I going to wear?!' That problem falls away when you only have a few t-shirts to choose between. If decluttering your wardrobe feels negative, try a shift in mindset. Professional organiser Marie Kondo says it's not about choosing which items to get rid of, it's about carefully selecting the items which 'spark joy' – keeping only the items which speak to your heart. And for those items which you may only wear once for an occasion, try borrowing from a friend or renting.",
-      "end_ms": 150600,
+      "end_ms": 135875,
       "id": 8,
       "idx": 3,
       "last_attempt": null,
@@ -4694,14 +4707,14 @@
           },
           "difficult": false,
           "en": "Another idea is to get comfortable with having fewer clothes.",
-          "end_ms": 114280,
+          "end_ms": 101438,
           "expected_words": [
             "comfortable",
             "clothes"
           ],
           "idx": 0,
           "last_attempt": null,
-          "start_ms": 110810,
+          "start_ms": 97782,
           "timing_source": "manual",
           "uid": "ln-14",
           "zh": "另一个办法是让自己适应拥有更少的衣服。"
@@ -4906,7 +4919,7 @@
           },
           "difficult": false,
           "en": "Decision paralysis may be a familiar feeling when you're getting ready in the morning and thinking 'What on earth am I going to wear?!'",
-          "end_ms": 121960,
+          "end_ms": 108662,
           "expected_words": [
             "paralysis",
             "familiar",
@@ -4914,7 +4927,7 @@
           ],
           "idx": 1,
           "last_attempt": null,
-          "start_ms": 114890,
+          "start_ms": 101708,
           "timing_source": "manual",
           "uid": "ln-15",
           "zh": "早上准备出门时，你可能会熟悉那种“我到底要穿什么？”的选择困难。"
@@ -5047,7 +5060,7 @@
           },
           "difficult": false,
           "en": "That problem falls away when you only have a few t-shirts to choose between.",
-          "end_ms": 126820,
+          "end_ms": 113488,
           "expected_words": [
             "problem",
             "shirts",
@@ -5055,7 +5068,7 @@
           ],
           "idx": 2,
           "last_attempt": null,
-          "start_ms": 122990,
+          "start_ms": 109195,
           "timing_source": "manual",
           "uid": "ln-16",
           "zh": "而当衣柜里只剩几件 T 恤可选时，这个问题自然就消失了。"
@@ -5156,7 +5169,7 @@
           },
           "difficult": false,
           "en": "If decluttering your wardrobe feels negative, try a shift in mindset.",
-          "end_ms": 131080,
+          "end_ms": 118125,
           "expected_words": [
             "decluttering",
             "wardrobe",
@@ -5164,7 +5177,7 @@
           ],
           "idx": 3,
           "last_attempt": null,
-          "start_ms": 127810,
+          "start_ms": 113770,
           "timing_source": "manual",
           "uid": "ln-17",
           "zh": "如果整理衣柜让你觉得有压力，可以试着换个角度看待它。"
@@ -5441,7 +5454,7 @@
           },
           "difficult": false,
           "en": "Professional organiser Marie Kondo says it's not about choosing which items to get rid of, it's about carefully selecting the items which 'spark joy' – keeping only the items which speak to your heart.",
-          "end_ms": 143580,
+          "end_ms": 129788,
           "expected_words": [
             "Professional",
             "choosing",
@@ -5449,7 +5462,7 @@
           ],
           "idx": 4,
           "last_attempt": null,
-          "start_ms": 132010,
+          "start_ms": 118408,
           "timing_source": "manual",
           "uid": "ln-18",
           "zh": "整理顾问 Marie Kondo 认为，关键不是决定扔掉什么，而是用心挑选那些能让你怦然心动的物品——只留下真正打动你的衣服。"
@@ -5622,7 +5635,7 @@
           },
           "difficult": false,
           "en": "And for those items which you may only wear once for an occasion, try borrowing from a friend or renting.",
-          "end_ms": 150700,
+          "end_ms": 135975,
           "expected_words": [
             "occasion",
             "borrowing",
@@ -5630,798 +5643,798 @@
           ],
           "idx": 5,
           "last_attempt": null,
-          "start_ms": 144590,
+          "start_ms": 130070,
           "timing_source": "manual",
           "uid": "ln-19",
           "zh": "至于那些可能只在特定场合穿一次的衣服，可以向朋友借，或者选择租借。"
         }
       ],
       "note": "",
-      "start_ms": 110840,
+      "start_ms": 97812,
       "timing_note": "AI对齐 faster-whisper base.en 2026-11-12",
       "words": [
         {
-          "end_ms": 111080,
+          "end_ms": 98212,
           "idx": 0,
-          "source": "whisper",
-          "start_ms": 110840,
+          "source": "edge-tts",
+          "start_ms": 97812,
           "word": "Another"
         },
         {
-          "end_ms": 111520,
+          "end_ms": 98662,
           "idx": 1,
-          "source": "whisper",
-          "start_ms": 111080,
+          "source": "edge-tts",
+          "start_ms": 98225,
           "word": "idea"
         },
         {
-          "end_ms": 111860,
+          "end_ms": 98838,
           "idx": 2,
-          "source": "whisper",
-          "start_ms": 111520,
+          "source": "edge-tts",
+          "start_ms": 98675,
           "word": "is"
         },
         {
-          "end_ms": 112020,
+          "end_ms": 98962,
           "idx": 3,
-          "source": "whisper",
-          "start_ms": 111860,
+          "source": "edge-tts",
+          "start_ms": 98850,
           "word": "to"
         },
         {
-          "end_ms": 112260,
+          "end_ms": 99175,
           "idx": 4,
-          "source": "whisper",
-          "start_ms": 112020,
+          "source": "edge-tts",
+          "start_ms": 98975,
           "word": "get"
         },
         {
-          "end_ms": 112680,
+          "end_ms": 99812,
           "idx": 5,
-          "source": "whisper",
-          "start_ms": 112260,
+          "source": "edge-tts",
+          "start_ms": 99188,
           "word": "comfortable"
         },
         {
-          "end_ms": 113060,
+          "end_ms": 99975,
           "idx": 6,
-          "source": "whisper",
-          "start_ms": 112680,
+          "source": "edge-tts",
+          "start_ms": 99825,
           "word": "with"
         },
         {
-          "end_ms": 113400,
+          "end_ms": 100338,
           "idx": 7,
-          "source": "whisper",
-          "start_ms": 113060,
+          "source": "edge-tts",
+          "start_ms": 99988,
           "word": "having"
         },
         {
-          "end_ms": 113760,
+          "end_ms": 100712,
           "idx": 8,
-          "source": "whisper",
-          "start_ms": 113400,
+          "source": "edge-tts",
+          "start_ms": 100350,
           "word": "fewer"
         },
         {
-          "end_ms": 114180,
+          "end_ms": 101338,
           "idx": 9,
-          "source": "whisper",
-          "start_ms": 113760,
+          "source": "edge-tts",
+          "start_ms": 100725,
           "word": "clothes"
         },
         {
-          "end_ms": 115220,
+          "end_ms": 102212,
           "idx": 10,
-          "source": "whisper",
-          "start_ms": 114920,
+          "source": "edge-tts",
+          "start_ms": 101738,
           "word": "Decision"
         },
         {
-          "end_ms": 115580,
+          "end_ms": 102988,
           "idx": 11,
-          "source": "whisper",
-          "start_ms": 115220,
+          "source": "edge-tts",
+          "start_ms": 102225,
           "word": "paralysis"
         },
         {
-          "end_ms": 116160,
+          "end_ms": 103175,
           "idx": 12,
-          "source": "whisper",
-          "start_ms": 115580,
+          "source": "edge-tts",
+          "start_ms": 103000,
           "word": "may"
         },
         {
-          "end_ms": 116360,
+          "end_ms": 103312,
           "idx": 13,
-          "source": "whisper",
-          "start_ms": 116160,
+          "source": "edge-tts",
+          "start_ms": 103188,
           "word": "be"
         },
         {
-          "end_ms": 116440,
+          "end_ms": 103375,
           "idx": 14,
-          "source": "whisper",
-          "start_ms": 116360,
+          "source": "edge-tts",
+          "start_ms": 103325,
           "word": "a"
         },
         {
-          "end_ms": 116760,
+          "end_ms": 103912,
           "idx": 15,
-          "source": "whisper",
-          "start_ms": 116440,
+          "source": "edge-tts",
+          "start_ms": 103388,
           "word": "familiar"
         },
         {
-          "end_ms": 117260,
+          "end_ms": 104338,
           "idx": 16,
-          "source": "whisper",
-          "start_ms": 116760,
+          "source": "edge-tts",
+          "start_ms": 103925,
           "word": "feeling"
         },
         {
-          "end_ms": 117540,
+          "end_ms": 104488,
           "idx": 17,
-          "source": "whisper",
-          "start_ms": 117260,
+          "source": "edge-tts",
+          "start_ms": 104350,
           "word": "when"
         },
         {
-          "end_ms": 117680,
+          "end_ms": 104600,
           "idx": 18,
-          "source": "whisper",
-          "start_ms": 117540,
+          "source": "edge-tts",
+          "start_ms": 104500,
           "word": "you're"
         },
         {
-          "end_ms": 117920,
+          "end_ms": 104912,
           "idx": 19,
-          "source": "whisper",
-          "start_ms": 117680,
+          "source": "edge-tts",
+          "start_ms": 104612,
           "word": "getting"
         },
         {
-          "end_ms": 118300,
+          "end_ms": 105188,
           "idx": 20,
-          "source": "whisper",
-          "start_ms": 117920,
+          "source": "edge-tts",
+          "start_ms": 104925,
           "word": "ready"
         },
         {
-          "end_ms": 118540,
+          "end_ms": 105300,
           "idx": 21,
-          "source": "whisper",
-          "start_ms": 118300,
+          "source": "edge-tts",
+          "start_ms": 105200,
           "word": "in"
         },
         {
-          "end_ms": 118620,
+          "end_ms": 105388,
           "idx": 22,
-          "source": "whisper",
-          "start_ms": 118540,
+          "source": "edge-tts",
+          "start_ms": 105312,
           "word": "the"
         },
         {
-          "end_ms": 118920,
+          "end_ms": 105812,
           "idx": 23,
-          "source": "whisper",
-          "start_ms": 118620,
+          "source": "edge-tts",
+          "start_ms": 105400,
           "word": "morning"
         },
         {
-          "end_ms": 119420,
+          "end_ms": 105950,
           "idx": 24,
-          "source": "whisper",
-          "start_ms": 118920,
+          "source": "edge-tts",
+          "start_ms": 105825,
           "word": "and"
         },
         {
-          "end_ms": 119680,
+          "end_ms": 106475,
           "idx": 25,
-          "source": "whisper",
-          "start_ms": 119420,
+          "source": "edge-tts",
+          "start_ms": 105962,
           "word": "thinking"
         },
         {
-          "end_ms": 120200,
+          "end_ms": 107075,
           "idx": 26,
-          "source": "whisper",
-          "start_ms": 120180,
+          "source": "edge-tts",
+          "start_ms": 106938,
           "word": "'What"
         },
         {
-          "end_ms": 120440,
+          "end_ms": 107238,
           "idx": 27,
-          "source": "whisper",
-          "start_ms": 120200,
+          "source": "edge-tts",
+          "start_ms": 107088,
           "word": "on"
         },
         {
-          "end_ms": 120880,
+          "end_ms": 107475,
           "idx": 28,
-          "source": "whisper",
-          "start_ms": 120440,
+          "source": "edge-tts",
+          "start_ms": 107250,
           "word": "earth"
         },
         {
-          "end_ms": 121120,
+          "end_ms": 107588,
           "idx": 29,
-          "source": "whisper",
-          "start_ms": 120880,
+          "source": "edge-tts",
+          "start_ms": 107488,
           "word": "am"
         },
         {
-          "end_ms": 121200,
+          "end_ms": 107688,
           "idx": 30,
-          "source": "whisper",
-          "start_ms": 121120,
+          "source": "edge-tts",
+          "start_ms": 107600,
           "word": "I"
         },
         {
-          "end_ms": 121440,
+          "end_ms": 107950,
           "idx": 31,
-          "source": "whisper",
-          "start_ms": 121200,
+          "source": "edge-tts",
+          "start_ms": 107700,
           "word": "going"
         },
         {
-          "end_ms": 121620,
+          "end_ms": 108075,
           "idx": 32,
-          "source": "whisper",
-          "start_ms": 121440,
+          "source": "edge-tts",
+          "start_ms": 107962,
           "word": "to"
         },
         {
-          "end_ms": 121860,
+          "end_ms": 108562,
           "idx": 33,
-          "source": "whisper",
-          "start_ms": 121620,
-          "word": "wear?!'"
-        },
-        {
-          "end_ms": 123420,
-          "idx": 34,
-          "source": "whisper",
-          "start_ms": 123020,
-          "word": "That"
-        },
-        {
-          "end_ms": 123720,
-          "idx": 35,
-          "source": "whisper",
-          "start_ms": 123420,
-          "word": "problem"
-        },
-        {
-          "end_ms": 124000,
-          "idx": 36,
-          "source": "whisper",
-          "start_ms": 123720,
-          "word": "falls"
-        },
-        {
-          "end_ms": 124300,
-          "idx": 37,
-          "source": "whisper",
-          "start_ms": 124000,
-          "word": "away"
-        },
-        {
-          "end_ms": 124580,
-          "idx": 38,
-          "source": "whisper",
-          "start_ms": 124300,
-          "word": "when"
-        },
-        {
-          "end_ms": 124720,
-          "idx": 39,
-          "source": "whisper",
-          "start_ms": 124580,
-          "word": "you"
-        },
-        {
-          "end_ms": 124940,
-          "idx": 40,
-          "source": "whisper",
-          "start_ms": 124720,
-          "word": "only"
-        },
-        {
-          "end_ms": 125220,
-          "idx": 41,
-          "source": "whisper",
-          "start_ms": 124940,
-          "word": "have"
-        },
-        {
-          "end_ms": 125320,
-          "idx": 42,
-          "source": "whisper",
-          "start_ms": 125220,
-          "word": "a"
-        },
-        {
-          "end_ms": 125520,
-          "idx": 43,
-          "source": "whisper",
-          "start_ms": 125320,
-          "word": "few"
-        },
-        {
-          "end_ms": 126020,
-          "idx": 44,
-          "source": "whisper",
-          "start_ms": 125520,
-          "word": "t-shirts"
-        },
-        {
-          "end_ms": 126260,
-          "idx": 45,
-          "source": "whisper",
-          "start_ms": 126020,
-          "word": "to"
-        },
-        {
-          "end_ms": 126460,
-          "idx": 46,
-          "source": "whisper",
-          "start_ms": 126260,
-          "word": "choose"
-        },
-        {
-          "end_ms": 126720,
-          "idx": 47,
-          "source": "whisper",
-          "start_ms": 126460,
-          "word": "between"
-        },
-        {
-          "end_ms": 127900,
-          "idx": 48,
-          "source": "whisper",
-          "start_ms": 127840,
-          "word": "If"
-        },
-        {
-          "end_ms": 128300,
-          "idx": 49,
-          "source": "whisper",
-          "start_ms": 127900,
-          "word": "decluttering"
-        },
-        {
-          "end_ms": 128520,
-          "idx": 50,
-          "source": "whisper",
-          "start_ms": 128300,
-          "word": "your"
-        },
-        {
-          "end_ms": 128760,
-          "idx": 51,
-          "source": "whisper",
-          "start_ms": 128520,
-          "word": "wardrobe"
-        },
-        {
-          "end_ms": 129280,
-          "idx": 52,
-          "source": "whisper",
-          "start_ms": 128760,
-          "word": "feels"
-        },
-        {
-          "end_ms": 129560,
-          "idx": 53,
-          "source": "whisper",
-          "start_ms": 129280,
-          "word": "negative"
-        },
-        {
-          "end_ms": 130180,
-          "idx": 54,
-          "source": "whisper",
-          "start_ms": 130060,
-          "word": "try"
-        },
-        {
-          "end_ms": 130380,
-          "idx": 55,
-          "source": "whisper",
-          "start_ms": 130180,
-          "word": "a"
-        },
-        {
-          "end_ms": 130540,
-          "idx": 56,
-          "source": "whisper",
-          "start_ms": 130380,
-          "word": "shift"
-        },
-        {
-          "end_ms": 130780,
-          "idx": 57,
-          "source": "whisper",
-          "start_ms": 130540,
-          "word": "in"
-        },
-        {
-          "end_ms": 130980,
-          "idx": 58,
-          "source": "whisper",
-          "start_ms": 130780,
-          "word": "mindset"
-        },
-        {
-          "end_ms": 132460,
-          "idx": 59,
-          "source": "whisper",
-          "start_ms": 132040,
-          "word": "Professional"
-        },
-        {
-          "end_ms": 133275,
-          "idx": 60,
-          "source": "interpolated",
-          "start_ms": 132460,
-          "word": "organiser"
-        },
-        {
-          "end_ms": 133727,
-          "idx": 61,
-          "source": "interpolated",
-          "start_ms": 133275,
-          "word": "Marie"
-        },
-        {
-          "end_ms": 134180,
-          "idx": 62,
-          "source": "interpolated",
-          "start_ms": 133727,
-          "word": "Kondo"
-        },
-        {
-          "end_ms": 134540,
-          "idx": 63,
-          "source": "whisper",
-          "start_ms": 134180,
-          "word": "says"
-        },
-        {
-          "end_ms": 134920,
-          "idx": 64,
-          "source": "whisper",
-          "start_ms": 134540,
-          "word": "it's"
-        },
-        {
-          "end_ms": 135080,
-          "idx": 65,
-          "source": "whisper",
-          "start_ms": 134920,
-          "word": "not"
-        },
-        {
-          "end_ms": 135320,
-          "idx": 66,
-          "source": "whisper",
-          "start_ms": 135080,
-          "word": "about"
-        },
-        {
-          "end_ms": 135660,
-          "idx": 67,
-          "source": "whisper",
-          "start_ms": 135320,
-          "word": "choosing"
-        },
-        {
-          "end_ms": 135920,
-          "idx": 68,
-          "source": "whisper",
-          "start_ms": 135660,
-          "word": "which"
-        },
-        {
-          "end_ms": 136320,
-          "idx": 69,
-          "source": "whisper",
-          "start_ms": 135920,
-          "word": "items"
-        },
-        {
-          "end_ms": 136560,
-          "idx": 70,
-          "source": "whisper",
-          "start_ms": 136320,
-          "word": "to"
-        },
-        {
-          "end_ms": 136780,
-          "idx": 71,
-          "source": "whisper",
-          "start_ms": 136560,
-          "word": "get"
-        },
-        {
-          "end_ms": 137060,
-          "idx": 72,
-          "source": "whisper",
-          "start_ms": 136780,
-          "word": "rid"
-        },
-        {
-          "end_ms": 137320,
-          "idx": 73,
-          "source": "whisper",
-          "start_ms": 137060,
-          "word": "of"
-        },
-        {
-          "end_ms": 137980,
-          "idx": 74,
-          "source": "whisper",
-          "start_ms": 137860,
-          "word": "it's"
-        },
-        {
-          "end_ms": 138120,
-          "idx": 75,
-          "source": "whisper",
-          "start_ms": 137980,
-          "word": "about"
-        },
-        {
-          "end_ms": 138380,
-          "idx": 76,
-          "source": "whisper",
-          "start_ms": 138120,
-          "word": "carefully"
-        },
-        {
-          "end_ms": 139180,
-          "idx": 77,
-          "source": "whisper",
-          "start_ms": 138380,
-          "word": "selecting"
-        },
-        {
-          "end_ms": 139320,
-          "idx": 78,
-          "source": "whisper",
-          "start_ms": 139180,
-          "word": "the"
-        },
-        {
-          "end_ms": 139600,
-          "idx": 79,
-          "source": "whisper",
-          "start_ms": 139320,
-          "word": "items"
-        },
-        {
-          "end_ms": 139900,
-          "idx": 80,
-          "source": "whisper",
-          "start_ms": 139600,
-          "word": "which"
-        },
-        {
-          "end_ms": 140240,
-          "idx": 81,
-          "source": "whisper",
-          "start_ms": 139900,
-          "word": "'spark"
-        },
-        {
-          "end_ms": 140720,
-          "idx": 82,
-          "source": "whisper",
-          "start_ms": 140240,
-          "word": "joy'"
-        },
-        {
-          "end_ms": 141480,
-          "idx": 83,
-          "source": "whisper",
-          "start_ms": 141260,
-          "word": "keeping"
-        },
-        {
-          "end_ms": 141820,
-          "idx": 84,
-          "source": "whisper",
-          "start_ms": 141480,
-          "word": "only"
-        },
-        {
-          "end_ms": 142040,
-          "idx": 85,
-          "source": "whisper",
-          "start_ms": 141820,
-          "word": "the"
-        },
-        {
-          "end_ms": 142340,
-          "idx": 86,
-          "source": "whisper",
-          "start_ms": 142040,
-          "word": "items"
-        },
-        {
-          "end_ms": 142660,
-          "idx": 87,
-          "source": "whisper",
-          "start_ms": 142340,
-          "word": "which"
-        },
-        {
-          "end_ms": 142900,
-          "idx": 88,
-          "source": "whisper",
-          "start_ms": 142660,
-          "word": "speak"
-        },
-        {
-          "end_ms": 143100,
-          "idx": 89,
-          "source": "whisper",
-          "start_ms": 142900,
-          "word": "to"
-        },
-        {
-          "end_ms": 143260,
-          "idx": 90,
-          "source": "whisper",
-          "start_ms": 143100,
-          "word": "your"
-        },
-        {
-          "end_ms": 143480,
-          "idx": 91,
-          "source": "whisper",
-          "start_ms": 143260,
-          "word": "heart"
-        },
-        {
-          "end_ms": 144880,
-          "idx": 92,
-          "source": "whisper",
-          "start_ms": 144620,
-          "word": "And"
-        },
-        {
-          "end_ms": 145200,
-          "idx": 93,
-          "source": "whisper",
-          "start_ms": 144900,
-          "word": "for"
-        },
-        {
-          "end_ms": 145340,
-          "idx": 94,
-          "source": "whisper",
-          "start_ms": 145200,
-          "word": "those"
-        },
-        {
-          "end_ms": 145680,
-          "idx": 95,
-          "source": "whisper",
-          "start_ms": 145340,
-          "word": "items"
-        },
-        {
-          "end_ms": 145980,
-          "idx": 96,
-          "source": "whisper",
-          "start_ms": 145680,
-          "word": "which"
-        },
-        {
-          "end_ms": 146180,
-          "idx": 97,
-          "source": "whisper",
-          "start_ms": 145980,
-          "word": "you"
-        },
-        {
-          "end_ms": 146380,
-          "idx": 98,
-          "source": "whisper",
-          "start_ms": 146180,
-          "word": "may"
-        },
-        {
-          "end_ms": 146760,
-          "idx": 99,
-          "source": "whisper",
-          "start_ms": 146380,
-          "word": "only"
-        },
-        {
-          "end_ms": 147040,
-          "idx": 100,
-          "source": "whisper",
-          "start_ms": 146760,
+          "source": "edge-tts",
+          "start_ms": 108088,
           "word": "wear"
         },
         {
-          "end_ms": 147300,
-          "idx": 101,
-          "source": "whisper",
-          "start_ms": 147040,
-          "word": "once"
+          "end_ms": 109388,
+          "idx": 34,
+          "source": "edge-tts",
+          "start_ms": 109225,
+          "word": "That"
         },
         {
-          "end_ms": 147680,
-          "idx": 102,
-          "source": "whisper",
-          "start_ms": 147300,
-          "word": "for"
+          "end_ms": 109825,
+          "idx": 35,
+          "source": "edge-tts",
+          "start_ms": 109400,
+          "word": "problem"
         },
         {
-          "end_ms": 147800,
-          "idx": 103,
-          "source": "whisper",
-          "start_ms": 147680,
-          "word": "an"
+          "end_ms": 110138,
+          "idx": 36,
+          "source": "edge-tts",
+          "start_ms": 109838,
+          "word": "falls"
         },
         {
-          "end_ms": 148060,
-          "idx": 104,
-          "source": "whisper",
-          "start_ms": 147800,
-          "word": "occasion"
+          "end_ms": 110538,
+          "idx": 37,
+          "source": "edge-tts",
+          "start_ms": 110150,
+          "word": "away"
         },
         {
-          "end_ms": 148880,
-          "idx": 105,
-          "source": "whisper",
-          "start_ms": 148660,
-          "word": "try"
+          "end_ms": 110912,
+          "idx": 38,
+          "source": "edge-tts",
+          "start_ms": 110750,
+          "word": "when"
         },
         {
-          "end_ms": 149140,
-          "idx": 106,
-          "source": "whisper",
-          "start_ms": 148880,
-          "word": "borrowing"
+          "end_ms": 111038,
+          "idx": 39,
+          "source": "edge-tts",
+          "start_ms": 110925,
+          "word": "you"
         },
         {
-          "end_ms": 149560,
-          "idx": 107,
-          "source": "whisper",
-          "start_ms": 149140,
-          "word": "from"
+          "end_ms": 111312,
+          "idx": 40,
+          "source": "edge-tts",
+          "start_ms": 111050,
+          "word": "only"
         },
         {
-          "end_ms": 149680,
-          "idx": 108,
-          "source": "whisper",
-          "start_ms": 149560,
+          "end_ms": 111488,
+          "idx": 41,
+          "source": "edge-tts",
+          "start_ms": 111325,
+          "word": "have"
+        },
+        {
+          "end_ms": 111562,
+          "idx": 42,
+          "source": "edge-tts",
+          "start_ms": 111500,
           "word": "a"
         },
         {
-          "end_ms": 149900,
+          "end_ms": 111838,
+          "idx": 43,
+          "source": "edge-tts",
+          "start_ms": 111575,
+          "word": "few"
+        },
+        {
+          "end_ms": 112400,
+          "idx": 44,
+          "source": "edge-tts",
+          "start_ms": 111850,
+          "word": "t-shirts"
+        },
+        {
+          "end_ms": 112525,
+          "idx": 45,
+          "source": "edge-tts",
+          "start_ms": 112412,
+          "word": "to"
+        },
+        {
+          "end_ms": 112838,
+          "idx": 46,
+          "source": "edge-tts",
+          "start_ms": 112538,
+          "word": "choose"
+        },
+        {
+          "end_ms": 113388,
+          "idx": 47,
+          "source": "edge-tts",
+          "start_ms": 112850,
+          "word": "between"
+        },
+        {
+          "end_ms": 113950,
+          "idx": 48,
+          "source": "edge-tts",
+          "start_ms": 113800,
+          "word": "If"
+        },
+        {
+          "end_ms": 114650,
+          "idx": 49,
+          "source": "edge-tts",
+          "start_ms": 113962,
+          "word": "decluttering"
+        },
+        {
+          "end_ms": 114825,
+          "idx": 50,
+          "source": "edge-tts",
+          "start_ms": 114662,
+          "word": "your"
+        },
+        {
+          "end_ms": 115300,
+          "idx": 51,
+          "source": "edge-tts",
+          "start_ms": 114838,
+          "word": "wardrobe"
+        },
+        {
+          "end_ms": 115638,
+          "idx": 52,
+          "source": "edge-tts",
+          "start_ms": 115312,
+          "word": "feels"
+        },
+        {
+          "end_ms": 116250,
+          "idx": 53,
+          "source": "edge-tts",
+          "start_ms": 115650,
+          "word": "negative"
+        },
+        {
+          "end_ms": 116775,
+          "idx": 54,
+          "source": "edge-tts",
+          "start_ms": 116550,
+          "word": "try"
+        },
+        {
+          "end_ms": 116838,
+          "idx": 55,
+          "source": "edge-tts",
+          "start_ms": 116788,
+          "word": "a"
+        },
+        {
+          "end_ms": 117200,
+          "idx": 56,
+          "source": "edge-tts",
+          "start_ms": 116850,
+          "word": "shift"
+        },
+        {
+          "end_ms": 117300,
+          "idx": 57,
+          "source": "edge-tts",
+          "start_ms": 117212,
+          "word": "in"
+        },
+        {
+          "end_ms": 118025,
+          "idx": 58,
+          "source": "edge-tts",
+          "start_ms": 117312,
+          "word": "mindset"
+        },
+        {
+          "end_ms": 119050,
+          "idx": 59,
+          "source": "edge-tts",
+          "start_ms": 118438,
+          "word": "Professional"
+        },
+        {
+          "end_ms": 119650,
+          "idx": 60,
+          "source": "edge-tts",
+          "start_ms": 119062,
+          "word": "organiser"
+        },
+        {
+          "end_ms": 119938,
+          "idx": 61,
+          "source": "edge-tts",
+          "start_ms": 119662,
+          "word": "Marie"
+        },
+        {
+          "end_ms": 120388,
+          "idx": 62,
+          "source": "edge-tts",
+          "start_ms": 119950,
+          "word": "Kondo"
+        },
+        {
+          "end_ms": 120662,
+          "idx": 63,
+          "source": "edge-tts",
+          "start_ms": 120400,
+          "word": "says"
+        },
+        {
+          "end_ms": 120825,
+          "idx": 64,
+          "source": "edge-tts",
+          "start_ms": 120675,
+          "word": "it's"
+        },
+        {
+          "end_ms": 121038,
+          "idx": 65,
+          "source": "edge-tts",
+          "start_ms": 120838,
+          "word": "not"
+        },
+        {
+          "end_ms": 121312,
+          "idx": 66,
+          "source": "edge-tts",
+          "start_ms": 121050,
+          "word": "about"
+        },
+        {
+          "end_ms": 121738,
+          "idx": 67,
+          "source": "edge-tts",
+          "start_ms": 121325,
+          "word": "choosing"
+        },
+        {
+          "end_ms": 121975,
+          "idx": 68,
+          "source": "edge-tts",
+          "start_ms": 121750,
+          "word": "which"
+        },
+        {
+          "end_ms": 122350,
+          "idx": 69,
+          "source": "edge-tts",
+          "start_ms": 121988,
+          "word": "items"
+        },
+        {
+          "end_ms": 122462,
+          "idx": 70,
+          "source": "edge-tts",
+          "start_ms": 122362,
+          "word": "to"
+        },
+        {
+          "end_ms": 122675,
+          "idx": 71,
+          "source": "edge-tts",
+          "start_ms": 122475,
+          "word": "get"
+        },
+        {
+          "end_ms": 122875,
+          "idx": 72,
+          "source": "edge-tts",
+          "start_ms": 122688,
+          "word": "rid"
+        },
+        {
+          "end_ms": 123138,
+          "idx": 73,
+          "source": "edge-tts",
+          "start_ms": 122888,
+          "word": "of"
+        },
+        {
+          "end_ms": 123750,
+          "idx": 74,
+          "source": "edge-tts",
+          "start_ms": 123625,
+          "word": "it's"
+        },
+        {
+          "end_ms": 124038,
+          "idx": 75,
+          "source": "edge-tts",
+          "start_ms": 123762,
+          "word": "about"
+        },
+        {
+          "end_ms": 124550,
+          "idx": 76,
+          "source": "edge-tts",
+          "start_ms": 124050,
+          "word": "carefully"
+        },
+        {
+          "end_ms": 125062,
+          "idx": 77,
+          "source": "edge-tts",
+          "start_ms": 124562,
+          "word": "selecting"
+        },
+        {
+          "end_ms": 125175,
+          "idx": 78,
+          "source": "edge-tts",
+          "start_ms": 125075,
+          "word": "the"
+        },
+        {
+          "end_ms": 125625,
+          "idx": 79,
+          "source": "edge-tts",
+          "start_ms": 125188,
+          "word": "items"
+        },
+        {
+          "end_ms": 125838,
+          "idx": 80,
+          "source": "edge-tts",
+          "start_ms": 125638,
+          "word": "which"
+        },
+        {
+          "end_ms": 126238,
+          "idx": 81,
+          "source": "edge-tts",
+          "start_ms": 125875,
+          "word": "'spark"
+        },
+        {
+          "end_ms": 126638,
+          "idx": 82,
+          "source": "edge-tts",
+          "start_ms": 126250,
+          "word": "joy'"
+        },
+        {
+          "end_ms": 127600,
+          "idx": 83,
+          "source": "edge-tts",
+          "start_ms": 127250,
+          "word": "keeping"
+        },
+        {
+          "end_ms": 127838,
+          "idx": 84,
+          "source": "edge-tts",
+          "start_ms": 127612,
+          "word": "only"
+        },
+        {
+          "end_ms": 127988,
+          "idx": 85,
+          "source": "edge-tts",
+          "start_ms": 127850,
+          "word": "the"
+        },
+        {
+          "end_ms": 128425,
+          "idx": 86,
+          "source": "edge-tts",
+          "start_ms": 128000,
+          "word": "items"
+        },
+        {
+          "end_ms": 128638,
+          "idx": 87,
+          "source": "edge-tts",
+          "start_ms": 128438,
+          "word": "which"
+        },
+        {
+          "end_ms": 128950,
+          "idx": 88,
+          "source": "edge-tts",
+          "start_ms": 128650,
+          "word": "speak"
+        },
+        {
+          "end_ms": 129075,
+          "idx": 89,
+          "source": "edge-tts",
+          "start_ms": 128962,
+          "word": "to"
+        },
+        {
+          "end_ms": 129212,
+          "idx": 90,
+          "source": "edge-tts",
+          "start_ms": 129088,
+          "word": "your"
+        },
+        {
+          "end_ms": 129688,
+          "idx": 91,
+          "source": "edge-tts",
+          "start_ms": 129225,
+          "word": "heart"
+        },
+        {
+          "end_ms": 130225,
+          "idx": 92,
+          "source": "edge-tts",
+          "start_ms": 130100,
+          "word": "And"
+        },
+        {
+          "end_ms": 130375,
+          "idx": 93,
+          "source": "edge-tts",
+          "start_ms": 130238,
+          "word": "for"
+        },
+        {
+          "end_ms": 130675,
+          "idx": 94,
+          "source": "edge-tts",
+          "start_ms": 130388,
+          "word": "those"
+        },
+        {
+          "end_ms": 131100,
+          "idx": 95,
+          "source": "edge-tts",
+          "start_ms": 130688,
+          "word": "items"
+        },
+        {
+          "end_ms": 131288,
+          "idx": 96,
+          "source": "edge-tts",
+          "start_ms": 131112,
+          "word": "which"
+        },
+        {
+          "end_ms": 131400,
+          "idx": 97,
+          "source": "edge-tts",
+          "start_ms": 131300,
+          "word": "you"
+        },
+        {
+          "end_ms": 131612,
+          "idx": 98,
+          "source": "edge-tts",
+          "start_ms": 131412,
+          "word": "may"
+        },
+        {
+          "end_ms": 131900,
+          "idx": 99,
+          "source": "edge-tts",
+          "start_ms": 131625,
+          "word": "only"
+        },
+        {
+          "end_ms": 132112,
+          "idx": 100,
+          "source": "edge-tts",
+          "start_ms": 131912,
+          "word": "wear"
+        },
+        {
+          "end_ms": 132412,
+          "idx": 101,
+          "source": "edge-tts",
+          "start_ms": 132125,
+          "word": "once"
+        },
+        {
+          "end_ms": 132575,
+          "idx": 102,
+          "source": "edge-tts",
+          "start_ms": 132425,
+          "word": "for"
+        },
+        {
+          "end_ms": 132675,
+          "idx": 103,
+          "source": "edge-tts",
+          "start_ms": 132588,
+          "word": "an"
+        },
+        {
+          "end_ms": 133300,
+          "idx": 104,
+          "source": "edge-tts",
+          "start_ms": 132688,
+          "word": "occasion"
+        },
+        {
+          "end_ms": 133988,
+          "idx": 105,
+          "source": "edge-tts",
+          "start_ms": 133775,
+          "word": "try"
+        },
+        {
+          "end_ms": 134488,
+          "idx": 106,
+          "source": "edge-tts",
+          "start_ms": 134000,
+          "word": "borrowing"
+        },
+        {
+          "end_ms": 134700,
+          "idx": 107,
+          "source": "edge-tts",
+          "start_ms": 134500,
+          "word": "from"
+        },
+        {
+          "end_ms": 134775,
+          "idx": 108,
+          "source": "edge-tts",
+          "start_ms": 134712,
+          "word": "a"
+        },
+        {
+          "end_ms": 135188,
           "idx": 109,
-          "source": "whisper",
-          "start_ms": 149680,
+          "source": "edge-tts",
+          "start_ms": 134788,
           "word": "friend"
         },
         {
-          "end_ms": 150340,
+          "end_ms": 135338,
           "idx": 110,
-          "source": "whisper",
-          "start_ms": 149900,
+          "source": "edge-tts",
+          "start_ms": 135200,
           "word": "or"
         },
         {
-          "end_ms": 150600,
+          "end_ms": 135875,
           "idx": 111,
-          "source": "whisper",
-          "start_ms": 150340,
+          "source": "edge-tts",
+          "start_ms": 135350,
           "word": "renting"
         }
       ],
@@ -6430,7 +6443,7 @@
     {
       "difficult": 0,
       "en": "Overall, we have many options at our fingertips, but if there's one takeaway, it's to avoid impulse purchases. If you find yourself wanting to buy the latest fashion trend, give yourself at least 48 hours to make the decision, and ask yourself, are there ways to avoid buying this new?",
-      "end_ms": 169760,
+      "end_ms": 153375,
       "id": 9,
       "idx": 4,
       "last_attempt": null,
@@ -6587,7 +6600,7 @@
           },
           "difficult": false,
           "en": "Overall, we have many options at our fingertips, but if there's one takeaway, it's to avoid impulse purchases.",
-          "end_ms": 158760,
+          "end_ms": 143088,
           "expected_words": [
             "fingertips",
             "takeaway",
@@ -6595,7 +6608,7 @@
           ],
           "idx": 0,
           "last_attempt": null,
-          "start_ms": 151830,
+          "start_ms": 136245,
           "timing_source": "manual",
           "uid": "ln-20",
           "zh": "总的来说，我们身边的选择很多，但如果只记一条建议，那就是避免冲动消费。"
@@ -6856,7 +6869,7 @@
           },
           "difficult": false,
           "en": "If you find yourself wanting to buy the latest fashion trend, give yourself at least 48 hours to make the decision, and ask yourself, are there ways to avoid buying this new?",
-          "end_ms": 169860,
+          "end_ms": 153475,
           "expected_words": [
             "yourself",
             "yourself",
@@ -6864,364 +6877,350 @@
           ],
           "idx": 1,
           "last_attempt": null,
-          "start_ms": 159490,
+          "start_ms": 143370,
           "timing_source": "manual",
           "uid": "ln-21",
           "zh": "当你发现自己想买最新潮流单品时，至少给自己 48 小时冷静期，并问一问自己：有没有办法不买新的？"
         }
       ],
       "note": "",
-      "start_ms": 151860,
+      "start_ms": 136275,
       "timing_note": "AI对齐 faster-whisper base.en 2026-11-12",
       "words": [
         {
-          "end_ms": 152160,
+          "end_ms": 136938,
           "idx": 0,
-          "source": "whisper",
-          "start_ms": 151860,
+          "source": "edge-tts",
+          "start_ms": 136275,
           "word": "Overall"
         },
         {
-          "end_ms": 152740,
+          "end_ms": 137225,
           "idx": 1,
-          "source": "whisper",
-          "start_ms": 152460,
+          "source": "edge-tts",
+          "start_ms": 137112,
           "word": "we"
         },
         {
-          "end_ms": 152980,
+          "end_ms": 137425,
           "idx": 2,
-          "source": "whisper",
-          "start_ms": 152740,
+          "source": "edge-tts",
+          "start_ms": 137238,
           "word": "have"
         },
         {
-          "end_ms": 153260,
+          "end_ms": 137738,
           "idx": 3,
-          "source": "whisper",
-          "start_ms": 152980,
+          "source": "edge-tts",
+          "start_ms": 137438,
           "word": "many"
         },
         {
-          "end_ms": 153820,
+          "end_ms": 138225,
           "idx": 4,
-          "source": "whisper",
-          "start_ms": 153260,
+          "source": "edge-tts",
+          "start_ms": 137750,
           "word": "options"
         },
         {
-          "end_ms": 154240,
+          "end_ms": 138338,
           "idx": 5,
-          "source": "whisper",
-          "start_ms": 153820,
+          "source": "edge-tts",
+          "start_ms": 138238,
           "word": "at"
         },
         {
-          "end_ms": 154380,
+          "end_ms": 138450,
           "idx": 6,
-          "source": "whisper",
-          "start_ms": 154240,
+          "source": "edge-tts",
+          "start_ms": 138350,
           "word": "our"
         },
         {
-          "end_ms": 154680,
+          "end_ms": 139212,
           "idx": 7,
-          "source": "whisper",
-          "start_ms": 154380,
+          "source": "edge-tts",
+          "start_ms": 138462,
           "word": "fingertips"
         },
         {
-          "end_ms": 155600,
+          "end_ms": 139638,
           "idx": 8,
-          "source": "whisper",
-          "start_ms": 155360,
+          "source": "edge-tts",
+          "start_ms": 139488,
           "word": "but"
         },
         {
-          "end_ms": 155700,
+          "end_ms": 139775,
           "idx": 9,
-          "source": "whisper",
-          "start_ms": 155600,
+          "source": "edge-tts",
+          "start_ms": 139650,
           "word": "if"
         },
         {
-          "end_ms": 155900,
+          "end_ms": 140000,
           "idx": 10,
-          "source": "whisper",
-          "start_ms": 155700,
+          "source": "edge-tts",
+          "start_ms": 139788,
           "word": "there's"
         },
         {
-          "end_ms": 156120,
+          "end_ms": 140225,
           "idx": 11,
-          "source": "whisper",
-          "start_ms": 155900,
+          "source": "edge-tts",
+          "start_ms": 140012,
           "word": "one"
         },
         {
-          "end_ms": 156440,
+          "end_ms": 140825,
           "idx": 12,
-          "source": "whisper",
-          "start_ms": 156120,
+          "source": "edge-tts",
+          "start_ms": 140238,
           "word": "takeaway"
         },
         {
-          "end_ms": 157180,
+          "end_ms": 141225,
           "idx": 13,
-          "source": "whisper",
-          "start_ms": 157060,
+          "source": "edge-tts",
+          "start_ms": 141062,
           "word": "it's"
         },
         {
-          "end_ms": 157300,
+          "end_ms": 141375,
           "idx": 14,
-          "source": "whisper",
-          "start_ms": 157180,
+          "source": "edge-tts",
+          "start_ms": 141238,
           "word": "to"
         },
         {
-          "end_ms": 157580,
+          "end_ms": 141738,
           "idx": 15,
-          "source": "whisper",
-          "start_ms": 157300,
+          "source": "edge-tts",
+          "start_ms": 141388,
           "word": "avoid"
         },
         {
-          "end_ms": 158080,
+          "end_ms": 142175,
           "idx": 16,
-          "source": "whisper",
-          "start_ms": 157580,
+          "source": "edge-tts",
+          "start_ms": 141750,
           "word": "impulse"
         },
         {
-          "end_ms": 158660,
+          "end_ms": 142988,
           "idx": 17,
-          "source": "whisper",
-          "start_ms": 158080,
+          "source": "edge-tts",
+          "start_ms": 142188,
           "word": "purchases"
         },
         {
-          "end_ms": 159820,
+          "end_ms": 143512,
           "idx": 18,
-          "source": "whisper",
-          "start_ms": 159520,
+          "source": "edge-tts",
+          "start_ms": 143400,
           "word": "If"
         },
         {
-          "end_ms": 159900,
+          "end_ms": 143638,
           "idx": 19,
-          "source": "whisper",
-          "start_ms": 159820,
+          "source": "edge-tts",
+          "start_ms": 143525,
           "word": "you"
         },
         {
-          "end_ms": 160080,
+          "end_ms": 143925,
           "idx": 20,
-          "source": "whisper",
-          "start_ms": 159900,
+          "source": "edge-tts",
+          "start_ms": 143650,
           "word": "find"
         },
         {
-          "end_ms": 160340,
+          "end_ms": 144338,
           "idx": 21,
-          "source": "whisper",
-          "start_ms": 160080,
+          "source": "edge-tts",
+          "start_ms": 143938,
           "word": "yourself"
         },
         {
-          "end_ms": 160680,
+          "end_ms": 144688,
           "idx": 22,
-          "source": "whisper",
-          "start_ms": 160340,
+          "source": "edge-tts",
+          "start_ms": 144350,
           "word": "wanting"
         },
         {
-          "end_ms": 160940,
+          "end_ms": 144812,
           "idx": 23,
-          "source": "whisper",
-          "start_ms": 160680,
+          "source": "edge-tts",
+          "start_ms": 144700,
           "word": "to"
         },
         {
-          "end_ms": 161100,
+          "end_ms": 144975,
           "idx": 24,
-          "source": "whisper",
-          "start_ms": 160940,
+          "source": "edge-tts",
+          "start_ms": 144825,
           "word": "buy"
         },
         {
-          "end_ms": 161240,
+          "end_ms": 145112,
           "idx": 25,
-          "source": "whisper",
-          "start_ms": 161100,
+          "source": "edge-tts",
+          "start_ms": 144988,
           "word": "the"
         },
         {
-          "end_ms": 161580,
+          "end_ms": 145500,
           "idx": 26,
-          "source": "whisper",
-          "start_ms": 161240,
+          "source": "edge-tts",
+          "start_ms": 145125,
           "word": "latest"
         },
         {
-          "end_ms": 161820,
+          "end_ms": 145900,
           "idx": 27,
-          "source": "whisper",
-          "start_ms": 161580,
+          "source": "edge-tts",
+          "start_ms": 145512,
           "word": "fashion"
         },
         {
-          "end_ms": 162300,
+          "end_ms": 146312,
           "idx": 28,
-          "source": "whisper",
-          "start_ms": 161820,
+          "source": "edge-tts",
+          "start_ms": 145912,
           "word": "trend"
         },
         {
-          "end_ms": 162880,
+          "end_ms": 146938,
           "idx": 29,
-          "source": "whisper",
-          "start_ms": 162680,
+          "source": "edge-tts",
+          "start_ms": 146788,
           "word": "give"
         },
         {
-          "end_ms": 163200,
+          "end_ms": 147400,
           "idx": 30,
-          "source": "whisper",
-          "start_ms": 162880,
+          "source": "edge-tts",
+          "start_ms": 146950,
           "word": "yourself"
         },
         {
-          "end_ms": 163580,
+          "end_ms": 147512,
           "idx": 31,
-          "source": "whisper",
-          "start_ms": 163200,
+          "source": "edge-tts",
+          "start_ms": 147412,
           "word": "at"
         },
         {
-          "end_ms": 163800,
+          "end_ms": 147762,
           "idx": 32,
-          "source": "whisper",
-          "start_ms": 163580,
+          "source": "edge-tts",
+          "start_ms": 147525,
           "word": "least"
         },
         {
-          "end_ms": 164380,
+          "end_ms": 148838,
           "idx": 33,
-          "source": "whisper",
-          "start_ms": 163800,
-          "word": "48"
-        },
-        {
-          "end_ms": 164920,
-          "idx": 34,
-          "source": "whisper",
-          "start_ms": 164380,
-          "word": "hours"
-        },
-        {
-          "end_ms": 165200,
-          "idx": 35,
-          "source": "whisper",
-          "start_ms": 164920,
+          "source": "edge-tts",
+          "start_ms": 148725,
           "word": "to"
         },
         {
-          "end_ms": 165340,
-          "idx": 36,
-          "source": "whisper",
-          "start_ms": 165200,
+          "end_ms": 149038,
+          "idx": 34,
+          "source": "edge-tts",
+          "start_ms": 148850,
           "word": "make"
         },
         {
-          "end_ms": 165520,
-          "idx": 37,
-          "source": "whisper",
-          "start_ms": 165340,
+          "end_ms": 149138,
+          "idx": 35,
+          "source": "edge-tts",
+          "start_ms": 149050,
           "word": "the"
         },
         {
-          "end_ms": 165840,
-          "idx": 38,
-          "source": "whisper",
-          "start_ms": 165520,
+          "end_ms": 149750,
+          "idx": 36,
+          "source": "edge-tts",
+          "start_ms": 149150,
           "word": "decision"
         },
         {
-          "end_ms": 166560,
-          "idx": 39,
-          "source": "whisper",
-          "start_ms": 165840,
+          "end_ms": 150312,
+          "idx": 37,
+          "source": "edge-tts",
+          "start_ms": 150212,
           "word": "and"
         },
         {
-          "end_ms": 166800,
-          "idx": 40,
-          "source": "whisper",
-          "start_ms": 166560,
+          "end_ms": 150588,
+          "idx": 38,
+          "source": "edge-tts",
+          "start_ms": 150325,
           "word": "ask"
         },
         {
-          "end_ms": 167140,
-          "idx": 41,
-          "source": "whisper",
-          "start_ms": 166800,
+          "end_ms": 151188,
+          "idx": 39,
+          "source": "edge-tts",
+          "start_ms": 150600,
           "word": "yourself"
         },
         {
-          "end_ms": 168120,
-          "idx": 42,
-          "source": "whisper",
-          "start_ms": 167960,
+          "end_ms": 151612,
+          "idx": 40,
+          "source": "edge-tts",
+          "start_ms": 151488,
           "word": "are"
         },
         {
-          "end_ms": 168220,
-          "idx": 43,
-          "source": "whisper",
-          "start_ms": 168120,
+          "end_ms": 151800,
+          "idx": 41,
+          "source": "edge-tts",
+          "start_ms": 151625,
           "word": "there"
         },
         {
-          "end_ms": 168480,
-          "idx": 44,
-          "source": "whisper",
-          "start_ms": 168220,
+          "end_ms": 152050,
+          "idx": 42,
+          "source": "edge-tts",
+          "start_ms": 151812,
           "word": "ways"
         },
         {
-          "end_ms": 168720,
-          "idx": 45,
-          "source": "whisper",
-          "start_ms": 168480,
+          "end_ms": 152200,
+          "idx": 43,
+          "source": "edge-tts",
+          "start_ms": 152062,
           "word": "to"
         },
         {
-          "end_ms": 168860,
-          "idx": 46,
-          "source": "whisper",
-          "start_ms": 168720,
+          "end_ms": 152588,
+          "idx": 44,
+          "source": "edge-tts",
+          "start_ms": 152212,
           "word": "avoid"
         },
         {
-          "end_ms": 169300,
-          "idx": 47,
-          "source": "whisper",
-          "start_ms": 168860,
+          "end_ms": 152862,
+          "idx": 45,
+          "source": "edge-tts",
+          "start_ms": 152600,
           "word": "buying"
         },
         {
-          "end_ms": 169540,
-          "idx": 48,
-          "source": "whisper",
-          "start_ms": 169300,
+          "end_ms": 153062,
+          "idx": 46,
+          "source": "edge-tts",
+          "start_ms": 152875,
           "word": "this"
         },
         {
-          "end_ms": 169760,
-          "idx": 49,
-          "source": "whisper",
-          "start_ms": 169540,
+          "end_ms": 153375,
+          "idx": 47,
+          "source": "edge-tts",
+          "start_ms": 153075,
           "word": "new"
         }
       ],
