@@ -111,17 +111,43 @@ export function listVoices() {
   return list;
 }
 
+/** 顶栏白名单 id 是 edge-tts ShortName，朗读链需转友好名匹配浏览器语音。
+ *  如 "en-US-EmmaMultilingualNeural" → "emma multilingual"，"en-GB-SoniaNeural" → "sonia"；
+ *  非 ShortName（如 'auto'、友好名、普通 voiceURI）返回 null。 */
+export function shortNameToFriendly(name) {
+  const raw = String(name || '').trim();
+  if (!/^[a-z]{2,3}-[A-Za-z]{2,3}-[A-Za-z]+\d*$/i.test(raw) || !/Neural\d*$/i.test(raw)) {
+    return null;
+  }
+  const body = raw
+    .replace(/^[a-z]{2,3}-[A-Za-z]{2,3}-/i, '')
+    .replace(/Neural\d*$/i, '');
+  if (!body) return null;
+  return body.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/\s+/g, ' ').trim().toLowerCase();
+}
+
 /** 偏好 → 具体语音对象。
  *  pref='auto'/'' → 排序头名（Jenny Online Natural > 其他 Online Natural en-US > en-GB > 任意英文）；
+ *  pref=edge-tts ShortName → 转友好名精确/归一包含匹配；
  *  pref=voiceURI/友好名/原始名 → 精确或包含匹配；找不到回落 auto 逻辑。 */
 export function resolveVoice(pref) {
   const list = listVoices();
   if (!list.length) return null;
   const want = String(pref || '').trim();
   if (want && want !== 'auto') {
+    const byUri = list.find((e) => String(e.voice.voiceURI || '') === want);
+    if (byUri) return byUri.voice;
+    // 顶栏白名单 id 是 edge-tts ShortName，朗读链需转友好名匹配浏览器语音
+    const friendly = shortNameToFriendly(want);
+    if (friendly) {
+      const hit =
+        list.find((e) => e.name.toLowerCase() === friendly) ||
+        list.find((e) => String(e.voice.name).toLowerCase().replace(/\s+/g, ' ').includes(friendly));
+      if (hit) return hit.voice;
+      return list[0].voice;
+    }
     const w = want.toLowerCase();
     const hit =
-      list.find((e) => String(e.voice.voiceURI || '') === want) ||
       list.find((e) => e.name.toLowerCase() === w) ||
       list.find((e) => String(e.voice.name).toLowerCase() === w) ||
       list.find((e) => String(e.voice.name).toLowerCase().includes(w));
