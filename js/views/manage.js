@@ -25,20 +25,29 @@ const RUN_BADGE = {
   rejected: ['badge-pink', '拒绝'],
 };
 
-const DOUBAO_PROMPT = `请从这份 PDF 里提取英语短文正文，整理成纯文本发给我。不要输出标题，标题我会单独填。要求：
+const DOUBAO_PROMPT = `请从这份 PDF 里提取所有英语短文，整理成纯文本发给我。要求：
 
-1. 只保留正文：去掉标题、页眉、页脚、页码、栏目名、期号日期、图片和图注、习题、中文译文等一切非正文内容。如果一页有多篇文章，只提取我指定的那一篇。
-2. 严格保留原文的段落划分：段落之间空一行。空行代表段落边界，一个空行都不能丢。
-3. 段落内部是连续文字：把 PDF 每行末尾的强制换行合并掉，不要段首编号、项目符号和首行缩进。
-4. 原样保留英文拼写、大小写和标点：不要改写、不要翻译、不要总结、不要"修正"原文。
-5. 只输出正文段落文本本身，不要任何解释、开场白或结尾语。
+1. 把文件中所有短文都完整提取出来，一篇都不能漏；广告、插图、页眉页脚、页码、习题、中文译文不要。
+2. 每篇短文必须带标题：第一行是标题（原文标题原样保留），标题后空一行再接正文。
+3. 严格保留原文的段落划分：段落之间空一行。空行代表段落边界，一个空行都不能丢。
+4. 每段段首按标准格式留出空格缩进（段首缩进 4 个空格）。
+5. 段落内部是连续文字：把 PDF 每行末尾的强制换行合并掉，不要段首编号、项目符号。
+6. 原样保留英文拼写、大小写和标点：不要改写、不要翻译、不要总结、不要"修正"原文。
+7. 篇与篇之间用单独一行「==========」分隔，方便我逐篇复制。
+8. 只输出整理后的文本，不要任何解释、开场白或结尾语。
 
 输出格式示例：
-第一段正文……
+第一篇标题
 
-第二段正文……
+    第一段正文……
 
-第三段正文……`;
+    第二段正文……
+
+==========
+
+第二篇标题
+
+    第一段正文……`;
 
 /** 栏目同步统计 → 两行摘要（计数行 + 失败明细行，失败明细原样展示）。 */
 function syncStatsHtml(s) {
@@ -159,7 +168,7 @@ export async function render(container) {
         <span class="small muted">真实调用 DeepSeek（约 30-120 秒）：逐段中文 + 听力题 + 词库并入库。</span>
       </div>
       <div id="doubaoPromptBox" hidden style="margin-top:8px">
-        <p class="small muted">复制下面的提示词 → 打开豆包 → 上传 PDF 并粘贴发送 → 把豆包回复的正文复制回上方输入框（标题单独填标题框）。</p>
+        <p class="small muted">复制下面的提示词 → 打开豆包 → 上传 PDF 并粘贴发送 → 豆包会输出全部短文（每篇带标题、篇间 ======== 分隔）→ 每次导入一篇：标题行填上方标题框，其余正文贴入下方输入框（段首缩进会被系统自动清除，不用手动删）。</p>
         <pre id="doubaoPromptPre" style="white-space:pre-wrap;background:var(--surface-2, #f5f5f5);border:1px solid var(--border-2, #e2d3b3);padding:10px;border-radius:6px;font-size:13px;user-select:text;margin:6px 0 0"></pre>
         <div class="row" style="margin-top:6px"><button type="button" class="btn btn-sm" id="btnCopyDoubao">一键复制</button></div>
       </div>
