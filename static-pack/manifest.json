@@ -2,19 +2,11 @@
   "episodes": [
     {
       "audio": "audio.m4a",
-      "durationSec": 130,
+      "durationSec": 134,
       "id": "ep-df2c838071",
       "lesson": "lesson.json",
       "sentenceCount": 5,
       "title": "A guide to winter wellbeing"
-    },
-    {
-      "audio": "audio.m4a",
-      "durationSec": 206,
-      "id": "ep-575312acb8",
-      "lesson": "lesson.json",
-      "sentenceCount": 4,
-      "title": "Can we see sounds as shapes?"
     },
     {
       "audio": "audio.m4a",
@@ -23,14 +15,6 @@
       "lesson": "lesson.json",
       "sentenceCount": 5,
       "title": "Enjoying fashion without costing the planet"
-    },
-    {
-      "audio": "audio.m4a",
-      "durationSec": 84,
-      "id": "ep-d1322df317",
-      "lesson": "lesson.json",
-      "sentenceCount": 2,
-      "title": "Helping AI ‘grow’"
     },
     {
       "audio": "audio.m4a",
@@ -49,5 +33,5 @@
       "title": "Why it is so hard to start exercising"
     }
   ],
-  "generated_at": "2026-12-01T03:51:11+00:00"
+  "generated_at": "2026-11-29T18:04:00+00:00"
 }

@@ -2,7 +2,7 @@
   "assets": {
     "audio": {
       "mime": "audio/mpeg",
-      "size_bytes": 782784,
+      "size_bytes": 805248,
       "url": "audio.m4a"
     },
     "pdf": {
@@ -367,7 +367,7 @@
     {
       "difficult": 0,
       "en": "Winter is on its way. In the UK, like in many parts of the world, that means colder, wetter, and greyer weather. The days become shorter and people tend to spend less time outside. So, when the skies are gloomy, and everyone's moods gloomier, how can we lift our spirits and avoid the winter blues?",
-      "end_ms": 17162,
+      "end_ms": 18600,
       "id": 35,
       "idx": 0,
       "last_attempt": null,
@@ -820,7 +820,7 @@
           },
           "difficult": false,
           "en": "Winter is on its way. In the UK, like in many parts of the world, that means colder, wetter, and greyer weather. The days become shorter and people tend to spend less time outside. So, when the skies are gloomy, and everyone's moods gloomier, how can we lift our spirits and avoid the winter blues?",
-          "end_ms": 17162,
+          "end_ms": 18600,
           "expected_words": [
             "gloomy",
             "moods",
@@ -828,399 +828,399 @@
           ],
           "idx": 0,
           "last_attempt": null,
-          "start_ms": 88,
+          "start_ms": 100,
           "timing_source": "manual",
           "uid": "ln-108",
           "zh": "冬天即将来临。在英国，就像在世界许多地方一样，这意味着天气更冷、更潮湿、更阴沉。白天变短，人们往往更少待在户外。那么，当天空阴沉、每个人的心情更阴郁时，我们怎样才能振作精神、避免冬季忧郁呢？"
         }
       ],
       "note": "",
-      "start_ms": 88,
+      "start_ms": 100,
       "timing_note": "待校正",
       "words": [
         {
-          "end_ms": 425,
+          "end_ms": 488,
           "idx": 0,
           "source": "edge-tts",
-          "start_ms": 88,
+          "start_ms": 100,
           "word": "Winter"
         },
         {
-          "end_ms": 588,
+          "end_ms": 638,
           "idx": 1,
           "source": "edge-tts",
-          "start_ms": 438,
+          "start_ms": 500,
           "word": "is"
         },
         {
-          "end_ms": 738,
+          "end_ms": 800,
           "idx": 2,
           "source": "edge-tts",
-          "start_ms": 600,
+          "start_ms": 650,
           "word": "on"
         },
         {
-          "end_ms": 950,
+          "end_ms": 988,
           "idx": 3,
           "source": "edge-tts",
-          "start_ms": 750,
+          "start_ms": 812,
           "word": "its"
         },
         {
-          "end_ms": 1350,
+          "end_ms": 1375,
           "idx": 4,
           "source": "edge-tts",
-          "start_ms": 962,
+          "start_ms": 1000,
           "word": "way"
         },
         {
-          "end_ms": 1850,
+          "end_ms": 1888,
           "idx": 5,
           "source": "edge-tts",
-          "start_ms": 1750,
+          "start_ms": 1775,
           "word": "In"
         },
         {
-          "end_ms": 1925,
+          "end_ms": 1962,
           "idx": 6,
           "source": "edge-tts",
-          "start_ms": 1862,
+          "start_ms": 1900,
           "word": "the"
         },
         {
-          "end_ms": 2475,
+          "end_ms": 2500,
           "idx": 7,
           "source": "edge-tts",
-          "start_ms": 1938,
+          "start_ms": 1975,
           "word": "UK"
         },
         {
-          "end_ms": 2725,
+          "end_ms": 2988,
           "idx": 8,
           "source": "edge-tts",
-          "start_ms": 2500,
+          "start_ms": 2788,
           "word": "like"
         },
         {
-          "end_ms": 2838,
+          "end_ms": 3112,
           "idx": 9,
           "source": "edge-tts",
-          "start_ms": 2738,
+          "start_ms": 3000,
           "word": "in"
         },
         {
-          "end_ms": 3100,
+          "end_ms": 3375,
           "idx": 10,
           "source": "edge-tts",
-          "start_ms": 2850,
+          "start_ms": 3125,
           "word": "many"
         },
         {
-          "end_ms": 3425,
+          "end_ms": 3700,
           "idx": 11,
           "source": "edge-tts",
-          "start_ms": 3112,
+          "start_ms": 3388,
           "word": "parts"
         },
         {
-          "end_ms": 3512,
+          "end_ms": 3800,
           "idx": 12,
           "source": "edge-tts",
-          "start_ms": 3438,
+          "start_ms": 3712,
           "word": "of"
         },
         {
-          "end_ms": 3625,
+          "end_ms": 3912,
           "idx": 13,
           "source": "edge-tts",
-          "start_ms": 3525,
+          "start_ms": 3812,
           "word": "the"
         },
         {
-          "end_ms": 4012,
+          "end_ms": 4325,
           "idx": 14,
           "source": "edge-tts",
-          "start_ms": 3638,
+          "start_ms": 3925,
           "word": "world"
         },
         {
-          "end_ms": 4225,
+          "end_ms": 4750,
           "idx": 15,
           "source": "edge-tts",
-          "start_ms": 4038,
+          "start_ms": 4600,
           "word": "that"
         },
         {
-          "end_ms": 4500,
+          "end_ms": 5025,
           "idx": 16,
           "source": "edge-tts",
-          "start_ms": 4238,
+          "start_ms": 4762,
           "word": "means"
         },
         {
-          "end_ms": 4962,
+          "end_ms": 5525,
           "idx": 17,
           "source": "edge-tts",
-          "start_ms": 4512,
+          "start_ms": 5038,
           "word": "colder"
         },
         {
-          "end_ms": 5338,
+          "end_ms": 5988,
           "idx": 18,
           "source": "edge-tts",
-          "start_ms": 4988,
+          "start_ms": 5575,
           "word": "wetter"
         },
         {
-          "end_ms": 5450,
+          "end_ms": 6262,
           "idx": 19,
           "source": "edge-tts",
-          "start_ms": 5362,
+          "start_ms": 6162,
           "word": "and"
         },
         {
-          "end_ms": 5800,
+          "end_ms": 6625,
           "idx": 20,
           "source": "edge-tts",
-          "start_ms": 5462,
+          "start_ms": 6275,
           "word": "greyer"
         },
         {
-          "end_ms": 6262,
+          "end_ms": 7088,
           "idx": 21,
           "source": "edge-tts",
-          "start_ms": 5812,
+          "start_ms": 6638,
           "word": "weather"
         },
         {
-          "end_ms": 6738,
+          "end_ms": 7588,
           "idx": 22,
           "source": "edge-tts",
-          "start_ms": 6662,
+          "start_ms": 7500,
           "word": "The"
         },
         {
-          "end_ms": 7050,
+          "end_ms": 7888,
           "idx": 23,
           "source": "edge-tts",
-          "start_ms": 6750,
+          "start_ms": 7600,
           "word": "days"
         },
         {
-          "end_ms": 7400,
+          "end_ms": 8225,
           "idx": 24,
           "source": "edge-tts",
-          "start_ms": 7062,
+          "start_ms": 7900,
           "word": "become"
         },
         {
-          "end_ms": 7888,
+          "end_ms": 8750,
           "idx": 25,
           "source": "edge-tts",
-          "start_ms": 7412,
+          "start_ms": 8238,
           "word": "shorter"
         },
         {
-          "end_ms": 8000,
+          "end_ms": 9038,
           "idx": 26,
           "source": "edge-tts",
-          "start_ms": 7900,
+          "start_ms": 8938,
           "word": "and"
         },
         {
-          "end_ms": 8362,
+          "end_ms": 9388,
           "idx": 27,
           "source": "edge-tts",
-          "start_ms": 8012,
+          "start_ms": 9050,
           "word": "people"
         },
         {
-          "end_ms": 8625,
+          "end_ms": 9638,
           "idx": 28,
           "source": "edge-tts",
-          "start_ms": 8375,
+          "start_ms": 9400,
           "word": "tend"
         },
         {
-          "end_ms": 8712,
+          "end_ms": 9712,
           "idx": 29,
           "source": "edge-tts",
-          "start_ms": 8638,
+          "start_ms": 9650,
           "word": "to"
         },
         {
-          "end_ms": 9075,
+          "end_ms": 10050,
           "idx": 30,
           "source": "edge-tts",
-          "start_ms": 8725,
+          "start_ms": 9725,
           "word": "spend"
         },
         {
-          "end_ms": 9325,
+          "end_ms": 10275,
           "idx": 31,
           "source": "edge-tts",
-          "start_ms": 9088,
+          "start_ms": 10062,
           "word": "less"
         },
         {
-          "end_ms": 9612,
+          "end_ms": 10550,
           "idx": 32,
           "source": "edge-tts",
-          "start_ms": 9338,
+          "start_ms": 10288,
           "word": "time"
         },
         {
-          "end_ms": 10288,
+          "end_ms": 11238,
           "idx": 33,
           "source": "edge-tts",
-          "start_ms": 9625,
+          "start_ms": 10562,
           "word": "outside"
         },
         {
-          "end_ms": 10900,
+          "end_ms": 11925,
           "idx": 34,
           "source": "edge-tts",
-          "start_ms": 10688,
+          "start_ms": 11638,
           "word": "So"
         },
         {
-          "end_ms": 11075,
+          "end_ms": 12100,
           "idx": 35,
           "source": "edge-tts",
-          "start_ms": 10925,
+          "start_ms": 11962,
           "word": "when"
         },
         {
-          "end_ms": 11188,
+          "end_ms": 12200,
           "idx": 36,
           "source": "edge-tts",
-          "start_ms": 11088,
+          "start_ms": 12112,
           "word": "the"
         },
         {
-          "end_ms": 11600,
+          "end_ms": 12638,
           "idx": 37,
           "source": "edge-tts",
-          "start_ms": 11200,
+          "start_ms": 12212,
           "word": "skies"
         },
         {
-          "end_ms": 11700,
+          "end_ms": 12750,
           "idx": 38,
           "source": "edge-tts",
-          "start_ms": 11612,
+          "start_ms": 12650,
           "word": "are"
         },
         {
-          "end_ms": 12200,
+          "end_ms": 13250,
           "idx": 39,
           "source": "edge-tts",
-          "start_ms": 11712,
+          "start_ms": 12762,
           "word": "gloomy"
         },
         {
-          "end_ms": 12425,
+          "end_ms": 13612,
           "idx": 40,
           "source": "edge-tts",
-          "start_ms": 12225,
+          "start_ms": 13462,
           "word": "and"
         },
         {
-          "end_ms": 12975,
+          "end_ms": 14162,
           "idx": 41,
           "source": "edge-tts",
-          "start_ms": 12438,
+          "start_ms": 13625,
           "word": "everyone's"
         },
         {
-          "end_ms": 13288,
+          "end_ms": 14500,
           "idx": 42,
           "source": "edge-tts",
-          "start_ms": 12988,
+          "start_ms": 14175,
           "word": "moods"
         },
         {
-          "end_ms": 13800,
+          "end_ms": 15038,
           "idx": 43,
           "source": "edge-tts",
-          "start_ms": 13300,
+          "start_ms": 14512,
           "word": "gloomier"
         },
         {
-          "end_ms": 14488,
+          "end_ms": 15775,
           "idx": 44,
           "source": "edge-tts",
-          "start_ms": 14362,
+          "start_ms": 15638,
           "word": "how"
         },
         {
-          "end_ms": 14638,
+          "end_ms": 15938,
           "idx": 45,
           "source": "edge-tts",
-          "start_ms": 14500,
+          "start_ms": 15788,
           "word": "can"
         },
         {
-          "end_ms": 14750,
+          "end_ms": 16062,
           "idx": 46,
           "source": "edge-tts",
-          "start_ms": 14650,
+          "start_ms": 15950,
           "word": "we"
         },
         {
-          "end_ms": 15038,
+          "end_ms": 16362,
           "idx": 47,
           "source": "edge-tts",
-          "start_ms": 14762,
+          "start_ms": 16075,
           "word": "lift"
         },
         {
-          "end_ms": 15162,
+          "end_ms": 16488,
           "idx": 48,
           "source": "edge-tts",
-          "start_ms": 15050,
+          "start_ms": 16375,
           "word": "our"
         },
         {
-          "end_ms": 15675,
+          "end_ms": 17062,
           "idx": 49,
           "source": "edge-tts",
-          "start_ms": 15175,
+          "start_ms": 16500,
           "word": "spirits"
         },
         {
-          "end_ms": 15800,
+          "end_ms": 17250,
           "idx": 50,
           "source": "edge-tts",
-          "start_ms": 15688,
+          "start_ms": 17075,
           "word": "and"
         },
         {
-          "end_ms": 16162,
+          "end_ms": 17600,
           "idx": 51,
           "source": "edge-tts",
-          "start_ms": 15812,
+          "start_ms": 17262,
           "word": "avoid"
         },
         {
-          "end_ms": 16262,
+          "end_ms": 17688,
           "idx": 52,
           "source": "edge-tts",
-          "start_ms": 16175,
+          "start_ms": 17612,
           "word": "the"
         },
         {
-          "end_ms": 16600,
+          "end_ms": 18025,
           "idx": 53,
           "source": "edge-tts",
-          "start_ms": 16275,
+          "start_ms": 17700,
           "word": "winter"
         },
         {
-          "end_ms": 17162,
+          "end_ms": 18600,
           "idx": 54,
           "source": "edge-tts",
-          "start_ms": 16612,
+          "start_ms": 18038,
           "word": "blues"
         }
       ],
@@ -1229,7 +1229,7 @@
     {
       "difficult": 0,
       "en": "A big risk factor for low moods during the winter is a lack of sunlight. Natural light helps to regulate our circadian rhythm, keeping us alert and improving our sleep quality. When the daylight hours become shorter, your body may take some time to adjust, and you may feel grumpy in the meantime if you're not sleeping properly! To minimise the effects, make the most of the daylight while it lasts. Go for a walk in your lunchbreak or sit by a window if that's available to you.",
-      "end_ms": 44550,
+      "end_ms": 46688,
       "id": 36,
       "idx": 1,
       "last_attempt": null,
@@ -1946,7 +1946,7 @@
           },
           "difficult": false,
           "en": "A big risk factor for low moods during the winter is a lack of sunlight. Natural light helps to regulate our circadian rhythm, keeping us alert and improving our sleep quality. When the daylight hours become shorter, your body may take some time to adjust, and you may feel grumpy in the meantime if you're not sleeping properly! To minimise the effects, make the most of the daylight while it lasts. Go for a walk in your lunchbreak or sit by a window if that's available to you.",
-          "end_ms": 44550,
+          "end_ms": 46688,
           "expected_words": [
             "moods",
             "sunlight",
@@ -1954,630 +1954,630 @@
           ],
           "idx": 0,
           "last_attempt": null,
-          "start_ms": 17550,
+          "start_ms": 19000,
           "timing_source": "manual",
           "uid": "ln-109",
           "zh": "冬季情绪低落的一个重大风险因素是缺乏阳光。自然光有助于调节我们的生物钟，让我们保持警觉并改善睡眠质量。当白昼变短时，你的身体可能需要一些时间来适应，如果你睡眠不好，在此期间你可能会脾气暴躁！为了尽量减少影响，请在白天尽可能多利用日光。午休时去散散步，或者如果条件允许，坐在窗边。"
         }
       ],
       "note": "",
-      "start_ms": 17550,
+      "start_ms": 19000,
       "timing_note": "待校正",
       "words": [
         {
-          "end_ms": 17625,
+          "end_ms": 19088,
           "idx": 0,
           "source": "edge-tts",
-          "start_ms": 17550,
+          "start_ms": 19000,
           "word": "A"
         },
         {
-          "end_ms": 17888,
+          "end_ms": 19362,
           "idx": 1,
           "source": "edge-tts",
-          "start_ms": 17638,
+          "start_ms": 19100,
           "word": "big"
         },
         {
-          "end_ms": 18175,
+          "end_ms": 19625,
           "idx": 2,
           "source": "edge-tts",
-          "start_ms": 17900,
+          "start_ms": 19375,
           "word": "risk"
         },
         {
-          "end_ms": 18588,
+          "end_ms": 20050,
           "idx": 3,
           "source": "edge-tts",
-          "start_ms": 18188,
+          "start_ms": 19638,
           "word": "factor"
         },
         {
-          "end_ms": 18762,
+          "end_ms": 20225,
           "idx": 4,
           "source": "edge-tts",
-          "start_ms": 18600,
+          "start_ms": 20062,
           "word": "for"
         },
         {
-          "end_ms": 18988,
+          "end_ms": 20462,
           "idx": 5,
           "source": "edge-tts",
-          "start_ms": 18775,
+          "start_ms": 20238,
           "word": "low"
         },
         {
-          "end_ms": 19338,
+          "end_ms": 20812,
           "idx": 6,
           "source": "edge-tts",
-          "start_ms": 19000,
+          "start_ms": 20475,
           "word": "moods"
         },
         {
-          "end_ms": 19612,
+          "end_ms": 21075,
           "idx": 7,
           "source": "edge-tts",
-          "start_ms": 19350,
+          "start_ms": 20825,
           "word": "during"
         },
         {
-          "end_ms": 19725,
+          "end_ms": 21175,
           "idx": 8,
           "source": "edge-tts",
-          "start_ms": 19625,
+          "start_ms": 21088,
           "word": "the"
         },
         {
-          "end_ms": 20138,
+          "end_ms": 21588,
           "idx": 9,
           "source": "edge-tts",
-          "start_ms": 19738,
+          "start_ms": 21188,
           "word": "winter"
         },
         {
-          "end_ms": 20312,
+          "end_ms": 21762,
           "idx": 10,
           "source": "edge-tts",
-          "start_ms": 20150,
+          "start_ms": 21600,
           "word": "is"
         },
         {
-          "end_ms": 20388,
+          "end_ms": 21838,
           "idx": 11,
           "source": "edge-tts",
-          "start_ms": 20325,
+          "start_ms": 21775,
           "word": "a"
         },
         {
-          "end_ms": 20688,
+          "end_ms": 22112,
           "idx": 12,
           "source": "edge-tts",
-          "start_ms": 20400,
+          "start_ms": 21850,
           "word": "lack"
         },
         {
-          "end_ms": 20788,
+          "end_ms": 22212,
           "idx": 13,
           "source": "edge-tts",
-          "start_ms": 20700,
+          "start_ms": 22125,
           "word": "of"
         },
         {
-          "end_ms": 21412,
+          "end_ms": 22850,
           "idx": 14,
           "source": "edge-tts",
-          "start_ms": 20800,
+          "start_ms": 22225,
           "word": "sunlight"
         },
         {
-          "end_ms": 22262,
+          "end_ms": 23750,
           "idx": 15,
           "source": "edge-tts",
-          "start_ms": 21812,
+          "start_ms": 23250,
           "word": "Natural"
         },
         {
-          "end_ms": 22538,
+          "end_ms": 24038,
           "idx": 16,
           "source": "edge-tts",
-          "start_ms": 22275,
+          "start_ms": 23762,
           "word": "light"
         },
         {
-          "end_ms": 22825,
+          "end_ms": 24388,
           "idx": 17,
           "source": "edge-tts",
-          "start_ms": 22550,
+          "start_ms": 24050,
           "word": "helps"
         },
         {
-          "end_ms": 22962,
+          "end_ms": 24512,
           "idx": 18,
           "source": "edge-tts",
-          "start_ms": 22838,
+          "start_ms": 24400,
           "word": "to"
         },
         {
-          "end_ms": 23475,
+          "end_ms": 25075,
           "idx": 19,
           "source": "edge-tts",
-          "start_ms": 22975,
+          "start_ms": 24525,
           "word": "regulate"
         },
         {
-          "end_ms": 23612,
+          "end_ms": 25212,
           "idx": 20,
           "source": "edge-tts",
-          "start_ms": 23488,
+          "start_ms": 25088,
           "word": "our"
         },
         {
-          "end_ms": 24250,
+          "end_ms": 25888,
           "idx": 21,
           "source": "edge-tts",
-          "start_ms": 23625,
+          "start_ms": 25225,
           "word": "circadian"
         },
         {
-          "end_ms": 24625,
+          "end_ms": 26325,
           "idx": 22,
           "source": "edge-tts",
-          "start_ms": 24262,
+          "start_ms": 25900,
           "word": "rhythm"
         },
         {
-          "end_ms": 25462,
+          "end_ms": 27138,
           "idx": 23,
           "source": "edge-tts",
-          "start_ms": 25125,
+          "start_ms": 26800,
           "word": "keeping"
         },
         {
-          "end_ms": 25625,
+          "end_ms": 27288,
           "idx": 24,
           "source": "edge-tts",
-          "start_ms": 25475,
+          "start_ms": 27150,
           "word": "us"
         },
         {
-          "end_ms": 26050,
+          "end_ms": 27700,
           "idx": 25,
           "source": "edge-tts",
-          "start_ms": 25638,
+          "start_ms": 27300,
           "word": "alert"
         },
         {
-          "end_ms": 26175,
+          "end_ms": 27862,
           "idx": 26,
           "source": "edge-tts",
-          "start_ms": 26062,
+          "start_ms": 27762,
           "word": "and"
         },
         {
-          "end_ms": 26712,
+          "end_ms": 28362,
           "idx": 27,
           "source": "edge-tts",
-          "start_ms": 26188,
+          "start_ms": 27875,
           "word": "improving"
         },
         {
-          "end_ms": 26838,
+          "end_ms": 28500,
           "idx": 28,
           "source": "edge-tts",
-          "start_ms": 26725,
+          "start_ms": 28375,
           "word": "our"
         },
         {
-          "end_ms": 27125,
+          "end_ms": 28800,
           "idx": 29,
           "source": "edge-tts",
-          "start_ms": 26850,
+          "start_ms": 28512,
           "word": "sleep"
         },
         {
-          "end_ms": 27712,
+          "end_ms": 29425,
           "idx": 30,
           "source": "edge-tts",
-          "start_ms": 27138,
+          "start_ms": 28812,
           "word": "quality"
         },
         {
-          "end_ms": 28238,
+          "end_ms": 29962,
           "idx": 31,
           "source": "edge-tts",
-          "start_ms": 28112,
+          "start_ms": 29838,
           "word": "When"
         },
         {
-          "end_ms": 28350,
+          "end_ms": 30088,
           "idx": 32,
           "source": "edge-tts",
-          "start_ms": 28250,
+          "start_ms": 29975,
           "word": "the"
         },
         {
-          "end_ms": 28762,
+          "end_ms": 30550,
           "idx": 33,
           "source": "edge-tts",
-          "start_ms": 28362,
+          "start_ms": 30100,
           "word": "daylight"
         },
         {
-          "end_ms": 29062,
+          "end_ms": 30912,
           "idx": 34,
           "source": "edge-tts",
-          "start_ms": 28775,
+          "start_ms": 30562,
           "word": "hours"
         },
         {
-          "end_ms": 29388,
+          "end_ms": 31238,
           "idx": 35,
           "source": "edge-tts",
-          "start_ms": 29075,
+          "start_ms": 30925,
           "word": "become"
         },
         {
-          "end_ms": 29900,
+          "end_ms": 31688,
           "idx": 36,
           "source": "edge-tts",
-          "start_ms": 29400,
+          "start_ms": 31250,
           "word": "shorter"
         },
         {
-          "end_ms": 30350,
+          "end_ms": 32275,
           "idx": 37,
           "source": "edge-tts",
-          "start_ms": 30225,
+          "start_ms": 32162,
           "word": "your"
         },
         {
-          "end_ms": 30638,
+          "end_ms": 32588,
           "idx": 38,
           "source": "edge-tts",
-          "start_ms": 30362,
+          "start_ms": 32288,
           "word": "body"
         },
         {
-          "end_ms": 30788,
+          "end_ms": 32738,
           "idx": 39,
           "source": "edge-tts",
-          "start_ms": 30650,
-          "word": "may"
-        },
-        {
-          "end_ms": 31038,
-          "idx": 40,
-          "source": "edge-tts",
-          "start_ms": 30800,
-          "word": "take"
-        },
-        {
-          "end_ms": 31225,
-          "idx": 41,
-          "source": "edge-tts",
-          "start_ms": 31050,
-          "word": "some"
-        },
-        {
-          "end_ms": 31488,
-          "idx": 42,
-          "source": "edge-tts",
-          "start_ms": 31238,
-          "word": "time"
-        },
-        {
-          "end_ms": 31650,
-          "idx": 43,
-          "source": "edge-tts",
-          "start_ms": 31500,
-          "word": "to"
-        },
-        {
-          "end_ms": 32262,
-          "idx": 44,
-          "source": "edge-tts",
-          "start_ms": 31662,
-          "word": "adjust"
-        },
-        {
-          "end_ms": 32700,
-          "idx": 45,
-          "source": "edge-tts",
           "start_ms": 32600,
-          "word": "and"
-        },
-        {
-          "end_ms": 32812,
-          "idx": 46,
-          "source": "edge-tts",
-          "start_ms": 32712,
-          "word": "you"
+          "word": "may"
         },
         {
           "end_ms": 33000,
-          "idx": 47,
+          "idx": 40,
           "source": "edge-tts",
-          "start_ms": 32825,
-          "word": "may"
+          "start_ms": 32750,
+          "word": "take"
         },
         {
-          "end_ms": 33250,
-          "idx": 48,
+          "end_ms": 33188,
+          "idx": 41,
           "source": "edge-tts",
           "start_ms": 33012,
-          "word": "feel"
+          "word": "some"
         },
         {
-          "end_ms": 33650,
-          "idx": 49,
+          "end_ms": 33475,
+          "idx": 42,
           "source": "edge-tts",
-          "start_ms": 33262,
-          "word": "grumpy"
+          "start_ms": 33200,
+          "word": "time"
         },
         {
-          "end_ms": 33750,
-          "idx": 50,
+          "end_ms": 33625,
+          "idx": 43,
           "source": "edge-tts",
-          "start_ms": 33662,
-          "word": "in"
-        },
-        {
-          "end_ms": 33850,
-          "idx": 51,
-          "source": "edge-tts",
-          "start_ms": 33762,
-          "word": "the"
-        },
-        {
-          "end_ms": 34388,
-          "idx": 52,
-          "source": "edge-tts",
-          "start_ms": 33862,
-          "word": "meantime"
-        },
-        {
-          "end_ms": 34512,
-          "idx": 53,
-          "source": "edge-tts",
-          "start_ms": 34400,
-          "word": "if"
-        },
-        {
-          "end_ms": 34638,
-          "idx": 54,
-          "source": "edge-tts",
-          "start_ms": 34525,
-          "word": "you're"
-        },
-        {
-          "end_ms": 34875,
-          "idx": 55,
-          "source": "edge-tts",
-          "start_ms": 34650,
-          "word": "not"
-        },
-        {
-          "end_ms": 35300,
-          "idx": 56,
-          "source": "edge-tts",
-          "start_ms": 34888,
-          "word": "sleeping"
-        },
-        {
-          "end_ms": 35938,
-          "idx": 57,
-          "source": "edge-tts",
-          "start_ms": 35312,
-          "word": "properly"
-        },
-        {
-          "end_ms": 36425,
-          "idx": 58,
-          "source": "edge-tts",
-          "start_ms": 36338,
-          "word": "To"
-        },
-        {
-          "end_ms": 36925,
-          "idx": 59,
-          "source": "edge-tts",
-          "start_ms": 36438,
-          "word": "minimise"
-        },
-        {
-          "end_ms": 37050,
-          "idx": 60,
-          "source": "edge-tts",
-          "start_ms": 36938,
-          "word": "the"
-        },
-        {
-          "end_ms": 37625,
-          "idx": 61,
-          "source": "edge-tts",
-          "start_ms": 37062,
-          "word": "effects"
-        },
-        {
-          "end_ms": 38125,
-          "idx": 62,
-          "source": "edge-tts",
-          "start_ms": 37888,
-          "word": "make"
-        },
-        {
-          "end_ms": 38225,
-          "idx": 63,
-          "source": "edge-tts",
-          "start_ms": 38138,
-          "word": "the"
-        },
-        {
-          "end_ms": 38562,
-          "idx": 64,
-          "source": "edge-tts",
-          "start_ms": 38238,
-          "word": "most"
-        },
-        {
-          "end_ms": 38650,
-          "idx": 65,
-          "source": "edge-tts",
-          "start_ms": 38575,
-          "word": "of"
-        },
-        {
-          "end_ms": 38775,
-          "idx": 66,
-          "source": "edge-tts",
-          "start_ms": 38662,
-          "word": "the"
-        },
-        {
-          "end_ms": 39238,
-          "idx": 67,
-          "source": "edge-tts",
-          "start_ms": 38788,
-          "word": "daylight"
-        },
-        {
-          "end_ms": 39450,
-          "idx": 68,
-          "source": "edge-tts",
-          "start_ms": 39250,
-          "word": "while"
-        },
-        {
-          "end_ms": 39562,
-          "idx": 69,
-          "source": "edge-tts",
-          "start_ms": 39462,
-          "word": "it"
-        },
-        {
-          "end_ms": 40212,
-          "idx": 70,
-          "source": "edge-tts",
-          "start_ms": 39575,
-          "word": "lasts"
-        },
-        {
-          "end_ms": 40788,
-          "idx": 71,
-          "source": "edge-tts",
-          "start_ms": 40625,
-          "word": "Go"
-        },
-        {
-          "end_ms": 40975,
-          "idx": 72,
-          "source": "edge-tts",
-          "start_ms": 40800,
-          "word": "for"
-        },
-        {
-          "end_ms": 41062,
-          "idx": 73,
-          "source": "edge-tts",
-          "start_ms": 40988,
-          "word": "a"
-        },
-        {
-          "end_ms": 41350,
-          "idx": 74,
-          "source": "edge-tts",
-          "start_ms": 41075,
-          "word": "walk"
-        },
-        {
-          "end_ms": 41450,
-          "idx": 75,
-          "source": "edge-tts",
-          "start_ms": 41362,
-          "word": "in"
-        },
-        {
-          "end_ms": 41600,
-          "idx": 76,
-          "source": "edge-tts",
-          "start_ms": 41462,
-          "word": "your"
-        },
-        {
-          "end_ms": 42212,
-          "idx": 77,
-          "source": "edge-tts",
-          "start_ms": 41612,
-          "word": "lunchbreak"
-        },
-        {
-          "end_ms": 42325,
-          "idx": 78,
-          "source": "edge-tts",
-          "start_ms": 42225,
-          "word": "or"
-        },
-        {
-          "end_ms": 42562,
-          "idx": 79,
-          "source": "edge-tts",
-          "start_ms": 42338,
-          "word": "sit"
-        },
-        {
-          "end_ms": 42725,
-          "idx": 80,
-          "source": "edge-tts",
-          "start_ms": 42575,
-          "word": "by"
-        },
-        {
-          "end_ms": 42825,
-          "idx": 81,
-          "source": "edge-tts",
-          "start_ms": 42738,
-          "word": "a"
-        },
-        {
-          "end_ms": 43212,
-          "idx": 82,
-          "source": "edge-tts",
-          "start_ms": 42838,
-          "word": "window"
-        },
-        {
-          "end_ms": 43338,
-          "idx": 83,
-          "source": "edge-tts",
-          "start_ms": 43225,
-          "word": "if"
-        },
-        {
-          "end_ms": 43588,
-          "idx": 84,
-          "source": "edge-tts",
-          "start_ms": 43350,
-          "word": "that's"
-        },
-        {
-          "end_ms": 44075,
-          "idx": 85,
-          "source": "edge-tts",
-          "start_ms": 43600,
-          "word": "available"
-        },
-        {
-          "end_ms": 44238,
-          "idx": 86,
-          "source": "edge-tts",
-          "start_ms": 44088,
+          "start_ms": 33488,
           "word": "to"
         },
         {
-          "end_ms": 44550,
+          "end_ms": 34212,
+          "idx": 44,
+          "source": "edge-tts",
+          "start_ms": 33638,
+          "word": "adjust"
+        },
+        {
+          "end_ms": 34625,
+          "idx": 45,
+          "source": "edge-tts",
+          "start_ms": 34525,
+          "word": "and"
+        },
+        {
+          "end_ms": 34738,
+          "idx": 46,
+          "source": "edge-tts",
+          "start_ms": 34638,
+          "word": "you"
+        },
+        {
+          "end_ms": 34925,
+          "idx": 47,
+          "source": "edge-tts",
+          "start_ms": 34750,
+          "word": "may"
+        },
+        {
+          "end_ms": 35212,
+          "idx": 48,
+          "source": "edge-tts",
+          "start_ms": 34938,
+          "word": "feel"
+        },
+        {
+          "end_ms": 35588,
+          "idx": 49,
+          "source": "edge-tts",
+          "start_ms": 35225,
+          "word": "grumpy"
+        },
+        {
+          "end_ms": 35688,
+          "idx": 50,
+          "source": "edge-tts",
+          "start_ms": 35600,
+          "word": "in"
+        },
+        {
+          "end_ms": 35788,
+          "idx": 51,
+          "source": "edge-tts",
+          "start_ms": 35700,
+          "word": "the"
+        },
+        {
+          "end_ms": 36362,
+          "idx": 52,
+          "source": "edge-tts",
+          "start_ms": 35800,
+          "word": "meantime"
+        },
+        {
+          "end_ms": 36488,
+          "idx": 53,
+          "source": "edge-tts",
+          "start_ms": 36375,
+          "word": "if"
+        },
+        {
+          "end_ms": 36588,
+          "idx": 54,
+          "source": "edge-tts",
+          "start_ms": 36500,
+          "word": "you're"
+        },
+        {
+          "end_ms": 36812,
+          "idx": 55,
+          "source": "edge-tts",
+          "start_ms": 36600,
+          "word": "not"
+        },
+        {
+          "end_ms": 37238,
+          "idx": 56,
+          "source": "edge-tts",
+          "start_ms": 36825,
+          "word": "sleeping"
+        },
+        {
+          "end_ms": 37888,
+          "idx": 57,
+          "source": "edge-tts",
+          "start_ms": 37250,
+          "word": "properly"
+        },
+        {
+          "end_ms": 38375,
+          "idx": 58,
+          "source": "edge-tts",
+          "start_ms": 38288,
+          "word": "To"
+        },
+        {
+          "end_ms": 38938,
+          "idx": 59,
+          "source": "edge-tts",
+          "start_ms": 38388,
+          "word": "minimise"
+        },
+        {
+          "end_ms": 39062,
+          "idx": 60,
+          "source": "edge-tts",
+          "start_ms": 38950,
+          "word": "the"
+        },
+        {
+          "end_ms": 39650,
+          "idx": 61,
+          "source": "edge-tts",
+          "start_ms": 39075,
+          "word": "effects"
+        },
+        {
+          "end_ms": 40038,
+          "idx": 62,
+          "source": "edge-tts",
+          "start_ms": 39838,
+          "word": "make"
+        },
+        {
+          "end_ms": 40138,
+          "idx": 63,
+          "source": "edge-tts",
+          "start_ms": 40050,
+          "word": "the"
+        },
+        {
+          "end_ms": 40475,
+          "idx": 64,
+          "source": "edge-tts",
+          "start_ms": 40150,
+          "word": "most"
+        },
+        {
+          "end_ms": 40562,
+          "idx": 65,
+          "source": "edge-tts",
+          "start_ms": 40488,
+          "word": "of"
+        },
+        {
+          "end_ms": 40688,
+          "idx": 66,
+          "source": "edge-tts",
+          "start_ms": 40575,
+          "word": "the"
+        },
+        {
+          "end_ms": 41188,
+          "idx": 67,
+          "source": "edge-tts",
+          "start_ms": 40700,
+          "word": "daylight"
+        },
+        {
+          "end_ms": 41412,
+          "idx": 68,
+          "source": "edge-tts",
+          "start_ms": 41200,
+          "word": "while"
+        },
+        {
+          "end_ms": 41525,
+          "idx": 69,
+          "source": "edge-tts",
+          "start_ms": 41425,
+          "word": "it"
+        },
+        {
+          "end_ms": 42200,
+          "idx": 70,
+          "source": "edge-tts",
+          "start_ms": 41538,
+          "word": "lasts"
+        },
+        {
+          "end_ms": 42788,
+          "idx": 71,
+          "source": "edge-tts",
+          "start_ms": 42612,
+          "word": "Go"
+        },
+        {
+          "end_ms": 42962,
+          "idx": 72,
+          "source": "edge-tts",
+          "start_ms": 42800,
+          "word": "for"
+        },
+        {
+          "end_ms": 43038,
+          "idx": 73,
+          "source": "edge-tts",
+          "start_ms": 42975,
+          "word": "a"
+        },
+        {
+          "end_ms": 43325,
+          "idx": 74,
+          "source": "edge-tts",
+          "start_ms": 43050,
+          "word": "walk"
+        },
+        {
+          "end_ms": 43412,
+          "idx": 75,
+          "source": "edge-tts",
+          "start_ms": 43338,
+          "word": "in"
+        },
+        {
+          "end_ms": 43575,
+          "idx": 76,
+          "source": "edge-tts",
+          "start_ms": 43425,
+          "word": "your"
+        },
+        {
+          "end_ms": 44225,
+          "idx": 77,
+          "source": "edge-tts",
+          "start_ms": 43588,
+          "word": "lunchbreak"
+        },
+        {
+          "end_ms": 44425,
+          "idx": 78,
+          "source": "edge-tts",
+          "start_ms": 44338,
+          "word": "or"
+        },
+        {
+          "end_ms": 44662,
+          "idx": 79,
+          "source": "edge-tts",
+          "start_ms": 44438,
+          "word": "sit"
+        },
+        {
+          "end_ms": 44812,
+          "idx": 80,
+          "source": "edge-tts",
+          "start_ms": 44675,
+          "word": "by"
+        },
+        {
+          "end_ms": 44925,
+          "idx": 81,
+          "source": "edge-tts",
+          "start_ms": 44825,
+          "word": "a"
+        },
+        {
+          "end_ms": 45338,
+          "idx": 82,
+          "source": "edge-tts",
+          "start_ms": 44938,
+          "word": "window"
+        },
+        {
+          "end_ms": 45512,
+          "idx": 83,
+          "source": "edge-tts",
+          "start_ms": 45350,
+          "word": "if"
+        },
+        {
+          "end_ms": 45750,
+          "idx": 84,
+          "source": "edge-tts",
+          "start_ms": 45525,
+          "word": "that's"
+        },
+        {
+          "end_ms": 46250,
+          "idx": 85,
+          "source": "edge-tts",
+          "start_ms": 45762,
+          "word": "available"
+        },
+        {
+          "end_ms": 46412,
+          "idx": 86,
+          "source": "edge-tts",
+          "start_ms": 46262,
+          "word": "to"
+        },
+        {
+          "end_ms": 46688,
           "idx": 87,
           "source": "edge-tts",
-          "start_ms": 44250,
+          "start_ms": 46425,
           "word": "you"
         }
       ],
@@ -2586,7 +2586,7 @@
     {
       "difficult": 0,
       "en": "When the weather outside is uninviting, it's very easy to skip your workouts and instead hunker down, choosing blankets and pyjamas over running trainers – understandable! While staying warm and cosy inside is one way to feel good, movement is also a well-known mood boost, so it's important to strike a balance. If you can't face going outside in miserable weather, find more appealing ways to keep moving. Try an online exercise class if you have indoor space or walk up and down the stairs for a free option. You don't even have to do anything strenuous. 'Zone zero exercise' is the low effort exercise trend gaining popularity. It includes light housework, stretches and a gentle stroll – all options for maintaining wellbeing.",
-      "end_ms": 88412,
+      "end_ms": 91600,
       "id": 37,
       "idx": 2,
       "last_attempt": null,
@@ -3575,7 +3575,7 @@
           },
           "difficult": false,
           "en": "When the weather outside is uninviting, it's very easy to skip your workouts and instead hunker down, choosing blankets and pyjamas over running trainers – understandable! While staying warm and cosy inside is one way to feel good, movement is also a well-known mood boost, so it's important to strike a balance. If you can't face going outside in miserable weather, find more appealing ways to keep moving. Try an online exercise class if you have indoor space or walk up and down the stairs for a free option. You don't even have to do anything strenuous. 'Zone zero exercise' is the low effort exercise trend gaining popularity. It includes light housework, stretches and a gentle stroll – all options for maintaining wellbeing.",
-          "end_ms": 88412,
+          "end_ms": 91600,
           "expected_words": [
             "workouts",
             "cosy",
@@ -3583,861 +3583,861 @@
           ],
           "idx": 0,
           "last_attempt": null,
-          "start_ms": 44950,
+          "start_ms": 47112,
           "timing_source": "manual",
           "uid": "ln-110",
           "zh": "当外面的天气不吸引人时，很容易跳过锻炼，转而宅在家里，选择毯子和睡衣而不是跑鞋——这可以理解！在室内保持温暖舒适是让自己感觉良好的一种方式，但运动也是众所周知的情绪提升剂，所以取得平衡很重要。如果你无法面对在恶劣天气中出门，就找更有吸引力的方式来保持运动。如果你有室内空间，可以试试在线健身课，或者上下楼梯作为免费选择。你甚至不必做任何剧烈运动。“零区运动”是一种低强度运动趋势，正越来越受欢迎。它包括轻松的家务、伸展运动和悠闲的散步——这些都是保持身心健康的选项。"
         }
       ],
       "note": "",
-      "start_ms": 44950,
+      "start_ms": 47112,
       "timing_note": "待校正",
       "words": [
         {
-          "end_ms": 45075,
+          "end_ms": 47225,
           "idx": 0,
           "source": "edge-tts",
-          "start_ms": 44950,
+          "start_ms": 47112,
           "word": "When"
         },
         {
-          "end_ms": 45188,
+          "end_ms": 47325,
           "idx": 1,
           "source": "edge-tts",
-          "start_ms": 45088,
+          "start_ms": 47238,
           "word": "the"
-        },
-        {
-          "end_ms": 45488,
-          "idx": 2,
-          "source": "edge-tts",
-          "start_ms": 45200,
-          "word": "weather"
-        },
-        {
-          "end_ms": 45900,
-          "idx": 3,
-          "source": "edge-tts",
-          "start_ms": 45500,
-          "word": "outside"
-        },
-        {
-          "end_ms": 46050,
-          "idx": 4,
-          "source": "edge-tts",
-          "start_ms": 45912,
-          "word": "is"
-        },
-        {
-          "end_ms": 46712,
-          "idx": 5,
-          "source": "edge-tts",
-          "start_ms": 46062,
-          "word": "uninviting"
-        },
-        {
-          "end_ms": 47312,
-          "idx": 6,
-          "source": "edge-tts",
-          "start_ms": 47175,
-          "word": "it's"
         },
         {
           "end_ms": 47675,
-          "idx": 7,
+          "idx": 2,
           "source": "edge-tts",
-          "start_ms": 47325,
-          "word": "very"
-        },
-        {
-          "end_ms": 47938,
-          "idx": 8,
-          "source": "edge-tts",
-          "start_ms": 47688,
-          "word": "easy"
-        },
-        {
-          "end_ms": 48062,
-          "idx": 9,
-          "source": "edge-tts",
-          "start_ms": 47950,
-          "word": "to"
-        },
-        {
-          "end_ms": 48350,
-          "idx": 10,
-          "source": "edge-tts",
-          "start_ms": 48075,
-          "word": "skip"
-        },
-        {
-          "end_ms": 48500,
-          "idx": 11,
-          "source": "edge-tts",
-          "start_ms": 48362,
-          "word": "your"
-        },
-        {
-          "end_ms": 49062,
-          "idx": 12,
-          "source": "edge-tts",
-          "start_ms": 48512,
-          "word": "workouts"
-        },
-        {
-          "end_ms": 49200,
-          "idx": 13,
-          "source": "edge-tts",
-          "start_ms": 49075,
-          "word": "and"
-        },
-        {
-          "end_ms": 49562,
-          "idx": 14,
-          "source": "edge-tts",
-          "start_ms": 49212,
-          "word": "instead"
-        },
-        {
-          "end_ms": 49925,
-          "idx": 15,
-          "source": "edge-tts",
-          "start_ms": 49575,
-          "word": "hunker"
-        },
-        {
-          "end_ms": 50312,
-          "idx": 16,
-          "source": "edge-tts",
-          "start_ms": 49938,
-          "word": "down"
-        },
-        {
-          "end_ms": 51162,
-          "idx": 17,
-          "source": "edge-tts",
-          "start_ms": 50800,
-          "word": "choosing"
-        },
-        {
-          "end_ms": 51638,
-          "idx": 18,
-          "source": "edge-tts",
-          "start_ms": 51175,
-          "word": "blankets"
-        },
-        {
-          "end_ms": 51738,
-          "idx": 19,
-          "source": "edge-tts",
-          "start_ms": 51650,
-          "word": "and"
-        },
-        {
-          "end_ms": 52312,
-          "idx": 20,
-          "source": "edge-tts",
-          "start_ms": 51750,
-          "word": "pyjamas"
-        },
-        {
-          "end_ms": 52562,
-          "idx": 21,
-          "source": "edge-tts",
-          "start_ms": 52325,
-          "word": "over"
-        },
-        {
-          "end_ms": 52838,
-          "idx": 22,
-          "source": "edge-tts",
-          "start_ms": 52575,
-          "word": "running"
-        },
-        {
-          "end_ms": 53362,
-          "idx": 23,
-          "source": "edge-tts",
-          "start_ms": 52850,
-          "word": "trainers"
-        },
-        {
-          "end_ms": 54788,
-          "idx": 24,
-          "source": "edge-tts",
-          "start_ms": 53900,
-          "word": "understandable"
-        },
-        {
-          "end_ms": 55338,
-          "idx": 25,
-          "source": "edge-tts",
-          "start_ms": 55188,
-          "word": "While"
-        },
-        {
-          "end_ms": 55675,
-          "idx": 26,
-          "source": "edge-tts",
-          "start_ms": 55350,
-          "word": "staying"
-        },
-        {
-          "end_ms": 55938,
-          "idx": 27,
-          "source": "edge-tts",
-          "start_ms": 55688,
-          "word": "warm"
-        },
-        {
-          "end_ms": 56050,
-          "idx": 28,
-          "source": "edge-tts",
-          "start_ms": 55950,
-          "word": "and"
-        },
-        {
-          "end_ms": 56438,
-          "idx": 29,
-          "source": "edge-tts",
-          "start_ms": 56062,
-          "word": "cosy"
-        },
-        {
-          "end_ms": 56850,
-          "idx": 30,
-          "source": "edge-tts",
-          "start_ms": 56450,
-          "word": "inside"
-        },
-        {
-          "end_ms": 56975,
-          "idx": 31,
-          "source": "edge-tts",
-          "start_ms": 56862,
-          "word": "is"
-        },
-        {
-          "end_ms": 57212,
-          "idx": 32,
-          "source": "edge-tts",
-          "start_ms": 56988,
-          "word": "one"
-        },
-        {
-          "end_ms": 57350,
-          "idx": 33,
-          "source": "edge-tts",
-          "start_ms": 57225,
-          "word": "way"
-        },
-        {
-          "end_ms": 57475,
-          "idx": 34,
-          "source": "edge-tts",
-          "start_ms": 57362,
-          "word": "to"
-        },
-        {
-          "end_ms": 57738,
-          "idx": 35,
-          "source": "edge-tts",
-          "start_ms": 57488,
-          "word": "feel"
-        },
-        {
-          "end_ms": 58088,
-          "idx": 36,
-          "source": "edge-tts",
-          "start_ms": 57750,
-          "word": "good"
-        },
-        {
-          "end_ms": 59000,
-          "idx": 37,
-          "source": "edge-tts",
-          "start_ms": 58612,
-          "word": "movement"
-        },
-        {
-          "end_ms": 59138,
-          "idx": 38,
-          "source": "edge-tts",
-          "start_ms": 59012,
-          "word": "is"
-        },
-        {
-          "end_ms": 59462,
-          "idx": 39,
-          "source": "edge-tts",
-          "start_ms": 59150,
-          "word": "also"
-        },
-        {
-          "end_ms": 59550,
-          "idx": 40,
-          "source": "edge-tts",
-          "start_ms": 59475,
-          "word": "a"
-        },
-        {
-          "end_ms": 60025,
-          "idx": 41,
-          "source": "edge-tts",
-          "start_ms": 59562,
-          "word": "well-known"
-        },
-        {
-          "end_ms": 60262,
-          "idx": 42,
-          "source": "edge-tts",
-          "start_ms": 60038,
-          "word": "mood"
-        },
-        {
-          "end_ms": 60638,
-          "idx": 43,
-          "source": "edge-tts",
-          "start_ms": 60275,
-          "word": "boost"
-        },
-        {
-          "end_ms": 61188,
-          "idx": 44,
-          "source": "edge-tts",
-          "start_ms": 61062,
-          "word": "so"
-        },
-        {
-          "end_ms": 61350,
-          "idx": 45,
-          "source": "edge-tts",
-          "start_ms": 61200,
-          "word": "it's"
-        },
-        {
-          "end_ms": 61788,
-          "idx": 46,
-          "source": "edge-tts",
-          "start_ms": 61362,
-          "word": "important"
-        },
-        {
-          "end_ms": 61875,
-          "idx": 47,
-          "source": "edge-tts",
-          "start_ms": 61800,
-          "word": "to"
-        },
-        {
-          "end_ms": 62188,
-          "idx": 48,
-          "source": "edge-tts",
-          "start_ms": 61888,
-          "word": "strike"
-        },
-        {
-          "end_ms": 62262,
-          "idx": 49,
-          "source": "edge-tts",
-          "start_ms": 62200,
-          "word": "a"
-        },
-        {
-          "end_ms": 62888,
-          "idx": 50,
-          "source": "edge-tts",
-          "start_ms": 62275,
-          "word": "balance"
-        },
-        {
-          "end_ms": 63375,
-          "idx": 51,
-          "source": "edge-tts",
-          "start_ms": 63288,
-          "word": "If"
-        },
-        {
-          "end_ms": 63488,
-          "idx": 52,
-          "source": "edge-tts",
-          "start_ms": 63388,
-          "word": "you"
-        },
-        {
-          "end_ms": 63775,
-          "idx": 53,
-          "source": "edge-tts",
-          "start_ms": 63500,
-          "word": "can't"
-        },
-        {
-          "end_ms": 64075,
-          "idx": 54,
-          "source": "edge-tts",
-          "start_ms": 63788,
-          "word": "face"
-        },
-        {
-          "end_ms": 64375,
-          "idx": 55,
-          "source": "edge-tts",
-          "start_ms": 64088,
-          "word": "going"
-        },
-        {
-          "end_ms": 64800,
-          "idx": 56,
-          "source": "edge-tts",
-          "start_ms": 64388,
-          "word": "outside"
-        },
-        {
-          "end_ms": 64912,
-          "idx": 57,
-          "source": "edge-tts",
-          "start_ms": 64812,
-          "word": "in"
-        },
-        {
-          "end_ms": 65438,
-          "idx": 58,
-          "source": "edge-tts",
-          "start_ms": 64925,
-          "word": "miserable"
-        },
-        {
-          "end_ms": 65875,
-          "idx": 59,
-          "source": "edge-tts",
-          "start_ms": 65450,
+          "start_ms": 47338,
           "word": "weather"
         },
         {
-          "end_ms": 66500,
-          "idx": 60,
+          "end_ms": 48188,
+          "idx": 3,
           "source": "edge-tts",
-          "start_ms": 66225,
-          "word": "find"
+          "start_ms": 47688,
+          "word": "outside"
         },
         {
-          "end_ms": 66712,
-          "idx": 61,
+          "end_ms": 48338,
+          "idx": 4,
           "source": "edge-tts",
-          "start_ms": 66512,
-          "word": "more"
-        },
-        {
-          "end_ms": 67150,
-          "idx": 62,
-          "source": "edge-tts",
-          "start_ms": 66725,
-          "word": "appealing"
-        },
-        {
-          "end_ms": 67425,
-          "idx": 63,
-          "source": "edge-tts",
-          "start_ms": 67162,
-          "word": "ways"
-        },
-        {
-          "end_ms": 67538,
-          "idx": 64,
-          "source": "edge-tts",
-          "start_ms": 67438,
-          "word": "to"
-        },
-        {
-          "end_ms": 67775,
-          "idx": 65,
-          "source": "edge-tts",
-          "start_ms": 67550,
-          "word": "keep"
-        },
-        {
-          "end_ms": 68288,
-          "idx": 66,
-          "source": "edge-tts",
-          "start_ms": 67788,
-          "word": "moving"
-        },
-        {
-          "end_ms": 68912,
-          "idx": 67,
-          "source": "edge-tts",
-          "start_ms": 68688,
-          "word": "Try"
-        },
-        {
-          "end_ms": 69025,
-          "idx": 68,
-          "source": "edge-tts",
-          "start_ms": 68925,
-          "word": "an"
-        },
-        {
-          "end_ms": 69425,
-          "idx": 69,
-          "source": "edge-tts",
-          "start_ms": 69038,
-          "word": "online"
-        },
-        {
-          "end_ms": 70012,
-          "idx": 70,
-          "source": "edge-tts",
-          "start_ms": 69438,
-          "word": "exercise"
-        },
-        {
-          "end_ms": 70388,
-          "idx": 71,
-          "source": "edge-tts",
-          "start_ms": 70025,
-          "word": "class"
-        },
-        {
-          "end_ms": 70500,
-          "idx": 72,
-          "source": "edge-tts",
-          "start_ms": 70400,
-          "word": "if"
-        },
-        {
-          "end_ms": 70612,
-          "idx": 73,
-          "source": "edge-tts",
-          "start_ms": 70512,
-          "word": "you"
-        },
-        {
-          "end_ms": 70800,
-          "idx": 74,
-          "source": "edge-tts",
-          "start_ms": 70625,
-          "word": "have"
-        },
-        {
-          "end_ms": 71175,
-          "idx": 75,
-          "source": "edge-tts",
-          "start_ms": 70812,
-          "word": "indoor"
-        },
-        {
-          "end_ms": 71600,
-          "idx": 76,
-          "source": "edge-tts",
-          "start_ms": 71188,
-          "word": "space"
-        },
-        {
-          "end_ms": 71750,
-          "idx": 77,
-          "source": "edge-tts",
-          "start_ms": 71612,
-          "word": "or"
-        },
-        {
-          "end_ms": 72038,
-          "idx": 78,
-          "source": "edge-tts",
-          "start_ms": 71762,
-          "word": "walk"
-        },
-        {
-          "end_ms": 72175,
-          "idx": 79,
-          "source": "edge-tts",
-          "start_ms": 72050,
-          "word": "up"
-        },
-        {
-          "end_ms": 72275,
-          "idx": 80,
-          "source": "edge-tts",
-          "start_ms": 72188,
-          "word": "and"
-        },
-        {
-          "end_ms": 72512,
-          "idx": 81,
-          "source": "edge-tts",
-          "start_ms": 72288,
-          "word": "down"
-        },
-        {
-          "end_ms": 72600,
-          "idx": 82,
-          "source": "edge-tts",
-          "start_ms": 72525,
-          "word": "the"
-        },
-        {
-          "end_ms": 73038,
-          "idx": 83,
-          "source": "edge-tts",
-          "start_ms": 72612,
-          "word": "stairs"
-        },
-        {
-          "end_ms": 73212,
-          "idx": 84,
-          "source": "edge-tts",
-          "start_ms": 73050,
-          "word": "for"
-        },
-        {
-          "end_ms": 73275,
-          "idx": 85,
-          "source": "edge-tts",
-          "start_ms": 73225,
-          "word": "a"
-        },
-        {
-          "end_ms": 73550,
-          "idx": 86,
-          "source": "edge-tts",
-          "start_ms": 73288,
-          "word": "free"
-        },
-        {
-          "end_ms": 74062,
-          "idx": 87,
-          "source": "edge-tts",
-          "start_ms": 73562,
-          "word": "option"
-        },
-        {
-          "end_ms": 74525,
-          "idx": 88,
-          "source": "edge-tts",
-          "start_ms": 74450,
-          "word": "You"
-        },
-        {
-          "end_ms": 74738,
-          "idx": 89,
-          "source": "edge-tts",
-          "start_ms": 74538,
-          "word": "don't"
-        },
-        {
-          "end_ms": 74938,
-          "idx": 90,
-          "source": "edge-tts",
-          "start_ms": 74750,
-          "word": "even"
-        },
-        {
-          "end_ms": 75150,
-          "idx": 91,
-          "source": "edge-tts",
-          "start_ms": 74950,
-          "word": "have"
-        },
-        {
-          "end_ms": 75275,
-          "idx": 92,
-          "source": "edge-tts",
-          "start_ms": 75162,
-          "word": "to"
-        },
-        {
-          "end_ms": 75488,
-          "idx": 93,
-          "source": "edge-tts",
-          "start_ms": 75288,
-          "word": "do"
-        },
-        {
-          "end_ms": 75925,
-          "idx": 94,
-          "source": "edge-tts",
-          "start_ms": 75500,
-          "word": "anything"
-        },
-        {
-          "end_ms": 76788,
-          "idx": 95,
-          "source": "edge-tts",
-          "start_ms": 75938,
-          "word": "strenuous"
-        },
-        {
-          "end_ms": 77438,
-          "idx": 96,
-          "source": "edge-tts",
-          "start_ms": 77250,
-          "word": "'Zone"
-        },
-        {
-          "end_ms": 77875,
-          "idx": 97,
-          "source": "edge-tts",
-          "start_ms": 77512,
-          "word": "zero"
-        },
-        {
-          "end_ms": 78675,
-          "idx": 98,
-          "source": "edge-tts",
-          "start_ms": 77888,
-          "word": "exercise'"
-        },
-        {
-          "end_ms": 79162,
-          "idx": 99,
-          "source": "edge-tts",
-          "start_ms": 79025,
+          "start_ms": 48200,
           "word": "is"
         },
         {
-          "end_ms": 79288,
-          "idx": 100,
+          "end_ms": 49062,
+          "idx": 5,
           "source": "edge-tts",
-          "start_ms": 79175,
-          "word": "the"
+          "start_ms": 48350,
+          "word": "uninviting"
         },
         {
-          "end_ms": 79550,
-          "idx": 101,
+          "end_ms": 49500,
+          "idx": 6,
           "source": "edge-tts",
-          "start_ms": 79300,
-          "word": "low"
+          "start_ms": 49350,
+          "word": "it's"
         },
         {
-          "end_ms": 79900,
-          "idx": 102,
+          "end_ms": 49862,
+          "idx": 7,
           "source": "edge-tts",
-          "start_ms": 79562,
-          "word": "effort"
+          "start_ms": 49512,
+          "word": "very"
         },
         {
-          "end_ms": 80525,
-          "idx": 103,
+          "end_ms": 50138,
+          "idx": 8,
           "source": "edge-tts",
-          "start_ms": 79912,
-          "word": "exercise"
+          "start_ms": 49875,
+          "word": "easy"
         },
         {
-          "end_ms": 80862,
-          "idx": 104,
+          "end_ms": 50262,
+          "idx": 9,
           "source": "edge-tts",
-          "start_ms": 80538,
-          "word": "trend"
+          "start_ms": 50150,
+          "word": "to"
         },
         {
-          "end_ms": 81200,
-          "idx": 105,
+          "end_ms": 50550,
+          "idx": 10,
           "source": "edge-tts",
-          "start_ms": 80875,
-          "word": "gaining"
+          "start_ms": 50275,
+          "word": "skip"
         },
         {
-          "end_ms": 82100,
-          "idx": 106,
+          "end_ms": 50700,
+          "idx": 11,
           "source": "edge-tts",
-          "start_ms": 81212,
-          "word": "popularity"
+          "start_ms": 50562,
+          "word": "your"
         },
         {
-          "end_ms": 82600,
-          "idx": 107,
+          "end_ms": 51275,
+          "idx": 12,
           "source": "edge-tts",
-          "start_ms": 82500,
-          "word": "It"
+          "start_ms": 50712,
+          "word": "workouts"
         },
         {
-          "end_ms": 83075,
-          "idx": 108,
+          "end_ms": 51450,
+          "idx": 13,
           "source": "edge-tts",
-          "start_ms": 82612,
-          "word": "includes"
-        },
-        {
-          "end_ms": 83312,
-          "idx": 109,
-          "source": "edge-tts",
-          "start_ms": 83088,
-          "word": "light"
-        },
-        {
-          "end_ms": 83900,
-          "idx": 110,
-          "source": "edge-tts",
-          "start_ms": 83325,
-          "word": "housework"
-        },
-        {
-          "end_ms": 84762,
-          "idx": 111,
-          "source": "edge-tts",
-          "start_ms": 84225,
-          "word": "stretches"
-        },
-        {
-          "end_ms": 84900,
-          "idx": 112,
-          "source": "edge-tts",
-          "start_ms": 84775,
+          "start_ms": 51288,
           "word": "and"
         },
         {
-          "end_ms": 84975,
-          "idx": 113,
+          "end_ms": 51862,
+          "idx": 14,
           "source": "edge-tts",
-          "start_ms": 84912,
+          "start_ms": 51462,
+          "word": "instead"
+        },
+        {
+          "end_ms": 52238,
+          "idx": 15,
+          "source": "edge-tts",
+          "start_ms": 51875,
+          "word": "hunker"
+        },
+        {
+          "end_ms": 52638,
+          "idx": 16,
+          "source": "edge-tts",
+          "start_ms": 52250,
+          "word": "down"
+        },
+        {
+          "end_ms": 53338,
+          "idx": 17,
+          "source": "edge-tts",
+          "start_ms": 52950,
+          "word": "choosing"
+        },
+        {
+          "end_ms": 53862,
+          "idx": 18,
+          "source": "edge-tts",
+          "start_ms": 53350,
+          "word": "blankets"
+        },
+        {
+          "end_ms": 54000,
+          "idx": 19,
+          "source": "edge-tts",
+          "start_ms": 53875,
+          "word": "and"
+        },
+        {
+          "end_ms": 54612,
+          "idx": 20,
+          "source": "edge-tts",
+          "start_ms": 54012,
+          "word": "pyjamas"
+        },
+        {
+          "end_ms": 54838,
+          "idx": 21,
+          "source": "edge-tts",
+          "start_ms": 54625,
+          "word": "over"
+        },
+        {
+          "end_ms": 55125,
+          "idx": 22,
+          "source": "edge-tts",
+          "start_ms": 54850,
+          "word": "running"
+        },
+        {
+          "end_ms": 55750,
+          "idx": 23,
+          "source": "edge-tts",
+          "start_ms": 55138,
+          "word": "trainers"
+        },
+        {
+          "end_ms": 57125,
+          "idx": 24,
+          "source": "edge-tts",
+          "start_ms": 56200,
+          "word": "understandable"
+        },
+        {
+          "end_ms": 57712,
+          "idx": 25,
+          "source": "edge-tts",
+          "start_ms": 57538,
+          "word": "While"
+        },
+        {
+          "end_ms": 58138,
+          "idx": 26,
+          "source": "edge-tts",
+          "start_ms": 57725,
+          "word": "staying"
+        },
+        {
+          "end_ms": 58438,
+          "idx": 27,
+          "source": "edge-tts",
+          "start_ms": 58150,
+          "word": "warm"
+        },
+        {
+          "end_ms": 58575,
+          "idx": 28,
+          "source": "edge-tts",
+          "start_ms": 58450,
+          "word": "and"
+        },
+        {
+          "end_ms": 58975,
+          "idx": 29,
+          "source": "edge-tts",
+          "start_ms": 58588,
+          "word": "cosy"
+        },
+        {
+          "end_ms": 59488,
+          "idx": 30,
+          "source": "edge-tts",
+          "start_ms": 58988,
+          "word": "inside"
+        },
+        {
+          "end_ms": 59638,
+          "idx": 31,
+          "source": "edge-tts",
+          "start_ms": 59500,
+          "word": "is"
+        },
+        {
+          "end_ms": 59875,
+          "idx": 32,
+          "source": "edge-tts",
+          "start_ms": 59650,
+          "word": "one"
+        },
+        {
+          "end_ms": 60012,
+          "idx": 33,
+          "source": "edge-tts",
+          "start_ms": 59888,
+          "word": "way"
+        },
+        {
+          "end_ms": 60138,
+          "idx": 34,
+          "source": "edge-tts",
+          "start_ms": 60025,
+          "word": "to"
+        },
+        {
+          "end_ms": 60438,
+          "idx": 35,
+          "source": "edge-tts",
+          "start_ms": 60150,
+          "word": "feel"
+        },
+        {
+          "end_ms": 60725,
+          "idx": 36,
+          "source": "edge-tts",
+          "start_ms": 60450,
+          "word": "good"
+        },
+        {
+          "end_ms": 61650,
+          "idx": 37,
+          "source": "edge-tts",
+          "start_ms": 61250,
+          "word": "movement"
+        },
+        {
+          "end_ms": 61788,
+          "idx": 38,
+          "source": "edge-tts",
+          "start_ms": 61662,
+          "word": "is"
+        },
+        {
+          "end_ms": 62125,
+          "idx": 39,
+          "source": "edge-tts",
+          "start_ms": 61800,
+          "word": "also"
+        },
+        {
+          "end_ms": 62238,
+          "idx": 40,
+          "source": "edge-tts",
+          "start_ms": 62138,
           "word": "a"
         },
         {
-          "end_ms": 85362,
-          "idx": 114,
+          "end_ms": 62712,
+          "idx": 41,
           "source": "edge-tts",
-          "start_ms": 84988,
-          "word": "gentle"
+          "start_ms": 62250,
+          "word": "well-known"
         },
         {
-          "end_ms": 85850,
-          "idx": 115,
+          "end_ms": 62962,
+          "idx": 42,
           "source": "edge-tts",
-          "start_ms": 85375,
-          "word": "stroll"
+          "start_ms": 62725,
+          "word": "mood"
         },
         {
-          "end_ms": 86600,
-          "idx": 116,
+          "end_ms": 63388,
+          "idx": 43,
           "source": "edge-tts",
-          "start_ms": 86400,
-          "word": "all"
+          "start_ms": 62975,
+          "word": "boost"
         },
         {
-          "end_ms": 87062,
-          "idx": 117,
+          "end_ms": 63800,
+          "idx": 44,
           "source": "edge-tts",
-          "start_ms": 86612,
-          "word": "options"
+          "start_ms": 63650,
+          "word": "so"
         },
         {
-          "end_ms": 87212,
-          "idx": 118,
+          "end_ms": 63938,
+          "idx": 45,
           "source": "edge-tts",
-          "start_ms": 87075,
+          "start_ms": 63812,
+          "word": "it's"
+        },
+        {
+          "end_ms": 64412,
+          "idx": 46,
+          "source": "edge-tts",
+          "start_ms": 63950,
+          "word": "important"
+        },
+        {
+          "end_ms": 64512,
+          "idx": 47,
+          "source": "edge-tts",
+          "start_ms": 64425,
+          "word": "to"
+        },
+        {
+          "end_ms": 64850,
+          "idx": 48,
+          "source": "edge-tts",
+          "start_ms": 64525,
+          "word": "strike"
+        },
+        {
+          "end_ms": 64912,
+          "idx": 49,
+          "source": "edge-tts",
+          "start_ms": 64862,
+          "word": "a"
+        },
+        {
+          "end_ms": 65588,
+          "idx": 50,
+          "source": "edge-tts",
+          "start_ms": 64925,
+          "word": "balance"
+        },
+        {
+          "end_ms": 66112,
+          "idx": 51,
+          "source": "edge-tts",
+          "start_ms": 66000,
+          "word": "If"
+        },
+        {
+          "end_ms": 66238,
+          "idx": 52,
+          "source": "edge-tts",
+          "start_ms": 66125,
+          "word": "you"
+        },
+        {
+          "end_ms": 66538,
+          "idx": 53,
+          "source": "edge-tts",
+          "start_ms": 66250,
+          "word": "can't"
+        },
+        {
+          "end_ms": 66838,
+          "idx": 54,
+          "source": "edge-tts",
+          "start_ms": 66550,
+          "word": "face"
+        },
+        {
+          "end_ms": 67150,
+          "idx": 55,
+          "source": "edge-tts",
+          "start_ms": 66850,
+          "word": "going"
+        },
+        {
+          "end_ms": 67650,
+          "idx": 56,
+          "source": "edge-tts",
+          "start_ms": 67162,
+          "word": "outside"
+        },
+        {
+          "end_ms": 67775,
+          "idx": 57,
+          "source": "edge-tts",
+          "start_ms": 67662,
+          "word": "in"
+        },
+        {
+          "end_ms": 68288,
+          "idx": 58,
+          "source": "edge-tts",
+          "start_ms": 67788,
+          "word": "miserable"
+        },
+        {
+          "end_ms": 68688,
+          "idx": 59,
+          "source": "edge-tts",
+          "start_ms": 68300,
+          "word": "weather"
+        },
+        {
+          "end_ms": 69262,
+          "idx": 60,
+          "source": "edge-tts",
+          "start_ms": 69000,
+          "word": "find"
+        },
+        {
+          "end_ms": 69450,
+          "idx": 61,
+          "source": "edge-tts",
+          "start_ms": 69275,
+          "word": "more"
+        },
+        {
+          "end_ms": 69888,
+          "idx": 62,
+          "source": "edge-tts",
+          "start_ms": 69462,
+          "word": "appealing"
+        },
+        {
+          "end_ms": 70162,
+          "idx": 63,
+          "source": "edge-tts",
+          "start_ms": 69900,
+          "word": "ways"
+        },
+        {
+          "end_ms": 70288,
+          "idx": 64,
+          "source": "edge-tts",
+          "start_ms": 70175,
+          "word": "to"
+        },
+        {
+          "end_ms": 70525,
+          "idx": 65,
+          "source": "edge-tts",
+          "start_ms": 70300,
+          "word": "keep"
+        },
+        {
+          "end_ms": 71012,
+          "idx": 66,
+          "source": "edge-tts",
+          "start_ms": 70538,
+          "word": "moving"
+        },
+        {
+          "end_ms": 71625,
+          "idx": 67,
+          "source": "edge-tts",
+          "start_ms": 71412,
+          "word": "Try"
+        },
+        {
+          "end_ms": 71750,
+          "idx": 68,
+          "source": "edge-tts",
+          "start_ms": 71638,
+          "word": "an"
+        },
+        {
+          "end_ms": 72175,
+          "idx": 69,
+          "source": "edge-tts",
+          "start_ms": 71762,
+          "word": "online"
+        },
+        {
+          "end_ms": 72812,
+          "idx": 70,
+          "source": "edge-tts",
+          "start_ms": 72188,
+          "word": "exercise"
+        },
+        {
+          "end_ms": 73225,
+          "idx": 71,
+          "source": "edge-tts",
+          "start_ms": 72825,
+          "word": "class"
+        },
+        {
+          "end_ms": 73350,
+          "idx": 72,
+          "source": "edge-tts",
+          "start_ms": 73238,
+          "word": "if"
+        },
+        {
+          "end_ms": 73450,
+          "idx": 73,
+          "source": "edge-tts",
+          "start_ms": 73362,
+          "word": "you"
+        },
+        {
+          "end_ms": 73638,
+          "idx": 74,
+          "source": "edge-tts",
+          "start_ms": 73462,
+          "word": "have"
+        },
+        {
+          "end_ms": 74025,
+          "idx": 75,
+          "source": "edge-tts",
+          "start_ms": 73650,
+          "word": "indoor"
+        },
+        {
+          "end_ms": 74500,
+          "idx": 76,
+          "source": "edge-tts",
+          "start_ms": 74038,
+          "word": "space"
+        },
+        {
+          "end_ms": 74700,
+          "idx": 77,
+          "source": "edge-tts",
+          "start_ms": 74575,
+          "word": "or"
+        },
+        {
+          "end_ms": 74988,
+          "idx": 78,
+          "source": "edge-tts",
+          "start_ms": 74712,
+          "word": "walk"
+        },
+        {
+          "end_ms": 75125,
+          "idx": 79,
+          "source": "edge-tts",
+          "start_ms": 75000,
+          "word": "up"
+        },
+        {
+          "end_ms": 75225,
+          "idx": 80,
+          "source": "edge-tts",
+          "start_ms": 75138,
+          "word": "and"
+        },
+        {
+          "end_ms": 75438,
+          "idx": 81,
+          "source": "edge-tts",
+          "start_ms": 75238,
+          "word": "down"
+        },
+        {
+          "end_ms": 75550,
+          "idx": 82,
+          "source": "edge-tts",
+          "start_ms": 75450,
+          "word": "the"
+        },
+        {
+          "end_ms": 76025,
+          "idx": 83,
+          "source": "edge-tts",
+          "start_ms": 75562,
+          "word": "stairs"
+        },
+        {
+          "end_ms": 76188,
+          "idx": 84,
+          "source": "edge-tts",
+          "start_ms": 76038,
           "word": "for"
         },
         {
-          "end_ms": 87762,
-          "idx": 119,
+          "end_ms": 76250,
+          "idx": 85,
+          "source": "edge-tts",
+          "start_ms": 76200,
+          "word": "a"
+        },
+        {
+          "end_ms": 76525,
+          "idx": 86,
+          "source": "edge-tts",
+          "start_ms": 76262,
+          "word": "free"
+        },
+        {
+          "end_ms": 77038,
+          "idx": 87,
+          "source": "edge-tts",
+          "start_ms": 76538,
+          "word": "option"
+        },
+        {
+          "end_ms": 77512,
+          "idx": 88,
+          "source": "edge-tts",
+          "start_ms": 77438,
+          "word": "You"
+        },
+        {
+          "end_ms": 77750,
+          "idx": 89,
+          "source": "edge-tts",
+          "start_ms": 77525,
+          "word": "don't"
+        },
+        {
+          "end_ms": 77962,
+          "idx": 90,
+          "source": "edge-tts",
+          "start_ms": 77762,
+          "word": "even"
+        },
+        {
+          "end_ms": 78212,
+          "idx": 91,
+          "source": "edge-tts",
+          "start_ms": 77975,
+          "word": "have"
+        },
+        {
+          "end_ms": 78325,
+          "idx": 92,
+          "source": "edge-tts",
+          "start_ms": 78225,
+          "word": "to"
+        },
+        {
+          "end_ms": 78588,
+          "idx": 93,
+          "source": "edge-tts",
+          "start_ms": 78338,
+          "word": "do"
+        },
+        {
+          "end_ms": 79075,
+          "idx": 94,
+          "source": "edge-tts",
+          "start_ms": 78600,
+          "word": "anything"
+        },
+        {
+          "end_ms": 79925,
+          "idx": 95,
+          "source": "edge-tts",
+          "start_ms": 79088,
+          "word": "strenuous"
+        },
+        {
+          "end_ms": 80575,
+          "idx": 96,
+          "source": "edge-tts",
+          "start_ms": 80425,
+          "word": "'Zone"
+        },
+        {
+          "end_ms": 81038,
+          "idx": 97,
+          "source": "edge-tts",
+          "start_ms": 80662,
+          "word": "zero"
+        },
+        {
+          "end_ms": 81800,
+          "idx": 98,
+          "source": "edge-tts",
+          "start_ms": 81050,
+          "word": "exercise'"
+        },
+        {
+          "end_ms": 82150,
+          "idx": 99,
+          "source": "edge-tts",
+          "start_ms": 82025,
+          "word": "is"
+        },
+        {
+          "end_ms": 82300,
+          "idx": 100,
+          "source": "edge-tts",
+          "start_ms": 82162,
+          "word": "the"
+        },
+        {
+          "end_ms": 82588,
+          "idx": 101,
+          "source": "edge-tts",
+          "start_ms": 82312,
+          "word": "low"
+        },
+        {
+          "end_ms": 82938,
+          "idx": 102,
+          "source": "edge-tts",
+          "start_ms": 82600,
+          "word": "effort"
+        },
+        {
+          "end_ms": 83588,
+          "idx": 103,
+          "source": "edge-tts",
+          "start_ms": 82950,
+          "word": "exercise"
+        },
+        {
+          "end_ms": 83938,
+          "idx": 104,
+          "source": "edge-tts",
+          "start_ms": 83600,
+          "word": "trend"
+        },
+        {
+          "end_ms": 84262,
+          "idx": 105,
+          "source": "edge-tts",
+          "start_ms": 83950,
+          "word": "gaining"
+        },
+        {
+          "end_ms": 85175,
+          "idx": 106,
+          "source": "edge-tts",
+          "start_ms": 84275,
+          "word": "popularity"
+        },
+        {
+          "end_ms": 85688,
+          "idx": 107,
+          "source": "edge-tts",
+          "start_ms": 85588,
+          "word": "It"
+        },
+        {
+          "end_ms": 86162,
+          "idx": 108,
+          "source": "edge-tts",
+          "start_ms": 85700,
+          "word": "includes"
+        },
+        {
+          "end_ms": 86400,
+          "idx": 109,
+          "source": "edge-tts",
+          "start_ms": 86175,
+          "word": "light"
+        },
+        {
+          "end_ms": 87025,
+          "idx": 110,
+          "source": "edge-tts",
+          "start_ms": 86412,
+          "word": "housework"
+        },
+        {
+          "end_ms": 87812,
+          "idx": 111,
           "source": "edge-tts",
           "start_ms": 87225,
+          "word": "stretches"
+        },
+        {
+          "end_ms": 87962,
+          "idx": 112,
+          "source": "edge-tts",
+          "start_ms": 87825,
+          "word": "and"
+        },
+        {
+          "end_ms": 88038,
+          "idx": 113,
+          "source": "edge-tts",
+          "start_ms": 87975,
+          "word": "a"
+        },
+        {
+          "end_ms": 88425,
+          "idx": 114,
+          "source": "edge-tts",
+          "start_ms": 88050,
+          "word": "gentle"
+        },
+        {
+          "end_ms": 88888,
+          "idx": 115,
+          "source": "edge-tts",
+          "start_ms": 88438,
+          "word": "stroll"
+        },
+        {
+          "end_ms": 89712,
+          "idx": 116,
+          "source": "edge-tts",
+          "start_ms": 89512,
+          "word": "all"
+        },
+        {
+          "end_ms": 90188,
+          "idx": 117,
+          "source": "edge-tts",
+          "start_ms": 89725,
+          "word": "options"
+        },
+        {
+          "end_ms": 90338,
+          "idx": 118,
+          "source": "edge-tts",
+          "start_ms": 90200,
+          "word": "for"
+        },
+        {
+          "end_ms": 90912,
+          "idx": 119,
+          "source": "edge-tts",
+          "start_ms": 90350,
           "word": "maintaining"
         },
         {
-          "end_ms": 88412,
+          "end_ms": 91600,
           "idx": 120,
           "source": "edge-tts",
-          "start_ms": 87775,
+          "start_ms": 90925,
           "word": "wellbeing"
         }
       ],
@@ -4446,7 +4446,7 @@
     {
       "difficult": 0,
       "en": "It's common to feel less connected to people during winter, especially if you're going out less. Keeping in touch with your favourite people can sometimes provide the pick-me-up you need on a dark, wintry day, and technology allows us to do this without leaving the house. Texting, voice or video calling are all options at your fingertips, as well as arranging a short walk and catchup, preferably in nature if it's accessible to you.",
-      "end_ms": 112575,
+      "end_ms": 116675,
       "id": 38,
       "idx": 3,
       "last_attempt": null,
@@ -5067,7 +5067,7 @@
           },
           "difficult": false,
           "en": "It's common to feel less connected to people during winter, especially if you're going out less. Keeping in touch with your favourite people can sometimes provide the pick-me-up you need on a dark, wintry day, and technology allows us to do this without leaving the house. Texting, voice or video calling are all options at your fingertips, as well as arranging a short walk and catchup, preferably in nature if it's accessible to you.",
-          "end_ms": 112575,
+          "end_ms": 116675,
           "expected_words": [
             "fingertips",
             "preferably",
@@ -5075,532 +5075,532 @@
           ],
           "idx": 0,
           "last_attempt": null,
-          "start_ms": 88812,
+          "start_ms": 92012,
           "timing_source": "manual",
           "uid": "ln-111",
           "zh": "在冬天，人们感到与他人联系减少是很常见的，尤其是如果你外出更少。与你最喜欢的人保持联系，有时能在黑暗的冬日给你所需的提神。科技让我们足不出户就能做到这一点。发短信、语音或视频通话都是触手可及的选择，也可以安排一次短途散步和聚会，如果方便的话，最好在大自然中。"
         }
       ],
       "note": "",
-      "start_ms": 88812,
+      "start_ms": 92012,
       "timing_note": "待校正",
       "words": [
         {
-          "end_ms": 88962,
+          "end_ms": 92162,
           "idx": 0,
           "source": "edge-tts",
-          "start_ms": 88812,
+          "start_ms": 92012,
           "word": "It's"
         },
         {
-          "end_ms": 89288,
+          "end_ms": 92538,
           "idx": 1,
           "source": "edge-tts",
-          "start_ms": 88975,
+          "start_ms": 92175,
           "word": "common"
         },
         {
-          "end_ms": 89412,
+          "end_ms": 92650,
           "idx": 2,
           "source": "edge-tts",
-          "start_ms": 89300,
+          "start_ms": 92550,
           "word": "to"
         },
         {
-          "end_ms": 89662,
+          "end_ms": 92900,
           "idx": 3,
           "source": "edge-tts",
-          "start_ms": 89425,
+          "start_ms": 92662,
           "word": "feel"
         },
         {
-          "end_ms": 89912,
+          "end_ms": 93125,
           "idx": 4,
           "source": "edge-tts",
-          "start_ms": 89675,
+          "start_ms": 92912,
           "word": "less"
         },
         {
-          "end_ms": 90350,
+          "end_ms": 93638,
           "idx": 5,
           "source": "edge-tts",
-          "start_ms": 89925,
+          "start_ms": 93138,
           "word": "connected"
         },
         {
-          "end_ms": 90462,
+          "end_ms": 93750,
           "idx": 6,
           "source": "edge-tts",
-          "start_ms": 90362,
+          "start_ms": 93650,
           "word": "to"
         },
         {
-          "end_ms": 90812,
+          "end_ms": 94112,
           "idx": 7,
           "source": "edge-tts",
-          "start_ms": 90475,
+          "start_ms": 93762,
           "word": "people"
         },
         {
-          "end_ms": 91100,
+          "end_ms": 94400,
           "idx": 8,
           "source": "edge-tts",
-          "start_ms": 90825,
+          "start_ms": 94125,
           "word": "during"
         },
         {
-          "end_ms": 91512,
+          "end_ms": 94838,
           "idx": 9,
           "source": "edge-tts",
-          "start_ms": 91112,
+          "start_ms": 94412,
           "word": "winter"
         },
         {
-          "end_ms": 92625,
+          "end_ms": 95775,
           "idx": 10,
           "source": "edge-tts",
-          "start_ms": 92088,
+          "start_ms": 95212,
           "word": "especially"
         },
         {
-          "end_ms": 92750,
+          "end_ms": 95900,
           "idx": 11,
           "source": "edge-tts",
-          "start_ms": 92638,
+          "start_ms": 95788,
           "word": "if"
         },
         {
-          "end_ms": 92888,
+          "end_ms": 96025,
           "idx": 12,
           "source": "edge-tts",
-          "start_ms": 92762,
+          "start_ms": 95912,
           "word": "you're"
         },
         {
-          "end_ms": 93188,
+          "end_ms": 96325,
           "idx": 13,
           "source": "edge-tts",
-          "start_ms": 92900,
+          "start_ms": 96038,
           "word": "going"
         },
         {
-          "end_ms": 93375,
+          "end_ms": 96500,
           "idx": 14,
           "source": "edge-tts",
-          "start_ms": 93200,
+          "start_ms": 96338,
           "word": "out"
         },
         {
-          "end_ms": 93912,
+          "end_ms": 97012,
           "idx": 15,
           "source": "edge-tts",
-          "start_ms": 93388,
+          "start_ms": 96512,
           "word": "less"
         },
         {
-          "end_ms": 94625,
+          "end_ms": 97750,
           "idx": 16,
           "source": "edge-tts",
-          "start_ms": 94312,
+          "start_ms": 97425,
           "word": "Keeping"
         },
         {
-          "end_ms": 94750,
+          "end_ms": 97888,
           "idx": 17,
           "source": "edge-tts",
-          "start_ms": 94638,
+          "start_ms": 97762,
           "word": "in"
         },
         {
-          "end_ms": 95062,
+          "end_ms": 98175,
           "idx": 18,
           "source": "edge-tts",
-          "start_ms": 94762,
+          "start_ms": 97900,
           "word": "touch"
         },
         {
-          "end_ms": 95212,
+          "end_ms": 98338,
           "idx": 19,
           "source": "edge-tts",
-          "start_ms": 95075,
+          "start_ms": 98188,
           "word": "with"
         },
         {
-          "end_ms": 95338,
+          "end_ms": 98475,
           "idx": 20,
           "source": "edge-tts",
-          "start_ms": 95225,
+          "start_ms": 98350,
           "word": "your"
         },
         {
-          "end_ms": 95750,
+          "end_ms": 98925,
           "idx": 21,
           "source": "edge-tts",
-          "start_ms": 95350,
+          "start_ms": 98488,
           "word": "favourite"
         },
         {
-          "end_ms": 96125,
+          "end_ms": 99338,
           "idx": 22,
           "source": "edge-tts",
-          "start_ms": 95762,
+          "start_ms": 98938,
           "word": "people"
         },
         {
-          "end_ms": 96300,
+          "end_ms": 99525,
           "idx": 23,
           "source": "edge-tts",
-          "start_ms": 96138,
+          "start_ms": 99350,
           "word": "can"
         },
         {
-          "end_ms": 96850,
+          "end_ms": 100100,
           "idx": 24,
           "source": "edge-tts",
-          "start_ms": 96312,
+          "start_ms": 99538,
           "word": "sometimes"
         },
         {
-          "end_ms": 97238,
+          "end_ms": 100475,
           "idx": 25,
           "source": "edge-tts",
-          "start_ms": 96862,
+          "start_ms": 100112,
           "word": "provide"
         },
         {
-          "end_ms": 97338,
+          "end_ms": 100575,
           "idx": 26,
           "source": "edge-tts",
-          "start_ms": 97250,
+          "start_ms": 100488,
           "word": "the"
         },
         {
-          "end_ms": 97900,
+          "end_ms": 101138,
           "idx": 27,
           "source": "edge-tts",
-          "start_ms": 97350,
+          "start_ms": 100588,
           "word": "pick-me-up"
         },
         {
-          "end_ms": 98038,
+          "end_ms": 101262,
           "idx": 28,
           "source": "edge-tts",
-          "start_ms": 97912,
+          "start_ms": 101150,
           "word": "you"
         },
         {
-          "end_ms": 98250,
+          "end_ms": 101500,
           "idx": 29,
           "source": "edge-tts",
-          "start_ms": 98050,
+          "start_ms": 101275,
           "word": "need"
         },
         {
-          "end_ms": 98375,
+          "end_ms": 101625,
           "idx": 30,
           "source": "edge-tts",
-          "start_ms": 98262,
+          "start_ms": 101512,
           "word": "on"
         },
         {
-          "end_ms": 98462,
+          "end_ms": 101712,
           "idx": 31,
           "source": "edge-tts",
-          "start_ms": 98388,
+          "start_ms": 101638,
           "word": "a"
         },
         {
-          "end_ms": 98850,
+          "end_ms": 102088,
           "idx": 32,
           "source": "edge-tts",
-          "start_ms": 98475,
+          "start_ms": 101725,
           "word": "dark"
         },
         {
-          "end_ms": 99275,
+          "end_ms": 102788,
           "idx": 33,
           "source": "edge-tts",
-          "start_ms": 98875,
+          "start_ms": 102375,
           "word": "wintry"
         },
         {
-          "end_ms": 99625,
+          "end_ms": 103138,
           "idx": 34,
           "source": "edge-tts",
-          "start_ms": 99288,
+          "start_ms": 102800,
           "word": "day"
         },
         {
-          "end_ms": 100075,
+          "end_ms": 103725,
           "idx": 35,
           "source": "edge-tts",
-          "start_ms": 99938,
+          "start_ms": 103600,
           "word": "and"
         },
         {
-          "end_ms": 100762,
+          "end_ms": 104488,
           "idx": 36,
           "source": "edge-tts",
-          "start_ms": 100088,
+          "start_ms": 103738,
           "word": "technology"
         },
         {
-          "end_ms": 101150,
+          "end_ms": 104900,
           "idx": 37,
           "source": "edge-tts",
-          "start_ms": 100775,
+          "start_ms": 104500,
           "word": "allows"
         },
         {
-          "end_ms": 101288,
+          "end_ms": 105025,
           "idx": 38,
           "source": "edge-tts",
-          "start_ms": 101162,
+          "start_ms": 104912,
           "word": "us"
         },
         {
-          "end_ms": 101412,
+          "end_ms": 105150,
           "idx": 39,
           "source": "edge-tts",
-          "start_ms": 101300,
+          "start_ms": 105038,
           "word": "to"
         },
         {
-          "end_ms": 101625,
+          "end_ms": 105388,
           "idx": 40,
           "source": "edge-tts",
-          "start_ms": 101425,
+          "start_ms": 105162,
           "word": "do"
         },
         {
-          "end_ms": 101875,
+          "end_ms": 105675,
           "idx": 41,
           "source": "edge-tts",
-          "start_ms": 101638,
+          "start_ms": 105400,
           "word": "this"
         },
         {
-          "end_ms": 102225,
+          "end_ms": 106038,
           "idx": 42,
           "source": "edge-tts",
-          "start_ms": 101888,
+          "start_ms": 105688,
           "word": "without"
         },
         {
-          "end_ms": 102538,
+          "end_ms": 106350,
           "idx": 43,
           "source": "edge-tts",
-          "start_ms": 102238,
+          "start_ms": 106050,
           "word": "leaving"
         },
         {
-          "end_ms": 102638,
+          "end_ms": 106438,
           "idx": 44,
           "source": "edge-tts",
-          "start_ms": 102550,
+          "start_ms": 106362,
           "word": "the"
         },
         {
-          "end_ms": 103212,
+          "end_ms": 107012,
           "idx": 45,
           "source": "edge-tts",
-          "start_ms": 102650,
+          "start_ms": 106450,
           "word": "house"
         },
         {
-          "end_ms": 104062,
+          "end_ms": 107975,
           "idx": 46,
           "source": "edge-tts",
-          "start_ms": 103612,
+          "start_ms": 107425,
           "word": "Texting"
         },
         {
-          "end_ms": 104412,
+          "end_ms": 108338,
           "idx": 47,
           "source": "edge-tts",
-          "start_ms": 104088,
+          "start_ms": 108012,
           "word": "voice"
         },
         {
-          "end_ms": 104525,
+          "end_ms": 108475,
           "idx": 48,
           "source": "edge-tts",
-          "start_ms": 104425,
+          "start_ms": 108350,
           "word": "or"
         },
         {
-          "end_ms": 104888,
+          "end_ms": 108838,
           "idx": 49,
           "source": "edge-tts",
-          "start_ms": 104538,
+          "start_ms": 108488,
           "word": "video"
         },
         {
-          "end_ms": 105312,
+          "end_ms": 109250,
           "idx": 50,
           "source": "edge-tts",
-          "start_ms": 104900,
+          "start_ms": 108850,
           "word": "calling"
         },
         {
-          "end_ms": 105488,
+          "end_ms": 109412,
           "idx": 51,
           "source": "edge-tts",
-          "start_ms": 105325,
+          "start_ms": 109262,
           "word": "are"
         },
         {
-          "end_ms": 105688,
+          "end_ms": 109625,
           "idx": 52,
           "source": "edge-tts",
-          "start_ms": 105500,
+          "start_ms": 109425,
           "word": "all"
         },
         {
-          "end_ms": 106125,
+          "end_ms": 110112,
           "idx": 53,
           "source": "edge-tts",
-          "start_ms": 105700,
+          "start_ms": 109638,
           "word": "options"
         },
         {
-          "end_ms": 106262,
+          "end_ms": 110212,
           "idx": 54,
           "source": "edge-tts",
-          "start_ms": 106138,
+          "start_ms": 110125,
           "word": "at"
         },
         {
-          "end_ms": 106375,
+          "end_ms": 110338,
           "idx": 55,
           "source": "edge-tts",
-          "start_ms": 106275,
+          "start_ms": 110225,
           "word": "your"
         },
         {
-          "end_ms": 107088,
+          "end_ms": 111088,
           "idx": 56,
           "source": "edge-tts",
-          "start_ms": 106388,
+          "start_ms": 110350,
           "word": "fingertips"
         },
         {
-          "end_ms": 107688,
+          "end_ms": 111662,
           "idx": 57,
           "source": "edge-tts",
-          "start_ms": 107538,
+          "start_ms": 111525,
           "word": "as"
         },
         {
-          "end_ms": 107900,
+          "end_ms": 111875,
           "idx": 58,
           "source": "edge-tts",
-          "start_ms": 107700,
+          "start_ms": 111675,
           "word": "well"
         },
         {
-          "end_ms": 108025,
+          "end_ms": 111988,
           "idx": 59,
           "source": "edge-tts",
-          "start_ms": 107912,
+          "start_ms": 111888,
           "word": "as"
         },
         {
-          "end_ms": 108475,
+          "end_ms": 112450,
           "idx": 60,
           "source": "edge-tts",
-          "start_ms": 108038,
+          "start_ms": 112000,
           "word": "arranging"
         },
         {
-          "end_ms": 108525,
+          "end_ms": 112512,
           "idx": 61,
           "source": "edge-tts",
-          "start_ms": 108488,
+          "start_ms": 112462,
           "word": "a"
         },
         {
-          "end_ms": 108838,
+          "end_ms": 112850,
           "idx": 62,
           "source": "edge-tts",
-          "start_ms": 108538,
+          "start_ms": 112525,
           "word": "short"
         },
         {
-          "end_ms": 109125,
+          "end_ms": 113162,
           "idx": 63,
           "source": "edge-tts",
-          "start_ms": 108850,
+          "start_ms": 112862,
           "word": "walk"
         },
         {
-          "end_ms": 109225,
+          "end_ms": 113288,
           "idx": 64,
           "source": "edge-tts",
-          "start_ms": 109138,
+          "start_ms": 113175,
           "word": "and"
         },
         {
-          "end_ms": 109775,
+          "end_ms": 113850,
           "idx": 65,
           "source": "edge-tts",
-          "start_ms": 109238,
+          "start_ms": 113300,
           "word": "catchup"
         },
         {
-          "end_ms": 110725,
+          "end_ms": 114738,
           "idx": 66,
           "source": "edge-tts",
-          "start_ms": 110200,
+          "start_ms": 114150,
           "word": "preferably"
         },
         {
-          "end_ms": 110838,
+          "end_ms": 114862,
           "idx": 67,
           "source": "edge-tts",
-          "start_ms": 110738,
+          "start_ms": 114750,
           "word": "in"
         },
         {
-          "end_ms": 111238,
+          "end_ms": 115338,
           "idx": 68,
           "source": "edge-tts",
-          "start_ms": 110850,
+          "start_ms": 114875,
           "word": "nature"
         },
         {
-          "end_ms": 111388,
+          "end_ms": 115475,
           "idx": 69,
           "source": "edge-tts",
-          "start_ms": 111250,
+          "start_ms": 115350,
           "word": "if"
         },
         {
-          "end_ms": 111538,
+          "end_ms": 115638,
           "idx": 70,
           "source": "edge-tts",
-          "start_ms": 111400,
+          "start_ms": 115488,
           "word": "it's"
         },
         {
-          "end_ms": 112100,
+          "end_ms": 116250,
           "idx": 71,
           "source": "edge-tts",
-          "start_ms": 111550,
+          "start_ms": 115650,
           "word": "accessible"
         },
         {
-          "end_ms": 112250,
+          "end_ms": 116400,
           "idx": 72,
           "source": "edge-tts",
-          "start_ms": 112112,
+          "start_ms": 116262,
           "word": "to"
         },
         {
-          "end_ms": 112575,
+          "end_ms": 116675,
           "idx": 73,
           "source": "edge-tts",
-          "start_ms": 112262,
+          "start_ms": 116412,
           "word": "you"
         }
       ],
@@ -5609,7 +5609,7 @@
     {
       "difficult": 0,
       "en": "Catching the limited daylight, simple movement and keeping in contact with loved ones – these are all recommended by the UK's National Health Service. Clearly, maintaining your wellbeing in the winter doesn't have to be expensive. As the old saying goes, 'the best things in life are free!'",
-      "end_ms": 130088,
+      "end_ms": 133800,
       "id": 39,
       "idx": 4,
       "last_attempt": null,
@@ -5998,7 +5998,7 @@
           },
           "difficult": false,
           "en": "Catching the limited daylight, simple movement and keeping in contact with loved ones – these are all recommended by the UK's National Health Service. Clearly, maintaining your wellbeing in the winter doesn't have to be expensive. As the old saying goes, 'the best things in life are free!'",
-          "end_ms": 130088,
+          "end_ms": 133800,
           "expected_words": [
             "recommended",
             "maintaining",
@@ -6006,343 +6006,343 @@
           ],
           "idx": 0,
           "last_attempt": null,
-          "start_ms": 112975,
+          "start_ms": 117075,
           "timing_source": "manual",
           "uid": "ln-112",
           "zh": "抓住有限的日光、简单运动以及与亲人保持联系——这些都是英国国家医疗服务体系推荐的。显然，在冬季保持身心健康并不一定昂贵。正如老话所说：“生活中最美好的东西是免费的！”"
         }
       ],
       "note": "",
-      "start_ms": 112975,
+      "start_ms": 117075,
       "timing_note": "待校正",
       "words": [
         {
-          "end_ms": 113338,
+          "end_ms": 117462,
           "idx": 0,
           "source": "edge-tts",
-          "start_ms": 112975,
+          "start_ms": 117075,
           "word": "Catching"
         },
         {
-          "end_ms": 113450,
+          "end_ms": 117575,
           "idx": 1,
           "source": "edge-tts",
-          "start_ms": 113350,
+          "start_ms": 117475,
           "word": "the"
         },
         {
-          "end_ms": 113838,
+          "end_ms": 118050,
           "idx": 2,
           "source": "edge-tts",
-          "start_ms": 113462,
+          "start_ms": 117588,
           "word": "limited"
         },
         {
-          "end_ms": 114325,
+          "end_ms": 118588,
           "idx": 3,
           "source": "edge-tts",
-          "start_ms": 113850,
+          "start_ms": 118062,
           "word": "daylight"
         },
         {
-          "end_ms": 114925,
+          "end_ms": 118988,
           "idx": 4,
           "source": "edge-tts",
-          "start_ms": 114562,
+          "start_ms": 118625,
           "word": "simple"
         },
         {
-          "end_ms": 115375,
+          "end_ms": 119525,
           "idx": 5,
           "source": "edge-tts",
-          "start_ms": 114938,
+          "start_ms": 119000,
           "word": "movement"
         },
         {
-          "end_ms": 115488,
+          "end_ms": 119650,
           "idx": 6,
           "source": "edge-tts",
-          "start_ms": 115388,
+          "start_ms": 119538,
           "word": "and"
         },
         {
-          "end_ms": 115850,
+          "end_ms": 120038,
           "idx": 7,
           "source": "edge-tts",
-          "start_ms": 115500,
+          "start_ms": 119662,
           "word": "keeping"
         },
         {
-          "end_ms": 115962,
+          "end_ms": 120162,
           "idx": 8,
           "source": "edge-tts",
-          "start_ms": 115862,
+          "start_ms": 120050,
           "word": "in"
         },
         {
-          "end_ms": 116538,
+          "end_ms": 120700,
           "idx": 9,
           "source": "edge-tts",
-          "start_ms": 115975,
+          "start_ms": 120175,
           "word": "contact"
         },
         {
-          "end_ms": 116700,
+          "end_ms": 120862,
           "idx": 10,
           "source": "edge-tts",
-          "start_ms": 116550,
+          "start_ms": 120712,
           "word": "with"
         },
         {
-          "end_ms": 117012,
+          "end_ms": 121175,
           "idx": 11,
           "source": "edge-tts",
-          "start_ms": 116712,
+          "start_ms": 120875,
           "word": "loved"
         },
         {
-          "end_ms": 117425,
+          "end_ms": 121588,
           "idx": 12,
           "source": "edge-tts",
-          "start_ms": 117025,
+          "start_ms": 121188,
           "word": "ones"
         },
         {
-          "end_ms": 118312,
+          "end_ms": 122488,
           "idx": 13,
           "source": "edge-tts",
-          "start_ms": 118088,
+          "start_ms": 122262,
           "word": "these"
         },
         {
-          "end_ms": 118475,
+          "end_ms": 122675,
           "idx": 14,
           "source": "edge-tts",
-          "start_ms": 118325,
+          "start_ms": 122500,
           "word": "are"
         },
         {
-          "end_ms": 118675,
+          "end_ms": 122888,
           "idx": 15,
           "source": "edge-tts",
-          "start_ms": 118488,
+          "start_ms": 122688,
           "word": "all"
         },
         {
-          "end_ms": 119288,
+          "end_ms": 123512,
           "idx": 16,
           "source": "edge-tts",
-          "start_ms": 118688,
+          "start_ms": 122900,
           "word": "recommended"
         },
         {
-          "end_ms": 119438,
+          "end_ms": 123650,
           "idx": 17,
           "source": "edge-tts",
-          "start_ms": 119300,
+          "start_ms": 123525,
           "word": "by"
         },
         {
-          "end_ms": 119538,
+          "end_ms": 123750,
           "idx": 18,
           "source": "edge-tts",
-          "start_ms": 119450,
+          "start_ms": 123662,
           "word": "the"
         },
         {
-          "end_ms": 120075,
+          "end_ms": 124250,
           "idx": 19,
           "source": "edge-tts",
-          "start_ms": 119550,
+          "start_ms": 123762,
           "word": "UK's"
         },
         {
-          "end_ms": 120550,
+          "end_ms": 124688,
           "idx": 20,
           "source": "edge-tts",
-          "start_ms": 120088,
+          "start_ms": 124262,
           "word": "National"
         },
         {
-          "end_ms": 120788,
+          "end_ms": 124925,
           "idx": 21,
           "source": "edge-tts",
-          "start_ms": 120562,
+          "start_ms": 124700,
           "word": "Health"
         },
         {
-          "end_ms": 121400,
+          "end_ms": 125538,
           "idx": 22,
           "source": "edge-tts",
-          "start_ms": 120800,
+          "start_ms": 124938,
           "word": "Service"
         },
         {
-          "end_ms": 122275,
+          "end_ms": 126412,
           "idx": 23,
           "source": "edge-tts",
-          "start_ms": 121800,
+          "start_ms": 125950,
           "word": "Clearly"
         },
         {
-          "end_ms": 123325,
+          "end_ms": 126975,
           "idx": 24,
           "source": "edge-tts",
-          "start_ms": 122812,
+          "start_ms": 126462,
           "word": "maintaining"
         },
         {
-          "end_ms": 123488,
+          "end_ms": 127150,
           "idx": 25,
           "source": "edge-tts",
-          "start_ms": 123338,
+          "start_ms": 126988,
           "word": "your"
         },
         {
-          "end_ms": 123988,
+          "end_ms": 127725,
           "idx": 26,
           "source": "edge-tts",
-          "start_ms": 123500,
+          "start_ms": 127162,
           "word": "wellbeing"
         },
         {
-          "end_ms": 124075,
+          "end_ms": 127825,
           "idx": 27,
           "source": "edge-tts",
-          "start_ms": 124000,
+          "start_ms": 127738,
           "word": "in"
         },
         {
-          "end_ms": 124188,
+          "end_ms": 127938,
           "idx": 28,
           "source": "edge-tts",
-          "start_ms": 124088,
+          "start_ms": 127838,
           "word": "the"
         },
         {
-          "end_ms": 124600,
+          "end_ms": 128325,
           "idx": 29,
           "source": "edge-tts",
-          "start_ms": 124200,
+          "start_ms": 127950,
           "word": "winter"
         },
         {
-          "end_ms": 124925,
+          "end_ms": 128662,
           "idx": 30,
           "source": "edge-tts",
-          "start_ms": 124612,
+          "start_ms": 128338,
           "word": "doesn't"
         },
         {
-          "end_ms": 125138,
+          "end_ms": 128888,
           "idx": 31,
           "source": "edge-tts",
-          "start_ms": 124938,
+          "start_ms": 128675,
           "word": "have"
         },
         {
-          "end_ms": 125262,
+          "end_ms": 129000,
           "idx": 32,
           "source": "edge-tts",
-          "start_ms": 125150,
+          "start_ms": 128900,
           "word": "to"
         },
         {
-          "end_ms": 125400,
+          "end_ms": 129138,
           "idx": 33,
           "source": "edge-tts",
-          "start_ms": 125275,
+          "start_ms": 129012,
           "word": "be"
         },
         {
-          "end_ms": 126175,
+          "end_ms": 129988,
           "idx": 34,
           "source": "edge-tts",
-          "start_ms": 125412,
+          "start_ms": 129150,
           "word": "expensive"
         },
         {
-          "end_ms": 126738,
+          "end_ms": 130538,
           "idx": 35,
           "source": "edge-tts",
-          "start_ms": 126588,
+          "start_ms": 130400,
           "word": "As"
         },
         {
-          "end_ms": 126850,
+          "end_ms": 130662,
           "idx": 36,
           "source": "edge-tts",
-          "start_ms": 126750,
+          "start_ms": 130550,
           "word": "the"
         },
         {
-          "end_ms": 127100,
+          "end_ms": 130912,
           "idx": 37,
           "source": "edge-tts",
-          "start_ms": 126862,
+          "start_ms": 130675,
           "word": "old"
         },
         {
-          "end_ms": 127412,
+          "end_ms": 131238,
           "idx": 38,
           "source": "edge-tts",
-          "start_ms": 127112,
+          "start_ms": 130925,
           "word": "saying"
         },
         {
-          "end_ms": 127900,
+          "end_ms": 131700,
           "idx": 39,
           "source": "edge-tts",
-          "start_ms": 127425,
+          "start_ms": 131250,
           "word": "goes"
         },
         {
-          "end_ms": 128412,
+          "end_ms": 132300,
           "idx": 40,
           "source": "edge-tts",
-          "start_ms": 128288,
+          "start_ms": 132200,
           "word": "'the"
         },
         {
-          "end_ms": 128738,
+          "end_ms": 132600,
           "idx": 41,
           "source": "edge-tts",
-          "start_ms": 128425,
+          "start_ms": 132312,
           "word": "best"
         },
         {
-          "end_ms": 129025,
+          "end_ms": 132850,
           "idx": 42,
           "source": "edge-tts",
-          "start_ms": 128750,
+          "start_ms": 132612,
           "word": "things"
         },
         {
-          "end_ms": 129162,
+          "end_ms": 132975,
           "idx": 43,
           "source": "edge-tts",
-          "start_ms": 129038,
+          "start_ms": 132862,
           "word": "in"
         },
         {
-          "end_ms": 129450,
+          "end_ms": 133262,
           "idx": 44,
           "source": "edge-tts",
-          "start_ms": 129175,
+          "start_ms": 132988,
           "word": "life"
         },
         {
-          "end_ms": 129575,
+          "end_ms": 133362,
           "idx": 45,
           "source": "edge-tts",
-          "start_ms": 129462,
+          "start_ms": 133275,
           "word": "are"
         },
         {
-          "end_ms": 130088,
+          "end_ms": 133800,
           "idx": 46,
           "source": "edge-tts",
-          "start_ms": 129588,
+          "start_ms": 133375,
           "word": "free"
         }
       ],
