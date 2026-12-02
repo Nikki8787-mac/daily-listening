@@ -51,20 +51,25 @@ function classifyStatus(status) {
 
 function blankFromWordish(wordish) {
   const w = wordish && typeof wordish === 'object' ? wordish : {};
-  return {
+  const item = {
     status: classifyStatus(w.status),
     answer: String(w.answer ?? w.expected ?? w.word ?? w.text ?? ''),
   };
+  const rawDraft = w.draft ?? w.user ?? w.input;
+  if (rawDraft !== undefined && rawDraft !== null) {
+    item.draft = String(rawDraft);
+  }
+  return item;
 }
 
 /**
  * 判分结果归一，兼容三种服务端形态：
- * 1) { blanks: [{status,answer?}|'correct'|...] , extras?: [...] } —— 已按空给结果；
+ * 1) { blanks: [{status,answer?,draft?}|'correct'|...] , extras?: [...] } —— 已按空给结果；
  * 2) { ops: [{word,status,draft?}], score, segmented_draft } —— 词级 diff：
  *    非 extra 的 op 依次落进每个空（submitKeyword 只对关键词判分），extra 单列划线展示；
  * 3) { keywords: [{word,status,draft?}], extras, score, ... } —— 后端关键词判分：
  *    keywords 与被挖词一一对应，依次落进每个空；多写的词在独立的 extras 里。
- * 返回 { blanks:[{status,answer}], extras:[word], segmented, scorePct }。
+ * 返回 { blanks:[{status,answer,draft?}], extras:[word], segmented, scorePct }。
  */
 export function parseGrading(result, nBlanks) {
   const res = result && typeof result === 'object' ? result : {};
@@ -98,7 +103,41 @@ export function parseGrading(result, nBlanks) {
   return { blanks, extras, segmented, scorePct };
 }
 
-/** 挖空卡的 HTML：非空位原文（转义），空位为下划线占位；判分后由 render 注入状态与答案。 */
+/**
+ * 判分后单个挖空的对照栈 HTML（纯函数）：
+ * - 上行 .cloze-cmp-user：用户输入词（.ok 绿 / .bad 红删线 / .miss 灰「—」）；
+ * - 下行 .cloze-cmp-ans：正确答案小字（仅错/漏且有答案词时显示；正确不重复）。
+ */
+export function clozeBlankCompareHtml(graded, index = 0) {
+  const g = graded && typeof graded === 'object' ? graded : { status: 'missing', answer: '' };
+  const status = classifyStatus(g.status);
+  const answer = String(g.answer ?? '');
+  const draft = String(g.draft ?? '').trim();
+
+  let userCls;
+  let userText;
+  if (status === 'correct') {
+    userCls = 'ok';
+    userText = draft || answer || '✓';
+  } else if (status === 'wrong') {
+    userCls = 'bad';
+    userText = draft || '—';
+  } else {
+    userCls = 'miss';
+    userText = '—';
+  }
+
+  const ansHtml = status !== 'correct' && answer
+    ? `<span class="cloze-cmp-ans">${esc(answer)}</span>`
+    : '';
+
+  return `<span class="tr-blank ${status} cloze-cmp" data-bi="${esc(String(index))}">`
+    + `<span class="cloze-cmp-user ${userCls}">${esc(userText)}</span>`
+    + ansHtml
+    + '</span>';
+}
+
+/** 挖空卡的 HTML：非空位原文（转义），未判分空位为下划线占位；判分后渲染用户输入/正确答案对照栈。 */
 export function clozeCardHtml(tokens, blanks) {
   const norm = normalizeClozeTokens(tokens);
   let bi = 0;
@@ -106,13 +145,13 @@ export function clozeCardHtml(tokens, blanks) {
     if (!token.blank) {
       return `<span class="tr-tok">${esc(token.text)}</span>`;
     }
-    const graded = blanks ? blanks[bi] : null;
-    const cls = graded ? ` tr-blank ${graded.status}` : ' tr-blank';
-    const inner = graded && graded.answer
-      ? `<span class="tr-blank-word">${esc(graded.answer)}</span>`
-      : '＿'.repeat(4);
+    const idx = bi;
     bi += 1;
-    return `<span class="${cls.trim()}" data-bi="${bi - 1}">${inner}</span>`;
+    const graded = Array.isArray(blanks) ? blanks[idx] : null;
+    if (graded) {
+      return clozeBlankCompareHtml(graded, idx);
+    }
+    return `<span class="tr-blank" data-bi="${idx}">${'＿'.repeat(4)}</span>`;
   }).join(' ');
 }
 
@@ -328,7 +367,7 @@ export function mount(ctx, host) {
             ${gradedHere ? `<span class="tr-graded">已练习${graded.scorePct !== null ? ` · ${graded.scorePct} 分` : ''}</span>` : ''}
           </div>
           ${zhHtml}
-          <div class="tr-cloze-text">${clozeCardHtml(row.cloze && row.cloze.tokens, gradedHere ? graded.blanks : null)}</div>
+          <div class="tr-cloze-text${gradedHere ? ' is-graded' : ''}">${clozeCardHtml(row.cloze && row.cloze.tokens, gradedHere ? graded.blanks : null)}</div>
           ${gradedHere && graded.extras.length
             ? `<div class="tr-result"><span class="tr-muted">多写：</span>${graded.extras.map((w) => `<span class="tr-chip extra">${esc(w)}</span>`).join(' ')}</div>`
             : ''}

@@ -62,14 +62,28 @@ const DEFAULT_DONE_LABELS = {
 };
 const FALLBACK_DONE_LABEL = '完成本步，继续 →';
 
-/** 动态注入 practice.css（幂等；与 cloze/shadow/recall 共用同一 id，避免重复 link）。 */
+/** 动态注入 practice.css 及点选填空补充样式（幂等；与 cloze/shadow/recall 共用同一 id，避免重复 link）。 */
 export function ensurePanelCss() {
-  if (document.getElementById('tr-practice-css')) return;
-  const link = document.createElement('link');
-  link.id = 'tr-practice-css';
-  link.rel = 'stylesheet';
-  link.href = new URL('./practice.css', import.meta.url).href;
-  document.head.appendChild(link);
+  if (!document.getElementById('tr-practice-css')) {
+    const link = document.createElement('link');
+    link.id = 'tr-practice-css';
+    link.rel = 'stylesheet';
+    link.href = new URL('./practice.css', import.meta.url).href;
+    document.head.appendChild(link);
+  }
+  if (!document.getElementById('tr-ex-pick-css')) {
+    const style = document.createElement('style');
+    style.id = 'tr-ex-pick-css';
+    style.textContent = [
+      '.tr-ex-bank-chip.bank-pick { font-family: inherit; cursor: pointer; transition: transform .08s, opacity .12s, background .12s; }',
+      '.tr-ex-bank-chip.bank-pick:hover:not(:disabled) { background: var(--brand); color: #fff; }',
+      '.tr-ex-bank-chip.bank-pick:active:not(:disabled) { transform: translate(1px, 1px); box-shadow: 0 0 0 var(--ink); }',
+      '.tr-ex-bank-chip.bank-pick.used { opacity: .45; text-decoration: line-through; box-shadow: none; }',
+      '.tr-ex-bank-chip.bank-pick:disabled { opacity: .4; cursor: default; box-shadow: none; }',
+      '.tr-ex-blank-input.filled { background: var(--brand-soft); border-color: var(--brand); color: var(--brand-text); cursor: pointer; }',
+    ].join('\n');
+    document.head.appendChild(style);
+  }
 }
 
 // ---------------- 纯函数（供测试与渲染复用） ----------------
@@ -109,6 +123,56 @@ export function blankCountOf(ex) {
 export function packBlankAnswer(parts) {
   const list = Array.isArray(parts) ? parts : [];
   return JSON.stringify(list.map((p) => String(p ?? '').trim()));
+}
+
+/** 词库点选比对归一（trim + 小写），点选与手动输入共用。 */
+function normPickWord(w) {
+  return String(w ?? '').trim().toLowerCase();
+}
+
+/**
+ * bank_fill 词库点选/取消纯函数：
+ * - cancel=true（已选词再点）：清除该词占用的最后一个空位；
+ * - cancel=false（未选词点选）：填入当前第一个空位；全满时原样返回 action='full'。
+ * 不修改入参 parts。
+ */
+export function pickBankWord(parts, n, word, cancel = false) {
+  const size = Math.max(0, Number(n) || 0);
+  const next = Array.from({ length: size }, (_, i) => String((Array.isArray(parts) ? parts[i] : '') ?? ''));
+  const target = normPickWord(word);
+  if (!size || !target) return { parts: next, changed: false, action: 'noop', index: -1 };
+  if (cancel) {
+    let idx = -1;
+    for (let i = size - 1; i >= 0; i -= 1) {
+      if (normPickWord(next[i]) === target) { idx = i; break; }
+    }
+    if (idx < 0) return { parts: next, changed: false, action: 'noop', index: -1 };
+    next[idx] = '';
+    return { parts: next, changed: true, action: 'removed', index: idx };
+  }
+  const emptyIdx = next.findIndex((p) => !p.trim());
+  if (emptyIdx < 0) return { parts: next, changed: false, action: 'full', index: -1 };
+  next[emptyIdx] = String(word ?? '').trim();
+  return { parts: next, changed: true, action: 'filled', index: emptyIdx };
+}
+
+/** bank_fill 清空指定空位（不修改入参 parts）。 */
+export function clearBlankAt(parts, n, bi) {
+  const size = Math.max(0, Number(n) || 0);
+  const next = Array.from({ length: size }, (_, i) => String((Array.isArray(parts) ? parts[i] : '') ?? ''));
+  if (!Number.isInteger(bi) || bi < 0 || bi >= size || !next[bi].trim()) {
+    return { parts: next, changed: false };
+  }
+  next[bi] = '';
+  return { parts: next, changed: true };
+}
+
+/** 判分 expected 文本归一：数组逐空以 " / " 拼装，其余转字符串。 */
+export function formatExpectedText(expected) {
+  if (Array.isArray(expected)) {
+    return expected.map((s) => String(s ?? '').trim()).filter(Boolean).join(' / ');
+  }
+  return String(expected ?? '').trim();
 }
 
 /** 单题草稿是否已作答：bank/table_fill 看逐空 parts 全非空；其余看 text 非空。 */
@@ -286,8 +350,12 @@ export function mountExercisePanel(host, opts = {}) {
   const answers = new Map();
   // eid → 跳过集合（撤销仅从集合移除，草稿保留在 answers 里不丢）
   const skipped = new Set();
+  // eid → 跳过时拉取的判分结果缓存（避免撤销后重复跳过再请求）与在途 Promise
+  const skipVerdicts = new Map();
+  const skipPending = new Map();
   let locked = false;          // 提交成功后锁定作答与跳过切换
   let submitting = false;
+  let disposed = false;        // cleanup 后置 true，忽略在途异步回调
   let correctCount = 0;        // 提交成功后的答对数（跳过题不计入，完成回调里上报）
 
   const doneLabel = opts.doneLabel || DEFAULT_DONE_LABELS[stepId] || FALLBACK_DONE_LABEL;
@@ -309,7 +377,9 @@ export function mountExercisePanel(host, opts = {}) {
     } else if (ex.type === 'bank_fill') {
       const n = blankCountOf(ex);
       body = `<div class="tr-ex-bank">
-          ${bankOf(ex).map((w) => `<span class="tr-ex-bank-chip">${esc(w)}</span>`).join('')}
+          ${bankOf(ex).map((w, wi) => `
+            <button type="button" class="tr-ex-bank-chip bank-pick" data-eid="${Number(ex.id)}"
+                    data-word="${esc(w)}" data-wi="${wi}" aria-pressed="false">${esc(w)}</button>`).join('')}
         </div>
         <div class="tr-ex-blanks">
           ${Array.from({ length: n }, (_, bi) => `
@@ -522,6 +592,37 @@ export function mountExercisePanel(host, opts = {}) {
   }
 
   // ---- 作答与跳过（题目区为空时跳过本节）----
+  /** 同步 bank_fill 卡片 UI：逐空输入框值与 .filled 样式 + 词库按钮 .used 状态。 */
+  function syncBankFillUi(eid) {
+    const ex = exById.get(eid);
+    if (!ex || ex.type !== 'bank_fill' || !listEl) return;
+    const cardEl = listEl.querySelector(`.tr-ex-card[data-eid="${eid}"]`);
+    if (!cardEl) return;
+    const n = blankCountOf(ex);
+    const prev = answers.get(eid);
+    const parts = prev && prev.parts ? prev.parts : Array.from({ length: n }, () => '');
+    const usedCounts = new Map();
+    cardEl.querySelectorAll('.tr-ex-blank-input').forEach((input) => {
+      const bi = Number(input.dataset.bi);
+      const val = String(parts[bi] ?? '');
+      if (input.value !== val) input.value = val;
+      const trimmed = val.trim();
+      input.classList.toggle('filled', Boolean(trimmed));
+      if (trimmed) {
+        const key = normPickWord(trimmed);
+        usedCounts.set(key, (usedCounts.get(key) || 0) + 1);
+      }
+    });
+    cardEl.querySelectorAll('.bank-pick').forEach((btn) => {
+      const key = normPickWord(btn.dataset.word);
+      const rem = usedCounts.get(key) || 0;
+      const used = rem > 0;
+      if (used) usedCounts.set(key, rem - 1);
+      btn.classList.toggle('used', used);
+      btn.setAttribute('aria-pressed', used ? 'true' : 'false');
+    });
+  }
+
   /** 切换某卡跳过态的视觉：徽标显隐、按钮文案、该题输入冻结/恢复（草稿不动）。 */
   function setCardSkippedUi(eid, on) {
     const cardEl = listEl ? listEl.querySelector(`.tr-ex-card[data-eid="${eid}"]`) : null;
@@ -530,20 +631,90 @@ export function mountExercisePanel(host, opts = {}) {
     if (badge) badge.style.display = on ? '' : 'none';
     const btn = cardEl.querySelector('.tr-ex-skip');
     if (btn) btn.textContent = on ? '撤销跳过' : '跳过';
-    cardEl.querySelectorAll('.tr-ex-opt, .tr-ex-input, .tr-ex-blank-input')
+    cardEl.querySelectorAll('.tr-ex-opt, .tr-ex-input, .tr-ex-blank-input, .bank-pick')
       .forEach((el) => { el.disabled = on; });
   }
 
-  /** 切换/撤销跳过：撤销仅移出集合，answers 里的草稿原样保留（恢复作答不丢答案）。 */
+  /** 撤销跳过时清除判分回显并恢复作答态（choice 还原已选草稿，bank_fill 同步词库状态）。 */
+  function clearVerdict(ex) {
+    const eid = Number(ex.id);
+    const cardEl = listEl ? listEl.querySelector(`.tr-ex-card[data-eid="${eid}"]`) : null;
+    if (!cardEl) return;
+    if (ex.type === 'choice') {
+      const picked = answers.get(eid);
+      cardEl.querySelectorAll('.tr-ex-opt').forEach((btn) => {
+        const oi = Number(btn.dataset.oi);
+        btn.classList.remove('correct', 'wrong');
+        btn.classList.toggle('picked', Boolean(picked) && picked.oi === oi);
+      });
+    }
+    const verdict = cardEl.querySelector('.tr-ex-verdict');
+    if (verdict) {
+      verdict.hidden = true;
+      verdict.innerHTML = '';
+    }
+  }
+
+  /** 跳过某题时显示正确答案（复用 showVerdict；真后端无题面 expected 故以空答案调 submitExercise 获取并缓存）。 */
+  function revealSkippedAnswer(ex) {
+    const eid = Number(ex.id);
+    if (skipVerdicts.has(eid)) {
+      const cached = skipVerdicts.get(eid);
+      showVerdict(ex, false, formatExpectedText(cached.expected), cached, true);
+      return;
+    }
+    if (api && typeof api.submitExercise === 'function') {
+      const cardEl = listEl ? listEl.querySelector(`.tr-ex-card[data-eid="${eid}"]`) : null;
+      const verdict = cardEl ? cardEl.querySelector('.tr-ex-verdict') : null;
+      if (verdict) {
+        verdict.hidden = false;
+        verdict.innerHTML = '<span class="tr-ex-chip">已跳过</span><span class="small muted">正在获取正确答案…</span>';
+      }
+      let req = skipPending.get(eid);
+      if (!req) {
+        req = Promise.resolve(api.submitExercise(eid, '')).finally(() => { skipPending.delete(eid); });
+        skipPending.set(eid, req);
+      }
+      req.then((res) => {
+        const data = res || {};
+        skipVerdicts.set(eid, data);
+        if (disposed || locked || !skipped.has(eid)) return;
+        showVerdict(ex, false, formatExpectedText(data.expected), data, true);
+      }).catch((err) => {
+        if (disposed || locked || !skipped.has(eid)) return;
+        const localExp = formatExpectedText(ex.expected);
+        if (localExp) {
+          showVerdict(ex, false, localExp, null, true);
+        } else {
+          if (verdict) {
+            verdict.hidden = false;
+            verdict.innerHTML = '<span class="tr-ex-chip">已跳过</span>';
+          }
+          toastErr(err);
+        }
+      });
+      return;
+    }
+    const localExp = formatExpectedText(ex.expected);
+    if (localExp) {
+      showVerdict(ex, false, localExp, null, true);
+    }
+  }
+
+  /** 切换/撤销跳过：跳过即时显示正确答案；撤销清除答案回显、恢复作答态且保留草稿。 */
   function toggleSkip(eid) {
     if (locked || submitting) return;
-    if (!exById.has(eid)) return;
+    const ex = exById.get(eid);
+    if (!ex) return;
     if (skipped.has(eid)) {
       skipped.delete(eid);
+      clearVerdict(ex);
       setCardSkippedUi(eid, false);
+      if (ex.type === 'bank_fill') syncBankFillUi(eid);
     } else {
       skipped.add(eid);
       setCardSkippedUi(eid, true);
+      revealSkippedAnswer(ex);
     }
     updateAnswered();
   }
@@ -557,6 +728,14 @@ export function mountExercisePanel(host, opts = {}) {
     }
   }
 
+  // bank_fill 空白框支持手动打字：仅在点击「未聚焦的已填空」时取消填入，聚焦中点框内移光标不误清
+  const onListMouseDown = (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target || !target.classList.contains('tr-ex-blank-input')) return;
+    if (document.activeElement === target) target.dataset.keepFocus = '1';
+    else delete target.dataset.keepFocus;
+  };
+
   const onListClick = (event) => {
     if (locked || submitting) return;
     const target = event.target instanceof Element ? event.target : null;
@@ -564,6 +743,47 @@ export function mountExercisePanel(host, opts = {}) {
     const skipBtn = target.closest('.tr-ex-skip');
     if (skipBtn) {
       toggleSkip(Number(skipBtn.dataset.eid));
+      return;
+    }
+    // bank_fill 词库点选：未用词填入第一个空位；已用词再点取消填入
+    const pickBtn = target.closest('.bank-pick');
+    if (pickBtn) {
+      const eid = Number(pickBtn.dataset.eid);
+      const ex = exById.get(eid);
+      if (!ex || ex.type !== 'bank_fill' || skipped.has(eid)) return;
+      const n = blankCountOf(ex);
+      if (n <= 0) return;
+      const prev = answers.get(eid);
+      const isUsed = pickBtn.classList.contains('used');
+      const res = pickBankWord(prev && prev.parts, n, pickBtn.dataset.word ?? '', isUsed);
+      if (res.changed) {
+        answers.set(eid, { parts: res.parts });
+        syncBankFillUi(eid);
+        updateAnswered();
+      } else if (res.action === 'full') {
+        toast('空位已填满，点击已填空位或已选词可取消');
+      }
+      return;
+    }
+    // bank_fill 已填的空：点击取消填入（空框点击仍正常聚焦供手动打字）
+    const blankInput = target.closest('.tr-ex-blank-input');
+    if (blankInput) {
+      const keepFocus = blankInput.dataset.keepFocus === '1';
+      delete blankInput.dataset.keepFocus;
+      if (keepFocus) return;
+      const eid = Number(blankInput.dataset.eid);
+      const ex = exById.get(eid);
+      if (!ex || ex.type !== 'bank_fill' || skipped.has(eid)) return;
+      const n = blankCountOf(ex);
+      const bi = Number(blankInput.dataset.bi);
+      const prev = answers.get(eid);
+      const res = clearBlankAt(prev && prev.parts, n, bi);
+      if (res.changed) {
+        answers.set(eid, { parts: res.parts });
+        syncBankFillUi(eid);
+        updateAnswered();
+        blankInput.blur();
+      }
       return;
     }
     const optBtn = target.closest('.tr-ex-opt');
@@ -597,7 +817,7 @@ export function mountExercisePanel(host, opts = {}) {
       if (text.trim()) answers.set(eid, { text });
       else answers.delete(eid);
     } else if (target.classList.contains('tr-ex-blank-input')) {
-      // bank_fill/table_fill：逐空输入，按空位序收集
+      // bank_fill/table_fill：逐空输入，按空位序收集（兼容手动输入，bank_fill 同步词库已用态）
       const n = blankCountOf(ex);
       if (n <= 0) return;
       const prev = answers.get(eid);
@@ -606,6 +826,7 @@ export function mountExercisePanel(host, opts = {}) {
       if (!Number.isInteger(bi) || bi < 0 || bi >= n) return;
       parts[bi] = target.value;
       answers.set(eid, { parts });
+      if (ex.type === 'bank_fill') syncBankFillUi(eid);
     } else {
       return;
     }
@@ -613,6 +834,7 @@ export function mountExercisePanel(host, opts = {}) {
   };
 
   if (N > 0 && listEl) {
+    listEl.addEventListener('mousedown', onListMouseDown);
     listEl.addEventListener('click', onListClick);
     listEl.addEventListener('input', onListInput);
     if (submitBtn) submitBtn.addEventListener('click', submitAll);
@@ -639,7 +861,7 @@ export function mountExercisePanel(host, opts = {}) {
         btn.classList.toggle('picked', Boolean(picked) && picked.oi === oi);
       });
     } else if (ex.type === 'bank_fill' || ex.type === 'table_fill') {
-      cardEl.querySelectorAll('.tr-ex-blank-input').forEach((input) => { input.disabled = true; });
+      cardEl.querySelectorAll('.tr-ex-blank-input, .bank-pick').forEach((el) => { el.disabled = true; });
       // 契约：判分返回 blanks 逐空状态；缺失时（旧后端）回退 expected 文本行
       resultHtml = res && Array.isArray(res.blanks) && res.blanks.length
         ? blankChipsHtml(res.blanks)
@@ -684,7 +906,7 @@ export function mountExercisePanel(host, opts = {}) {
       correctCount = outcome.correct;
       exercises.forEach((ex, i) => {
         const res = results[i] || {};
-        showVerdict(ex, Boolean(res.correct), String(res.expected ?? ''), res,
+        showVerdict(ex, Boolean(res.correct), formatExpectedText(res.expected), res,
           Boolean(payload[i] && payload[i].skipped));
       });
       // 锁定跳过切换（作答已在 showVerdict 里逐题禁用）
@@ -724,6 +946,7 @@ export function mountExercisePanel(host, opts = {}) {
   if (N > 0) updateAnswered();
 
   return function cleanup() {
+    disposed = true;
     if (unbindTransport) {
       unbindTransport();   // 摘 audio 监听 + onTick=null + range.stop
       unbindTransport = null;

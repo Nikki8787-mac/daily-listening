@@ -100,6 +100,11 @@
   font-size: calc(var(--size) - 1px);
   line-height: 2.1;
   letter-spacing: .3px;
+  color: var(--ink);
+}
+
+.tr-cloze-text.is-graded {
+  line-height: 2.2;
 }
 
 .tr-tok { white-space: pre-wrap; }
@@ -125,6 +130,60 @@
 .tr-blank.missing { border-bottom-color: var(--yellow); color: #9a7b0a; }
 
 .tr-blank .tr-blank-word { font-style: normal; }
+
+/* 判分后挖空对照栈：inline-block 垂直两行（上行用户输入 / 下行正确答案） */
+.tr-blank.cloze-cmp,
+.cloze-cmp {
+  display: inline-block;
+  vertical-align: top;
+  min-width: 64px;
+  max-width: 100%;
+  margin: 0.45em 3px 0.25em;
+  padding: 0 4px;
+  border-bottom: none;
+  background: none;
+  color: inherit;
+  line-height: 1.25;
+  text-align: center;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.cloze-cmp-user {
+  display: block;
+  padding: 0 4px 0.1em;
+  border-bottom: 2.5px solid currentColor;
+  line-height: 1.25;
+  font-weight: 800;
+}
+
+.cloze-cmp-user.ok {
+  color: var(--ok);
+  border-bottom-color: var(--ok);
+}
+
+.cloze-cmp-user.bad {
+  color: var(--red);
+  border-bottom-color: var(--red);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.cloze-cmp-user.miss {
+  color: var(--muted);
+  border-bottom-color: var(--muted);
+  border-bottom-style: dashed;
+}
+
+.cloze-cmp-ans {
+  display: block;
+  margin-top: 0.18em;
+  font-size: 0.78em;
+  line-height: 1.25;
+  font-weight: 800;
+  color: var(--ok);
+  text-align: center;
+}
 
 /* 输入行：单一连续输入框 */
 .tr-input-line {
