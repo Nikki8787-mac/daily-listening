@@ -25,6 +25,21 @@ const RUN_BADGE = {
   rejected: ['badge-pink', '拒绝'],
 };
 
+const DOUBAO_PROMPT = `请从这份 PDF 里提取英语短文正文，整理成纯文本发给我。不要输出标题，标题我会单独填。要求：
+
+1. 只保留正文：去掉标题、页眉、页脚、页码、栏目名、期号日期、图片和图注、习题、中文译文等一切非正文内容。如果一页有多篇文章，只提取我指定的那一篇。
+2. 严格保留原文的段落划分：段落之间空一行。空行代表段落边界，一个空行都不能丢。
+3. 段落内部是连续文字：把 PDF 每行末尾的强制换行合并掉，不要段首编号、项目符号和首行缩进。
+4. 原样保留英文拼写、大小写和标点：不要改写、不要翻译、不要总结、不要"修正"原文。
+5. 只输出正文段落文本本身，不要任何解释、开场白或结尾语。
+
+输出格式示例：
+第一段正文……
+
+第二段正文……
+
+第三段正文……`;
+
 /** 栏目同步统计 → 两行摘要（计数行 + 失败明细行，失败明细原样展示）。 */
 function syncStatsHtml(s) {
   const counts = `<p class="small">栏目发现 ${s.discovered ?? 0} 篇 · 尝试导入 ${s.attempted ?? 0} 篇 · `
@@ -140,7 +155,13 @@ export async function render(container) {
                 style="width:100%;margin-top:8px"></textarea>
       <div class="row" style="margin-top:8px">
         <button class="btn btn-sm btn-primary" id="btnTextBuild">AI 解析并生成</button>
+        <button type="button" class="btn btn-sm" id="btnDoubaoPrompt">📋 豆包提示词</button>
         <span class="small muted">真实调用 DeepSeek（约 30-120 秒）：逐段中文 + 听力题 + 词库并入库。</span>
+      </div>
+      <div id="doubaoPromptBox" hidden style="margin-top:8px">
+        <p class="small muted">复制下面的提示词 → 打开豆包 → 上传 PDF 并粘贴发送 → 把豆包回复的正文复制回上方输入框（标题单独填标题框）。</p>
+        <pre id="doubaoPromptPre" style="white-space:pre-wrap;background:var(--surface-2, #f5f5f5);border:1px solid var(--border-2, #e2d3b3);padding:10px;border-radius:6px;font-size:13px;user-select:text;margin:6px 0 0"></pre>
+        <div class="row" style="margin-top:6px"><button type="button" class="btn btn-sm" id="btnCopyDoubao">一键复制</button></div>
       </div>
       <div id="textBuildResult" style="margin-top:8px"></div>
     </section>
@@ -594,6 +615,49 @@ export async function render(container) {
   // ---------- 粘贴文本建篇（DeepSeek） ----------
   // 原「PDF 导入（Vision OCR）」卡入口换为粘贴文本（OCR 不准确）；后端 pdf-ocr/pdf-build
   // 路由保留未删，仅管理页不再提供入口。同 fetchAiJson 原生 fetch（错误结构同 api.js）。
+  const doubaoBtn = container.querySelector('#btnDoubaoPrompt');
+  const doubaoBox = container.querySelector('#doubaoPromptBox');
+  const doubaoPre = container.querySelector('#doubaoPromptPre');
+  doubaoBtn.addEventListener('click', () => {
+    doubaoBox.hidden = !doubaoBox.hidden;
+    if (!doubaoBox.hidden && !doubaoPre.textContent) {
+      doubaoPre.textContent = DOUBAO_PROMPT;
+    }
+    doubaoBtn.textContent = doubaoBox.hidden ? '📋 豆包提示词' : '📋 收起提示词';
+  });
+
+  container.querySelector('#btnCopyDoubao').addEventListener('click', async () => {
+    // 失焦场景（iframe/后台标签/刚切回窗口）writeText 会报 Document is not focused：
+    // 先聚焦窗口重试一次；仍失败再退 execCommand；都不行引导手动复制
+    const copyViaExec = () => {
+      const ta = document.createElement('textarea');
+      ta.value = DOUBAO_PROMPT;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { return document.execCommand('copy'); }
+      finally { ta.remove(); }
+    };
+    try {
+      try {
+        await navigator.clipboard.writeText(DOUBAO_PROMPT);
+      } catch {
+        window.focus();
+        await navigator.clipboard.writeText(DOUBAO_PROMPT);
+      }
+      toast('提示词已复制，去豆包粘贴');
+    } catch {
+      try {
+        window.focus();
+        if (!copyViaExec()) throw new Error('浏览器拒绝了自动复制，请在上方展示区手动选中复制');
+        toast('提示词已复制，去豆包粘贴');
+      } catch (err) {
+        toastErr(err);
+      }
+    }
+  });
+
   container.querySelector('#btnTextBuild').addEventListener('click', async () => {
     const btn = container.querySelector('#btnTextBuild');
     const out = container.querySelector('#textBuildResult');
