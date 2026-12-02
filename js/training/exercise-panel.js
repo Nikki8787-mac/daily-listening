@@ -867,7 +867,8 @@ export function mountExercisePanel(host, opts = {}) {
     } else {
       const input = cardEl.querySelector('.tr-ex-input');
       if (input) input.disabled = true;
-      if (ex.type === 'short_answer') resultHtml = shortAnswerResultHtml(res);
+      // short_answer 词级 chips 与 verdict 行「正确答案：…」重复，按用户要求只保留后者
+      if (ex.type === 'short_answer') resultHtml = '';
     }
     const verdict = cardEl.querySelector('.tr-ex-verdict');
     if (verdict) {
