@@ -159,3 +159,26 @@ export function deriveLineWindows(sentence) {
   }
   return out;
 }
+
+/**
+ * 行窗句尾缓冲：比例估算/词锚点的 end_ms 普遍偏紧（点读/听写最后词尾音被切）。
+ * 每行窗放宽 +tailMs；有下一行/下一句时上限为其 startMs - gapMs（防串句）；
+ * 下一行紧贴（startMs <= 本行 endMs，无间隙可让）保持原窗；末行自由放宽。
+ * windowsList：每句 deriveLineWindows 结果数组（句序），返回同构新数组。
+ */
+export function padLineWindows(windowsList, { tailMs = 350, gapMs = 80 } = {}) {
+  return (Array.isArray(windowsList) ? windowsList : []).map((windows, si) =>
+    (Array.isArray(windows) ? windows : []).map((win, li) => {
+      if (!win || !win.playable) return win;
+      // next 取本句/下一句中下一个「可播」行窗（不可播行无有效时间，不能当边界）
+      const nextInSentence = windows.slice(li + 1).find((w) => w && w.playable) || null;
+      const firstOfNext = si + 1 < windowsList.length
+        ? ((windowsList[si + 1] || []).find((w) => w && w.playable) || null)
+        : null;
+      const next = nextInSentence || firstOfNext;
+      if (!next) return { ...win, endMs: win.endMs + tailMs };
+      if (next.startMs <= win.endMs) return win;
+      const limit = next.startMs - gapMs;
+      return limit > win.endMs ? { ...win, endMs: Math.min(win.endMs + tailMs, limit) } : win;
+    }));
+}

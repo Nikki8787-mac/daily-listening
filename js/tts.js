@@ -211,6 +211,7 @@ export function speakQueue(items, opts = {}) {
   let paused = false;
   let alive = true;      // 队列仍在（未 stop / 未自然完成）
   let watchdog = null;
+  let currentUtterance = null;   // 当前句 utterance（watchdog 判别语音类型用）
 
   const valueOf = (v) => (typeof v === 'function' ? v() : v);
 
@@ -230,9 +231,11 @@ export function speakQueue(items, opts = {}) {
       return;
     }
     const item = list[idx];
-    const u = new SpeechSynthesisUtterance(String(item.text));
+    // Edge 在线神经语音已知吞句尾词：文本尾补一个空格缓解（不影响发音）
+    const u = new SpeechSynthesisUtterance(`${String(item.text)} `);
     const v = valueOf(opts.voice) || resolveVoice(getPreferredVoiceName());
     if (v) { u.voice = v; u.lang = v.lang || 'en-US'; } else { u.lang = 'en-US'; }
+    currentUtterance = u;
     u.rate = clampRate(valueOf(opts.rate));
     current = idx;
     cb('onItemStart', current);
@@ -261,6 +264,12 @@ export function speakQueue(items, opts = {}) {
     if (watchdog) return;
     watchdog = setInterval(() => {
       if (stopped || paused) return;
+      // Edge 在线神经语音（名称含 Online/Natural）无 15s 截断问题，且 pause/resume
+      // 会丢句尾音频（听写长句必中招）——只对其他远程语音保活
+      const name = String(
+        (currentUtterance && currentUtterance.voice && currentUtterance.voice.name) || ''
+      );
+      if (/online|natural/i.test(name)) return;
       try {
         if (s.speaking) { s.pause(); s.resume(); }   // Chrome 远程语音 15s 截断保活
       } catch { /* ignore */ }

@@ -9,7 +9,7 @@ import { Player } from '../player.js';
 import { audio, setDestroy, rememberEpisode } from '../state.js';
 import { ttsSupported } from '../tts.js';
 import { esc, toast } from '../util.js';
-import { deriveLineWindows } from './timing.js';
+import { deriveLineWindows, padLineWindows } from './timing.js';
 import { createFlow, TRAIN_STEPS } from './flow.js';
 import { createRange } from './range.js';
 import { createShortcuts } from './shortcuts.js';
@@ -53,12 +53,14 @@ export function stepFromHash() {
 /** lesson.sentences → 展平 rows（与 dictation 页同思路，句内行窗由 timing 推导）。 */
 export function buildRows(lesson, hasAudio, { ttsPlayable = false } = {}) {
   const sentences = Array.isArray(lesson && lesson.sentences) ? lesson.sentences : [];
+  // 行窗句尾缓冲（padLineWindows）：点读/听写切片到点即停，end_ms 偏紧会切掉最后词尾音
+  const paddedWindows = padLineWindows(sentences.map((s) => deriveLineWindows(s)));
   const rows = [];
   sentences.forEach((s, si) => {
     const lines = Array.isArray(s.lines) && s.lines.length
       ? s.lines
       : [{ en: s.en, zh: s.zh }];
-    const windows = deriveLineWindows(s);
+    const windows = paddedWindows[si];
     lines.forEach((line, li) => {
       const win = windows[li] || { startMs: 0, endMs: 0, playable: false };
       const lineObj = line && typeof line === 'object' ? line : {};

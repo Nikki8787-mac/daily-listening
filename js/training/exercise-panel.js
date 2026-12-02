@@ -862,10 +862,8 @@ export function mountExercisePanel(host, opts = {}) {
       });
     } else if (ex.type === 'bank_fill' || ex.type === 'table_fill') {
       cardEl.querySelectorAll('.tr-ex-blank-input, .bank-pick').forEach((el) => { el.disabled = true; });
-      // 契约：判分返回 blanks 逐空状态；缺失时（旧后端）回退 expected 文本行
-      resultHtml = res && Array.isArray(res.blanks) && res.blanks.length
-        ? blankChipsHtml(res.blanks)
-        : '';
+      // 逐空 chips 与 verdict 行「正确答案：a / b / c」重复，按用户要求只保留后者
+      resultHtml = '';
     } else {
       const input = cardEl.querySelector('.tr-ex-input');
       if (input) input.disabled = true;
