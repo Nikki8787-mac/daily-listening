@@ -25,27 +25,316 @@ let lastShow = null;          // 最近一次展示的 target/word/result，供�
 let dictCssLinked = false;
 const lookupRoots = new Set();  // 绑定了查词的容器，点外关闭时要豁免其中的正文点词
 
-// 词典数据（11MB）惰性动态 import：不挂在模块图上，dict.js 被任何页面加载时
-// 才开始后台下载，下载完成由下方预热回调 inflate 构建 core/phrases。
-let dictData = null;          // dict-data.js 模块命名空间（下载完成后置位）
-let dictDataPromise = null;
+// 词典分片（用户拍板：按需 + 查过即离线）：
+// 主文件 dict-data.js 只留版本号 v / forms / DICTFIX（约 0.15MB）；
+// 词条 dict/ox/ec 按首字母拆到 vendor/dict-parts/d-{letter}.js，短语单独 phrases.js。
+// 所有分片都可被 IndexedDB（库 dl-dict / store parts）缓存，词典版本 v 变化时整体失效。
+let dictData = null;          // dict-data.js 模块命名空间（基础文件下载完成后置位）
+let dictFix = {};             // DICTFIX 解析结果（合并分片后需重放，保持覆盖语义）
+let dictVersion = null;       // 主文件 JSON 的 v；用于 IDB 缓存版本校验
+let basePromise = null;       // 基础文件（forms/fix）加载 promise
+let phrasePromise = null;     // 短语两段（phrases.js）加载 promise
+const loadedParts = new Set();       // 已并入 core 的片名（a-z / other）
+const partPromises = new Map();      // 片名 → 进行中的加载 promise（防重复下载）
+const loadedPartTexts = new Map();   // 片名 → 解压后 JSON 文本（内存已加载但 IDB 缺失时补写）
+const idbWritten = new Set();        // 本次会话已确认写入 IDB 的 key
+let phraseText = null;               // phrases.js 解压后 JSON 文本（补写 IDB 用）
 
-function loadDictData() {
-  if (!dictDataPromise) {
-    dictDataPromise = import('../vendor/dict-data.js')
-      .then((mod) => { dictData = mod; return mod; })
-      .catch((err) => {
-        dictDataPromise = null;   // 下载失败清空缓存，下次点词可重试
-        throw err;
-      });
+export const DICT_PART_NAMES = Object.freeze([
+  'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm',
+  'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z', 'other',
+]);
+export const DICT_PART_TOTAL = DICT_PART_NAMES.length;
+
+/** 词条首字母归桶：a-z 原样小写，其余（数字/符号/非拉丁）归 other。 */
+export function partOfWord(word) {
+  const first = String(word || '').trim().toLowerCase().charAt(0);
+  return first >= 'a' && first <= 'z' ? first : 'other';
+}
+
+/** 一个词（含 forms 映射与屈折候选）可能命中的所有分片名。纯函数便于单测。 */
+export function partsForWord(word, forms = core?.forms || {}) {
+  const w = cleanWord(word);
+  if (!w) return [];
+  const out = new Set();
+  const add = (value) => { if (value) out.add(partOfWord(value)); };
+  add(w);
+  if (forms[w]) add(forms[w]);
+  for (const candidate of deriveForms(w)) {
+    add(candidate);
+    if (forms[candidate]) add(forms[candidate]);
   }
-  return dictDataPromise;
+  return [...out];
+}
+
+/** 基础文件（瘦身 dict-data.js：v/forms/DICTFIX）只加载一次。 */
+function ensureBase() {
+  if (basePromise) return basePromise;
+  basePromise = import('../vendor/dict-data.js')
+    .then((mod) => {
+      dictData = mod;
+      // 瘦身主文件只有 {v, forms}；dict/ox/ec 为空壳，由各分片 Object.assign 补入。
+      const data = JSON.parse(inflate(mod.DICTDATA));
+      dictVersion = Number.isInteger(data.v) ? data.v : 0;
+      core = {
+        dict: data.dict || {},
+        forms: data.forms || {},
+        ox: data.ox || {},
+        ec: data.ec || {},
+      };
+      try {
+        dictFix = JSON.parse(inflate(mod.DICTFIX)) || {};
+        Object.assign(core.dict, dictFix);
+      } catch { dictFix = {}; /* DICTFIX 损坏不阻塞主词典 */ }
+      return core;
+    })
+    .catch((err) => {
+      basePromise = null;   // 下载失败清空缓存，下次点词可重试
+      throw err;
+    });
+  return basePromise;
+}
+
+// ---- IndexedDB 缓存（不可用时静默降级为纯内存 + 网络）----
+const IDB_NAME = 'dl-dict';
+const IDB_STORE = 'parts';
+const IDB_VERSION_KEY = '__version';
+let idbPromise = null;
+let idbVersionPromise = null;
+
+function openIdb() {
+  if (idbPromise) return idbPromise;
+  idbPromise = new Promise((resolve) => {
+    try {
+      if (typeof indexedDB === 'undefined' || !indexedDB) { resolve(null); return; }
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = () => {
+        if (!req.result.objectStoreNames.contains(IDB_STORE)) req.result.createObjectStore(IDB_STORE);
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => resolve(null);
+    } catch { resolve(null); }
+  });
+  return idbPromise;
+}
+
+async function idbRead(key) {
+  const db = await openIdb();
+  if (!db) return null;
+  return new Promise((resolve) => {
+    try {
+      const req = db.transaction(IDB_STORE, 'readonly').objectStore(IDB_STORE).get(key);
+      req.onsuccess = () => resolve(req.result ?? null);
+      req.onerror = () => resolve(null);
+    } catch { resolve(null); }
+  });
+}
+
+async function idbWrite(key, value) {
+  const db = await openIdb();
+  if (!db) return false;
+  return new Promise((resolve) => {
+    try {
+      const tx = db.transaction(IDB_STORE, 'readwrite');
+      tx.objectStore(IDB_STORE).put(value, key);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => resolve(false);
+      tx.onabort = () => resolve(false);
+    } catch { resolve(false); }
+  });
+}
+
+async function idbClear() {
+  const db = await openIdb();
+  if (!db) return false;
+  return new Promise((resolve) => {
+    try {
+      const tx = db.transaction(IDB_STORE, 'readwrite');
+      tx.objectStore(IDB_STORE).clear();
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => resolve(false);
+      tx.onabort = () => resolve(false);
+    } catch { resolve(false); }
+  });
+}
+
+async function idbKeys() {
+  const db = await openIdb();
+  if (!db) return [];
+  return new Promise((resolve) => {
+    try {
+      const req = db.transaction(IDB_STORE, 'readonly').objectStore(IDB_STORE).getAllKeys();
+      req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+      req.onerror = () => resolve([]);
+    } catch { resolve([]); }
+  });
+}
+
+/** 版本是否一致（纯函数，便于单测）。 */
+export function partCacheVersionMatches(stored, current) {
+  return stored != null && current != null && Number(stored) === Number(current);
+}
+
+/** 词典版本变化时清空旧分片；同一版本只校验一次。 */
+function ensureIdbVersion() {
+  if (idbVersionPromise) return idbVersionPromise;
+  idbVersionPromise = (async () => {
+    const meta = await idbRead(IDB_VERSION_KEY);
+    const stored = meta && typeof meta === 'object' ? meta.version : meta;
+    if (partCacheVersionMatches(stored, dictVersion)) return true;
+    await idbClear();
+    idbWritten.clear();
+    await idbWrite(IDB_VERSION_KEY, { version: dictVersion });
+    return true;
+  })().catch(() => false);
+  return idbVersionPromise;
+}
+
+async function readCachedPart(name) {
+  await ensureIdbVersion();
+  const rec = await idbRead(name);
+  if (!rec || typeof rec !== 'object') return null;
+  if (!partCacheVersionMatches(rec.version, dictVersion)) return null;
+  return typeof rec.text === 'string' ? rec.text : null;
+}
+
+function writeCachedPart(name, text) {
+  return idbWrite(name, { version: dictVersion, text }).then((ok) => {
+    if (ok) idbWritten.add(name);
+    return ok;
+  });
+}
+
+/** 内存已加载但 IDB 尚未写入（如刚清过缓存）时补写，保证“下载全量”真的落盘。 */
+async function cacheLoadedPart(name) {
+  if (idbWritten.has(name)) return;
+  const text = loadedPartTexts.get(name);
+  if (text) await writeCachedPart(name, text);
+}
+
+/** 已缓存的分片数（0..27）；node/隐私模式无 IndexedDB 时返回 0。 */
+export async function cachedPartCount() {
+  const db = await openIdb();
+  if (!db) return 0;
+  if (dictVersion == null) {
+    try { await ensureBase(); } catch { return 0; }
+  }
+  await ensureIdbVersion();
+  const keys = await idbKeys();
+  return keys.filter((key) => DICT_PART_NAMES.includes(key)).length;
+}
+
+function mergePart(part) {
+  if (!part || !core) return;
+  Object.assign(core.dict, part.dict || {});
+  Object.assign(core.ox, part.ox || {});
+  Object.assign(core.ec, part.ec || {});
+  // DICTFIX 是主词库的覆盖补丁：分片合并后重放，避免被分片原值回冲。
+  if (Object.keys(dictFix).length) Object.assign(core.dict, dictFix);
 }
 
 /**
- * 是否自动预热 11MB 词库：仅本地桌面教师端。
+ * 按需加载一片词条：内存 → IndexedDB → 网络（dict-parts/d-{letter}.js）。
+ * 同一片并发只下载一次；失败清掉 promise 便于重试。
+ */
+export function loadDictPart(letter) {
+  const name = DICT_PART_NAMES.includes(letter) ? letter : partOfWord(letter);
+  if (loadedParts.has(name)) return Promise.resolve(core);
+  if (partPromises.has(name)) return partPromises.get(name);
+  const task = (async () => {
+    await ensureBase();
+    let text = await readCachedPart(name);
+    if (!text) {
+      const mod = await import(`../vendor/dict-parts/d-${name}.js`);
+      text = inflate(mod.PART);
+      await writeCachedPart(name, text);
+    }
+    loadedPartTexts.set(name, text);
+    mergePart(JSON.parse(text));
+    loadedParts.add(name);
+    return core;
+  })().catch((err) => {
+    partPromises.delete(name);
+    throw err;
+  });
+  partPromises.set(name, task);
+  return task;
+}
+
+/** 短语库懒加载：两段合并的 phrases.js，查短语时才下载（可被 IDB 缓存）。 */
+export function loadPhrases() {
+  if (phrases && phraseVerbs) return Promise.resolve({ phrases, phraseVerbs });
+  if (phrasePromise) return phrasePromise;
+  phrasePromise = (async () => {
+    await ensureBase();
+    let text = await readCachedPart('phrases');
+    if (!text) {
+      const mod = await import('../vendor/dict-parts/phrases.js');
+      text = inflate(mod.PHRASE_PART);
+      await writeCachedPart('phrases', text);
+    }
+    const data = JSON.parse(text);
+    phraseText = text;
+    phrases = data.ph || {};
+    phraseVerbs = data.pv || {};
+    return { phrases, phraseVerbs };
+  })().catch((err) => {
+    phrasePromise = null;
+    throw err;
+  });
+  return phrasePromise;
+}
+
+/** 全量加载：瘦身主文件 + 27 片并发（本地桌面预热走这条；不再阻塞任何页面）。 */
+function loadDictData() {
+  return ensureBase().then(() => Promise.all(DICT_PART_NAMES.map((name) => loadDictPart(name))))
+    .then(() => core);
+}
+
+/**
+ * 全量下载离线词典：27 片 + phrases（默认包含），写 IDB 并回调进度。
+ * options.loaders 仅供单测注入假加载器；正常调用勿传。
+ */
+export async function downloadFullDict(onProgress, options = {}) {
+  const { includePhrases = true, loaders = null } = options;
+  const loadPart = loaders?.part || loadDictPart;
+  const loadPhrase = loaders?.phrases || loadPhrases;
+  const total = DICT_PART_NAMES.length + (includePhrases ? 1 : 0);
+  let done = 0;
+  const tick = () => {
+    done += 1;
+    try { onProgress?.(done, total); } catch { /* 进度回调异常不影响下载 */ }
+  };
+  const runPart = async (name) => {
+    await loadPart(name);
+    if (!loaders) await cacheLoadedPart(name);   // 内存已命中的片也补写 IDB
+    tick();
+  };
+  await Promise.all(DICT_PART_NAMES.map((name) => Promise.resolve().then(() => runPart(name))));
+  if (includePhrases) {
+    await Promise.resolve().then(loadPhrase);
+    if (!loaders && phraseText && !idbWritten.has('phrases')) {
+      await writeCachedPart('phrases', phraseText);
+    }
+    tick();
+  }
+  return { parts: DICT_PART_NAMES.length, phrases: includePhrases ? 1 : 0 };
+}
+
+/** 当前词所需分片是否都已就绪（决定是否显示「词典加载中」）。 */
+export function isWordReady(word) {
+  if (!core) return false;
+  return partsForWord(word).every((name) => loadedParts.has(name));
+}
+
+export function isPhraseReady() {
+  return Boolean(core && phrases && phraseVerbs);
+}
+
+/**
+ * 是否自动预热词库：仅本地桌面教师端。
  * 公网（github.io 等非本地主机）与 ≤640px 手机不预热——避免抢占有限带宽拖慢
- * 页面内容与音频下载；这些环境走点词/长按按需加载（loadDictData）即有「加载中」反馈。
+ * 页面内容与音频下载；这些环境走点词/长按按需加载（lookupAsync）即有「加载中」反馈。
  */
 export function shouldWarmupDict(hostname, isMobile) {
   const local = hostname === '127.0.0.1' || hostname === 'localhost';
@@ -63,13 +352,11 @@ export const SHOULD_WARMUP = (() => {
   }
 })();
 
-// 模块装载即后台预热（仅本地桌面）：动态 import 不阻塞当前页面渲染，就绪后同步查询直接命中。
+// 模块装载即后台预热（仅本地桌面）：全量 27 片并发 + 短语，不阻塞当前页面渲染。
 if (SHOULD_WARMUP) {
-  loadDictData().then(() => {
-    ensureDict();
-    ensurePhrases();
-    ensurePhraseVerbs();
-  }).catch(() => { /* 预热失败不阻塞页面；点词路径会捕获并提示加载失败 */ });
+  loadDictData()
+    .then(() => loadPhrases())
+    .catch(() => { /* 预热失败不阻塞页面；点词路径会捕获并提示加载失败 */ });
 }
 
 function str(value) {
@@ -86,31 +373,17 @@ function inflate(b64) {
   return new TextDecoder().decode(window.pako.inflate(bytes));
 }
 
+/** 基础词典是否已构建（瘦身主文件 inflate 完成）；分片由 loadDictPart 并入。 */
 function ensureDict() {
-  if (core) return core;
-  if (!dictData) return null;   // 数据仍在后台下载：同步查询按未就绪处理
-  const data = JSON.parse(inflate(dictData.DICTDATA));
-  core = {
-    dict: data.dict || {},
-    forms: data.forms || {},
-    ox: data.ox || {},
-    ec: data.ec || {},
-  };
-  try { Object.assign(core.dict, JSON.parse(inflate(dictData.DICTFIX))); } catch { /* ignore */ }
   return core;
 }
 
+/** 短语库未加载时返回 null，由 lookupPhraseAsync 负责先加载。 */
 function ensurePhrases() {
-  if (phrases) return phrases;
-  if (!dictData) return null;   // 数据仍在后台下载：同步查询按未就绪处理
-  phrases = JSON.parse(inflate(dictData.OXPHRASEDATA));
   return phrases;
 }
 
 function ensurePhraseVerbs() {
-  if (phraseVerbs) return phraseVerbs;
-  if (!dictData) return null;   // 数据仍在后台下载：同步查询按未就绪处理
-  phraseVerbs = JSON.parse(inflate(dictData.OXPHRASEPVDATA));
   return phraseVerbs;
 }
 
@@ -184,11 +457,12 @@ export function lookup(word) {
 }
 
 export function lookupPhrase(phrase) {
-  if (!core) return null;   // 短语库未就绪（后台下载中）：调用方有 fallback（保存原词）
+  if (!core) return null;   // 词库未就绪：调用方有 fallback（保存原词）
   const key = normalizePhrase(phrase);
   if (!key) return null;
   const ph = ensurePhrases();
   const pv = ensurePhraseVerbs();
+  if (!ph || !pv) return null;   // 短语分片未加载：由 lookupPhraseAsync 先加载
   if (ph[key]) return { lemma: key, entry: ph[key], src: 'phrase' };
   if (pv[key]) return { lemma: key, entry: pv[key], src: 'phrase' };
   const words = key.split(' ').filter(Boolean);
@@ -210,6 +484,26 @@ export function lookupPhrase(phrase) {
     if (pv[candidate]) return { lemma: candidate, entry: pv[candidate], src: 'phrase' };
   }
   return null;
+}
+
+/**
+ * 按需查词入口：先确保基础文件 + 该词可能命中的分片就绪，再走同步 lookup。
+ * UI 查词/长按必须走这个；同步 lookup 只查已加载进内存的部分。
+ */
+export async function lookupAsync(word) {
+  await ensureBase();
+  const w = cleanWord(word);
+  if (!w) return null;
+  const parts = partsForWord(w);
+  await Promise.all(parts.map((name) => loadDictPart(name)));
+  return lookup(w);
+}
+
+/** 按需查短语：懒加载 phrases.js（含 IDB 缓存）后再查。 */
+export async function lookupPhraseAsync(phrase) {
+  await ensureBase();
+  await loadPhrases();
+  return lookupPhrase(phrase);
 }
 
 function splitExample(raw) {
@@ -823,18 +1117,18 @@ export function bindDictLookup(root, options = {}) {
     const display = String(text || '').replace(/\s+/g, ' ').trim();
     if (!display) return;
     const isPhrase = /\s/.test(display);
-    // 点词/划选入口等待词库就绪（已就绪则 loadDictData 立即返回）；
-    // 等待超过 800ms 先在浮窗位置给「词典加载中」反馈，就绪后被下方正常浮窗覆盖。
+    // 点词/划选入口等待按需分片就绪；等待超过 800ms 先给「词典加载中」反馈，
+    // 就绪后被下方正常浮窗覆盖。已就绪的回忆命中不闪加载态。
     let loadingShown = false;
-    const loadingTimer = core ? null : setTimeout(() => {
+    const ready = isPhrase ? isPhraseReady() : isWordReady(display);
+    const loadingTimer = ready ? null : setTimeout(() => {
       loadingShown = true;
       showPopover(target, display, null, { savedWords: getSavedWords(), context, loading: true });
     }, 800);
     let result = null;
     let error = null;
     try {
-      await loadDictData();
-      result = isPhrase ? lookupPhrase(display) : lookup(display);
+      result = isPhrase ? await lookupPhraseAsync(display) : await lookupAsync(display);
     } catch (err) {
       console.error('查词失败', err);
       error = err;
@@ -1261,8 +1555,7 @@ async function openLongPressCard(word, target, opts) {
   let result = null;
   let error = null;
   try {
-    await loadDictData();
-    result = lookup(word);
+    result = await lookupAsync(word);
   } catch (err) {
     console.error('查词失败', err);
     error = err;

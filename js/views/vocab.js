@@ -5,6 +5,7 @@
 // 入口已整体移除（t0/t1/context_en 数据列保留，背词页仍在用）。
 
 import { listAllVocab, removeVocab, getVocabCloudState } from '../cloud.js';
+import { cachedPartCount, downloadFullDict, DICT_PART_TOTAL } from '../dict.js';
 import { playIconHtml } from '../icons.js';
 import { setDestroy } from '../state.js';
 import { esc, posAbbr, toast, toastErr } from '../util.js';
@@ -81,6 +82,17 @@ function renderItem(row) {
 
 export async function render(container) {
   container.innerHTML = `
+    <section class="card" id="vbDictCard">
+      <div class="row-between">
+        <h2 class="card-title">📚 离线词典</h2>
+        <span class="badge badge-yellow" id="vbDictState">检查中…</span>
+      </div>
+      <p class="small muted" style="margin:8px 0 10px">下载后无网络也能查词；按首字母分片缓存，27 片齐全即完整离线。</p>
+      <div class="row" style="align-items:center;gap:10px">
+        <button class="btn btn-sm" id="vbDictDownload" type="button">下载离线词典（约 8MB，建议 WiFi）</button>
+        <span class="small muted" id="vbDictProgress"></span>
+      </div>
+    </section>
     <section class="card">
       <h2 class="card-title">📖 生词本 <span class="badge badge-purple" id="vbCount">…</span></h2>
       <p class="small muted" id="vbStatus" hidden></p>
@@ -91,7 +103,51 @@ export async function render(container) {
   const list = container.querySelector('#vbList');
   const count = container.querySelector('#vbCount');
   const statusEl = container.querySelector('#vbStatus');
+  const dictState = container.querySelector('#vbDictState');
+  const dictBtn = container.querySelector('#vbDictDownload');
+  const dictProgress = container.querySelector('#vbDictProgress');
   let rows = [];
+  let dictBusy = false;
+
+  /** 顶部离线词典卡：IDB 已缓存片数 → 状态/按钮文案。 */
+  async function refreshDictCard() {
+    const cached = await cachedPartCount();
+    const complete = cached >= DICT_PART_TOTAL;
+    dictState.textContent = complete
+      ? '完整离线已就绪'
+      : cached > 0 ? `已缓存 ${cached}/${DICT_PART_TOTAL} 片` : '未下载';
+    if (!dictBusy) {
+      dictBtn.disabled = complete;
+      dictBtn.textContent = complete ? '已就绪' : '下载离线词典（约 8MB，建议 WiFi）';
+    }
+    return cached;
+  }
+
+  async function onDownloadDict() {
+    if (dictBusy) return;
+    dictBusy = true;
+    dictBtn.disabled = true;
+    dictProgress.textContent = '准备下载…';
+    try {
+      await downloadFullDict((done, total) => {
+        const pct = Math.round((done / total) * 100);
+        dictProgress.textContent = `${pct}%（${done}/${total}）`;
+        dictBtn.textContent = `下载中 ${pct}%`;
+      });
+      toast('离线词典已就绪，无网络也能查词');
+      dictProgress.textContent = '';
+    } catch (err) {
+      toastErr(err);
+      dictProgress.textContent = '下载失败，可重试';
+    }
+    dictBusy = false;
+    await refreshDictCard().catch(() => {});
+  }
+
+  dictBtn.addEventListener('click', onDownloadDict);
+  refreshDictCard().catch(() => {
+    dictState.textContent = '状态未知';
+  });
 
   // 清理注册先于下方任何 await：listAllVocab 拉取期间切路由时，
   // 下一页的 setDestroy 不至于被本页迟到的注册覆盖。

@@ -5,10 +5,12 @@
 // 键盘弹起（body.kb-open）时由 core.css 隐藏本播放器，避免与 --vk-height 预留冲突。
 
 import { fmtMs, PLAYBACK_RATES, snapToNearest, toast } from '../util.js';
+import { TRAIN_STEPS, STEP_LABELS, STEP_SHORT_LABELS } from './flow.js';
 
 const COLLAPSED_KEY = 'dl:player:collapsed';
 const RATE_KEY = 'dl:training:rate';
 const POLL_MS = 300;
+const CIRCLED = ['①', '②', '③', '④', '⑤'];
 
 export function readCollapsed(storage) {
   try { return storage?.getItem(COLLAPSED_KEY) === '1'; } catch { return false; }
@@ -16,6 +18,22 @@ export function readCollapsed(storage) {
 
 export function writeCollapsed(storage, collapsed) {
   try { storage?.setItem(COLLAPSED_KEY, collapsed ? '1' : '0'); } catch { /* ignore */ }
+}
+
+/** 手机播放器步骤行纯 HTML：紧凑药丸（序号徽标 + 短标签）。状态（done/current）由 syncSteps 更新。 */
+export function stepRowHtml() {
+  return TRAIN_STEPS.map((step, i) => `
+        <button type="button" class="dl-mp-step" data-step="${step}" title="${STEP_LABELS[step]}">
+          <span class="dl-mp-step-badge">${CIRCLED[i]}</span>
+          <span class="dl-mp-step-text">${STEP_SHORT_LABELS[step]}</span>
+        </button>`).join('');
+}
+
+/** 折叠态迷你条当前步骤文案：「② 精听」；未知步骤回退占位。 */
+export function miniStepText(step) {
+  const idx = TRAIN_STEPS.indexOf(step);
+  if (idx < 0) return '步骤';
+  return `${CIRCLED[idx]} ${STEP_SHORT_LABELS[step]}`;
 }
 
 /** 纯 HTML：测试可直接断言关键控件（data-role）。 */
@@ -30,6 +48,9 @@ export function playerBarHtml() {
         <button type="button" class="dl-mp-func" data-role="lang" title="中文/英文显隐" style="display:none">中英</button>
         <button type="button" class="dl-mp-func" data-role="collapse" title="收起播放器">⌄ 收起</button>
       </div>
+      <div class="dl-mp-steps" data-role="steps" role="group" aria-label="训练步骤">
+        ${stepRowHtml()}
+      </div>
       <input type="range" class="dl-mp-seek" data-role="seek" min="0" max="0" step="0.05"
              value="0" aria-label="播放进度">
       <div class="dl-mp-time"><span data-role="time">0:00 / 0:00</span></div>
@@ -42,6 +63,7 @@ export function playerBarHtml() {
       </div>
     </div>
     <div class="dl-mp-mini">
+      <button type="button" class="dl-mp-stepbtn" data-role="mini-step" title="切换训练步骤">① 听力 ▾</button>
       <button type="button" class="dl-mp-play" data-role="mini-play" title="播放/暂停">▶</button>
       <input type="range" class="dl-mp-seek" data-role="mini-seek" min="0" max="0" step="0.05"
              value="0" aria-label="播放进度">
@@ -75,6 +97,8 @@ export function createPlayerBar(ctx, {
   const loopBtn = $('[data-role="loop"]');
   const rateSel = $('[data-role="rate"]');
   const langBtn = $('[data-role="lang"]');
+  const stepsEl = $('[data-role="steps"]');
+  const miniStepBtn = $('[data-role="mini-step"]');
 
   let seeking = false;
   let pollId = 0;
@@ -113,6 +137,21 @@ export function createPlayerBar(ctx, {
     if (langBtn.style.display === 'none') return;
     langBtn.classList.toggle('on', Boolean(ctx.showEnglish && ctx.showChinese));
     langBtn.setAttribute('aria-pressed', String(Boolean(ctx.showEnglish && ctx.showChinese)));
+  }
+
+  /** 五步步骤行状态：当前=实色、已完成=勾色、未到=灰；迷你条同步当前步名。 */
+  function syncSteps() {
+    const current = ctx.currentStep || '';
+    stepsEl.querySelectorAll('.dl-mp-step').forEach((btn) => {
+      const step = btn.dataset.step;
+      const done = Boolean(ctx.flow && ctx.flow.isDone(step));
+      btn.classList.toggle('done', done);
+      btn.classList.toggle('current', step === current);
+      btn.setAttribute('aria-current', step === current ? 'step' : 'false');
+      const badge = btn.querySelector('.dl-mp-step-badge');
+      badge.textContent = done ? '✓' : CIRCLED[TRAIN_STEPS.indexOf(step)];
+    });
+    miniStepBtn.textContent = `${miniStepText(current)} ▾`;
   }
 
   function setCollapsed(collapsed) {
@@ -185,6 +224,22 @@ export function createPlayerBar(ctx, {
   const onCollapse = () => setCollapsed(true);
   const onExpand = () => setCollapsed(false);
 
+  // 步骤切换：复用 training.js 的 ctx.goStep（同顶部 stepper 语义，切步不重建播放器）。
+  const onStepClick = (event) => {
+    const btn = event.target instanceof Element ? event.target.closest('.dl-mp-step') : null;
+    if (!btn) return;
+    ctx.goStep(btn.dataset.step);
+  };
+
+  // 折叠态迷你条：展开播放器并把焦点定位到当前步，便于继续切换。
+  const onMiniStep = () => {
+    setCollapsed(false);
+    requestAnimationFrame(() => {
+      const current = stepsEl.querySelector('.dl-mp-step.current') || stepsEl.querySelector('.dl-mp-step');
+      if (current && typeof current.focus === 'function') current.focus({ preventScroll: true });
+    });
+  };
+
   const onAudioState = () => {
     syncPlayBtn();
     syncTime(ctx.player.nowMs());
@@ -204,6 +259,8 @@ export function createPlayerBar(ctx, {
   langBtn.addEventListener('click', onLang);
   $('[data-role="collapse"]').addEventListener('click', onCollapse);
   $('[data-role="expand"]').addEventListener('click', onExpand);
+  stepsEl.addEventListener('click', onStepClick);
+  miniStepBtn.addEventListener('click', onMiniStep);
   ctx.audio.addEventListener('play', onAudioState);
   ctx.audio.addEventListener('pause', onAudioState);
   ctx.audio.addEventListener('ended', onAudioState);
@@ -220,12 +277,14 @@ export function createPlayerBar(ctx, {
 
   const unsub = ctx.subscribe((type) => {
     if (type === 'zhchange' || type === 'enchange') syncLang();
+    else if (type === 'stepchange' || type === 'flowchange') syncSteps();
   });
 
   syncPlayBtn();
   syncTime(ctx.player.nowMs());
   syncLoop();
   syncLang();
+  syncSteps();
   measure();
   ro = typeof ResizeObserver === 'function' ? new ResizeObserver(measure) : null;
   if (ro) ro.observe(el);
@@ -250,6 +309,8 @@ export function createPlayerBar(ctx, {
       ctx.audio.removeEventListener('pause', onAudioState);
       ctx.audio.removeEventListener('ended', onAudioState);
       ctx.audio.removeEventListener('loadedmetadata', onAudioState);
+      stepsEl.removeEventListener('click', onStepClick);
+      miniStepBtn.removeEventListener('click', onMiniStep);
       el.remove();
       document.body.classList.remove('training-has-mp');
       document.documentElement.style.removeProperty('--dl-mp-h');

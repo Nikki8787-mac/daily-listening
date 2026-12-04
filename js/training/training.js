@@ -11,18 +11,10 @@ import { getCachedToken } from '../class-cloud.js';
 import { ttsSupported } from '../tts.js';
 import { esc, toast } from '../util.js';
 import { deriveLineWindows, padLineWindows } from './timing.js';
-import { createFlow, TRAIN_STEPS } from './flow.js';
+import { createFlow, TRAIN_STEPS, STEP_LABELS } from './flow.js';
 import { createRange } from './range.js';
 import { createShortcuts } from './shortcuts.js';
 import { createPlayerBar } from './player-bar.js';
-
-const STEP_LABELS = {
-  listening: '听力理解',
-  listen: '精听',
-  cloze: '听写',
-  shadow: '跟读',
-  recall: '复习',
-};
 
 // 缺模块时给出可读占位（mountStep 统一报错兜底）。
 const STEP_MODULES = {
@@ -259,6 +251,9 @@ export async function render(container, episodeId) {
     get currentUid() { return currentUid; },
     set currentUid(uid) { ctx.setCurrentUid(uid); },
 
+    /** 当前步骤 id（底部播放器步骤行与顶部 stepper 共用）。 */
+    get currentStep() { return currentStep; },
+
     getRow(uid) {
       return rowByUid.get(uid) || null;
     },
@@ -311,6 +306,7 @@ export async function render(container, episodeId) {
     completeStep(step, detail = {}) {
       flow.complete(step, detail);
       renderStepper();
+      emit('flowchange', { step });   // 底部播放器步骤行同步 done 勾色
     },
 
     /** 重新拉 lesson：原地重建 rows，保持当前句与当前步。 */

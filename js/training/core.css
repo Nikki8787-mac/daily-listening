@@ -198,6 +198,10 @@
   /* 手机无物理键盘：隐藏快捷键提示行 */
   .tr-keys { display: none; }
 
+  /* 五步步骤条并入底部播放器：手机端顶部隐藏，页面只留标题一行 */
+  .training-page .tr-stepper { display: none; }
+  .training-page .training-title .muted.small { display: none; }
+
   /* 375px 下步骤按钮收紧内边距，防横向溢出 */
   .tr-step { padding: 5px 7px; gap: 4px; }
 
@@ -266,6 +270,90 @@
 
   .dl-mp-rate { padding: 2px 4px; }
   .dl-mp-func[data-role="collapse"] { margin-left: auto; }
+
+  /* 五步步骤切换行（功能行与进度条之间）：紧凑药丸，当前实色 / 已完成勾色 / 未到灰 */
+  .dl-mp-steps {
+    display: flex;
+    align-items: stretch;
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+
+  .dl-mp-step {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 30px;
+    padding: 2px 3px;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+    background: var(--surface);
+    border: 2px solid #cfc6e3;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .dl-mp-step-badge {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    font-size: 10px;
+    line-height: 1;
+    background: var(--bg);
+    border-radius: 50%;
+  }
+
+  .dl-mp-step-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .dl-mp-step.done {
+    color: var(--ink);
+    background: #e2f7ec;
+    border-color: var(--ok);
+  }
+
+  .dl-mp-step.done .dl-mp-step-badge { color: #fff; background: var(--ok); }
+
+  .dl-mp-step.current {
+    color: #fff;
+    background: var(--brand);
+    border-color: var(--ink);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+
+  .dl-mp-step.current .dl-mp-step-badge { color: var(--purple-deep); background: #fff; }
+
+  /* 折叠态迷你条最左：当前步骤按钮，点击展开并定位到步骤行 */
+  .dl-mp-mini .dl-mp-stepbtn {
+    flex: none;
+    min-height: 36px;
+    padding: 0 7px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink);
+    background: var(--yellow);
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    box-shadow: 2px 2px 0 var(--ink);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* 让进度条让位给步骤按钮，避免小屏挤成省略号 */
+  .dl-mp-mini { gap: 6px; }
+  .dl-mp-mini .dl-mp-seek { min-width: 0; }
 
   .dl-mp-seek {
     width: 100%;

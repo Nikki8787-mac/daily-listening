@@ -7,6 +7,23 @@ import { toast } from '../util.js';
 
 export const TRAIN_STEPS = ['listening', 'listen', 'cloze', 'shadow', 'recall'];
 
+/** 步骤展示名（完整版用于顶部 stepper，短版用于手机播放器紧凑步骤行）。 */
+export const STEP_LABELS = {
+  listening: '听力理解',
+  listen: '精听',
+  cloze: '听写',
+  shadow: '跟读',
+  recall: '复习',
+};
+
+export const STEP_SHORT_LABELS = {
+  listening: '听力',
+  listen: '精听',
+  cloze: '听写',
+  shadow: '跟读',
+  recall: '复习',
+};
+
 const KEY_PREFIX = 'dl:training:flow:';
 
 function storageKey(episodeId) {
