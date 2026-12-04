@@ -42,12 +42,35 @@ function loadDictData() {
   return dictDataPromise;
 }
 
-// 模块装载即后台预热：动态 import 不阻塞当前页面渲染，就绪后同步查询直接命中。
-loadDictData().then(() => {
-  ensureDict();
-  ensurePhrases();
-  ensurePhraseVerbs();
-}).catch(() => { /* 预热失败不阻塞页面；点词路径会捕获并提示加载失败 */ });
+/**
+ * 是否自动预热 11MB 词库：仅本地桌面教师端。
+ * 公网（github.io 等非本地主机）与 ≤640px 手机不预热——避免抢占有限带宽拖慢
+ * 页面内容与音频下载；这些环境走点词/长按按需加载（loadDictData）即有「加载中」反馈。
+ */
+export function shouldWarmupDict(hostname, isMobile) {
+  const local = hostname === '127.0.0.1' || hostname === 'localhost';
+  return local && !isMobile;
+}
+
+export const SHOULD_WARMUP = (() => {
+  try {
+    const host = typeof location !== 'undefined' ? location.hostname : '';
+    const mobile = typeof matchMedia === 'function'
+      && matchMedia('(max-width:640px)').matches;
+    return shouldWarmupDict(host, mobile);
+  } catch {
+    return false;
+  }
+})();
+
+// 模块装载即后台预热（仅本地桌面）：动态 import 不阻塞当前页面渲染，就绪后同步查询直接命中。
+if (SHOULD_WARMUP) {
+  loadDictData().then(() => {
+    ensureDict();
+    ensurePhrases();
+    ensurePhraseVerbs();
+  }).catch(() => { /* 预热失败不阻塞页面；点词路径会捕获并提示加载失败 */ });
+}
 
 function str(value) {
   return value == null ? '' : String(value);

@@ -7,6 +7,7 @@
 import { api } from '../api.js';
 import { Player } from '../player.js';
 import { audio, setDestroy, rememberEpisode } from '../state.js';
+import { getCachedToken } from '../class-cloud.js';
 import { ttsSupported } from '../tts.js';
 import { esc, toast } from '../util.js';
 import { deriveLineWindows, padLineWindows } from './timing.js';
@@ -33,6 +34,17 @@ const STEP_MODULES = {
 };
 
 const CORE_CSS_KEY = 'trainingCoreCss';
+
+/** 本地教师端：仅 127.0.0.1/localhost 且无学生 token。学生端/公网不显示教师向头部按钮。 */
+function isLocalTeacher() {
+  if (typeof location === 'undefined') return false;
+  if (!['127.0.0.1', 'localhost'].includes(location.hostname)) return false;
+  // 手机视口不显示教师向按钮（学生手机场景；教师端为桌面）
+  if (typeof matchMedia === 'function' && matchMedia('(max-width:640px)').matches) return false;
+  let token = '';
+  try { token = getCachedToken(); } catch { token = ''; }
+  return !token;
+}
 
 /** core.css 动态注入（不改 index.html），幂等。 */
 function ensureCoreCss() {
@@ -127,8 +139,13 @@ export async function render(container, episodeId) {
   const player = new Player();
   player.setSentences(sentences);
   player.setLoopSentence(false);   // 区间点读由 range 负责停点，禁止 tick 拉回段首
-  if (hasAudio) player.load(audioUrl);
-  else if (useTTS) player.loadTTS(sentences);   // 无音频 → TTS 后端（逐句朗读）
+  if (hasAudio) {
+    // 训练页后台预缓冲音频（283KB 小文件）：进入页面即拉流，点播放时通常已就绪。
+    // 其他页面依赖默认 metadata，销毁时恢复，见 setDestroy。
+    audio.preload = 'auto';
+    window.__dlAudioPreload = audio.preload;   // 测试钩子：断言实际装载态
+    player.load(audioUrl);
+  } else if (useTTS) player.loadTTS(sentences);   // 无音频 → TTS 后端（逐句朗读）
   player.currentIdx = 0;
 
   const range = createRange(player);
@@ -144,10 +161,10 @@ export async function render(container, episodeId) {
           <h2 class="card-title">${esc(episode.title)} · 五步训练</h2>
           <p class="muted small">${esc(episode.title_zh || '听力理解 → 精听 → 听写 → 跟读 → 复习')}</p>
         </div>
-        <div class="row">
+        ${isLocalTeacher() ? `<div class="row">
           <button class="btn btn-sm" id="trRefresh" type="button" title="重新拉取课程内容">刷新内容</button>
           <a class="btn btn-sm" href="#/library">← 文库</a>
-        </div>
+        </div>` : ''}
       </div>
       <nav class="tr-stepper" id="trStepper" aria-label="训练步骤">
         ${TRAIN_STEPS.map((step, i) => `
@@ -326,6 +343,8 @@ export async function render(container, episodeId) {
       if (!rowByUid.has(currentUid)) currentUid = rows.length ? rows[0].uid : '';
       // 后端切换：refresh 后有原声 → 退出 TTS；仍无 → 保持/进入 TTS
       if (freshHasAudio) {
+        audio.preload = 'auto';
+        window.__dlAudioPreload = audio.preload;
         player.load(freshAudioUrl);            // 内部 _ttsExit
         player.setSentences(fresh.sentences);
       } else {
@@ -381,7 +400,8 @@ export async function render(container, episodeId) {
     if (!btn) return;
     ctx.goStep(btn.dataset.step);
   });
-  container.querySelector('#trRefresh').addEventListener('click', () => ctx.refreshLesson());
+  const refreshBtn = container.querySelector('#trRefresh');
+  if (refreshBtn) refreshBtn.addEventListener('click', () => ctx.refreshLesson());
 
   // ---- 初始步：hash step 优先，否则默认落在听力理解步（点导航进训练页即从听力理解开始）----
   const initialStep = stepFromHash() || 'listening';
@@ -395,6 +415,9 @@ export async function render(container, episodeId) {
     shortcuts.destroy();
     range.destroy();
     player.stop();
+    // 恢复全局 audio 的默认预加载策略，避免影响其他页面（study 等）。
+    audio.preload = 'metadata';
+    window.__dlAudioPreload = audio.preload;
   });
 
   await mountStep(initialStep);
