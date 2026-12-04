@@ -567,7 +567,7 @@ function oxFields(entry) {
 function normalizeEntry(result) {
   const out = {
     lemma: result?.lemma || '', uk: '', us: '', pos: '', zh: '', en: '',
-    enFull: '', syn: '', ex: '', exz: '', ph: '', extra: '', raw: '',
+    enFull: '', syn: '', ex: '', exz: '', ph: '', extra: '', raw: '', oxZh: '',
   };
   const entry = result?.entry;
   if (Array.isArray(entry)) {
@@ -605,6 +605,8 @@ function normalizeEntry(result) {
       if (!out.enFull) out.enFull = ox.enFull;
       if (!out.syn) out.syn = ox.syn;
       if (!out.extra) out.extra = ox.extra;
+      // 牛津中文释义单独暴露（长按摘要合并展示全部中文义项；详情区仍分区渲染，不改 zh）
+      out.oxZh = ox.zh;
     }
   } else if (typeof entry === 'string') {
     Object.assign(out, parsePhraseText(entry));
@@ -621,7 +623,7 @@ export function entryFields(result, fallbackWord = '') {
     uk: norm.uk,
     us: norm.us,
     pos: norm.pos,
-    zh: norm.zh,
+    zh: mergedZh(norm),   // 收藏生词落库也保存全部中文义项（核心+牛津去重合并）
     en: norm.en || norm.enFull || '',
     enFull: norm.enFull,
     ex: norm.ex,
@@ -873,11 +875,27 @@ function phraseBlock(ph) {
   </div>`;
 }
 
+/** 合并全部中文义项：核心词库 zh + 牛津中文 oxZh（去重，如 channel=海峡；（电视）频道）。
+ *  详情区与摘要共用，保证与原浮窗结构一致、内容更完整。 */
+export function mergedZh(norm = {}) {
+  const seen = new Set();
+  const parts = [];
+  [norm.zh, norm.oxZh].forEach((s) => {
+    const t = String(s || '').trim();
+    if (t && !seen.has(t)) {
+      seen.add(t);
+      parts.push(t);
+    }
+  });
+  return parts.join('；');
+}
+
 function renderBody(norm, { word = '', phrase = false } = {}) {
   const display = norm.lemma || word;
   const query = word && String(word).toLowerCase() !== String(display).toLowerCase()
     ? `<span class="cd-query">原词 ${esc(word)}</span>`
     : '';
+  const zhAll = mergedZh(norm);
   return `
     <div class="dict-head">
       <div class="cd-word">
@@ -888,7 +906,7 @@ function renderBody(norm, { word = '', phrase = false } = {}) {
       <button type="button" class="dict-star" data-word="${esc(display)}" title="收藏到生词本">☆</button>
     </div>
     ${norm.pos ? `<div class="cd-pos">${esc(norm.pos)}</div>` : ''}
-    ${norm.zh ? `<div class="cd-def">${esc(norm.zh)}</div>` : ''}
+    ${zhAll ? `<div class="cd-def">${esc(zhAll)}</div>` : ''}
     ${norm.en ? `<div class="cd-en"><span class="cd-lab">EN</span>${esc(norm.en)}</div>` : ''}
     ${norm.ex ? `<div class="cd-ex"><span class="cd-lab">例</span>${highlightExample(norm.ex, norm.lemma, display)}</div>` : ''}
     ${norm.exz ? `<div class="cd-exz">${esc(norm.exz)}</div>` : ''}

@@ -22,9 +22,14 @@ function posText(pos) {
   return abbr || String(pos || '').trim();
 }
 
-/** 摘要首行：中文释义优先，其次英文释义，再次词性。 */
+/** 摘要释义：合并核心词库中文 + 牛津中文（去重；如 channel=海峡+（电视）频道），
+ *  其次英文释义，再次词性。 */
 function summaryText(norm = {}) {
-  return String(norm.zh || norm.en || norm.enFull || posText(norm.pos) || '').trim();
+  const zhList = [norm.zh, norm.oxZh]
+    .map((s) => String(s || '').trim())
+    .filter(Boolean);
+  const zh = [...new Set(zhList)].join('；');
+  return zh || String(norm.en || norm.enFull || posText(norm.pos) || '').trim();
 }
 
 /**
