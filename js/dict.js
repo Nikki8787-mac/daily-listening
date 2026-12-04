@@ -1386,6 +1386,19 @@ async function lpToggleSave(btn) {
 }
 
 function lpOnCardClick(event) {
+  // 详情区「更多短语 (N)」展开/收起（与旧浮窗同逻辑，事件委托，重渲染后依然有效）
+  if (event.target instanceof Element && event.target.closest('.cd-ph-more')) {
+    const btn = event.target.closest('.cd-ph-more');
+    const box = btn.closest('.cd-ph');
+    const brief = box ? box.querySelector('.cd-ph-c') : null;
+    const full = box ? box.querySelector('.cd-ph-full') : null;
+    if (full) {
+      const open = !full.hidden;
+      full.hidden = open;
+      if (brief) brief.hidden = open;
+    }
+    return;
+  }
   // 旧浮窗 star 由 listen.js 的 document 委托处理；点后稍候回同步摘要收藏态。
   if (event.target instanceof Element && event.target.closest('.dict-star')) {
     setTimeout(() => { if (lpCurrent) lpUpdateSavedUi(); }, 0);
