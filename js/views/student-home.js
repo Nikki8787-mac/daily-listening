@@ -1,4 +1,4 @@
-// 学生端首页：身份门（注册 / token 恢复 / 退出）+ 四区块（问候 / 本周任务 / 我的本周 / 本周排行）。
+// 学生端首页：身份门（注册 / token 恢复 / 退出）+ 四区块（问候 / 老师发布过的文章 / 我的本周 / 本周排行）。
 // 数据全部走 class-cloud.js（云端为准，localStorage 只做便利缓存）；各区块独立异步加载，
 // 失败只在该区块显示「加载失败，点击重试」，不整页炸。身份变化后统一派发 hashchange，
 // 由 app.js 的 route() 重走 render（顺带刷新导航裁剪状态）。
@@ -6,7 +6,7 @@
 import {
   getCachedToken, setCachedToken, clearCachedToken,
   fetchStudentByToken, registerStudent,
-  fetchWeeklyTask, fetchClassCheckins,
+  fetchWeeklyTask, fetchPublishedEpisodes, fetchClassCheckins,
   computeLeaderboard, weeklyCalendar,
 } from '../class-cloud.js';
 import { SUPABASE_URL, SUPABASE_KEY } from '../cloud.js';
@@ -81,8 +81,27 @@ export function buildTitleMap(checkins) {
   return map;
 }
 
-const FLOW_KEY_PREFIX = 'dl:training:flow:'; // 与 training/flow.js 的 KEY_PREFIX 同值（该模块未导出，改前缀须两处同步）
+/**
+ * 发布流水行 → 去重后的篇目 id 数组（按 published_at 倒序，最新发布的排最前）。
+ * 同一 episode_id 被多次发布时取 published_at 最新的一条；同一时间并列按 id 升序稳定。
+ * 行缺 episode_id / 空串丢弃；非数组返回 []。
+ */
+export function uniqueByLatest(rows) {
+  const latest = new Map(); // id → published_at
+  (Array.isArray(rows) ? rows : []).forEach((row) => {
+    if (!row || !row.episode_id) return;
+    const id = String(row.episode_id).trim();
+    if (!id) return;
+    const at = String(row.published_at || '');
+    const prev = latest.get(id);
+    if (prev === undefined || at > prev) latest.set(id, at);
+  });
+  return [...latest.entries()]
+    .sort((a, b) => b[1].localeCompare(a[1]) || a[0].localeCompare(b[0]))
+    .map(([id]) => id);
+}
 
+const FLOW_KEY_PREFIX = 'dl:training:flow:'; // 与 training/flow.js 的 KEY_PREFIX 同值（该模块未导出，改前缀须两处同步）
 /**
  * 五步训练进度：localStorage 乐观缓存里该篇的已完成步数（0-5）。
  * 无记录（含 localStorage 不可用 / 脏数据）返回 null，调用方据此隐藏进度。
@@ -203,7 +222,7 @@ function renderHome(container, student) {
       <p class="muted">班级 ${esc(student.classCode)} · 第 ${weekNo} 周（按周一起算）</p>
     </section>
     <section class="card" id="stuTaskCard">
-      <h3 class="card-title">${navIconHtml('task', 18)} 本周任务</h3>
+      <h3 class="card-title">${navIconHtml('task', 18)} 老师发布过的文章</h3>
       <div class="stu-block"><p class="muted small">加载中…</p></div>
     </section>
     <section class="card" id="stuWeekCard">
@@ -244,18 +263,29 @@ async function runBlock(card, loader) {
   }
 }
 
-/** 区块一「本周任务」：周任务篇目卡片（标题 + 我的打卡状态 + 五步进度），点击进五步训练。 */
+/** 区块一「老师发布过的文章」：发布流水篇目卡片（标题 + 我的打卡状态 + 五步进度），点击进五步训练。 */
 async function loadTaskBlock(body, student, mondayISO, todayStr) {
-  const [task, checkins] = await Promise.all([
-    fetchWeeklyTask(student.classCode, mondayISO),
-    fetchClassCheckins(student.classCode),
-  ]);
+  const checkinsPromise = fetchClassCheckins(student.classCode);
+  checkinsPromise.catch(() => {}); // 防「未处理拒绝」告警；真正错误在下方 await 抛出
 
-  const ids = (task && Array.isArray(task.episode_ids))
-    ? task.episode_ids.map((v) => String(v || '').trim()).filter(Boolean)
-    : [];
+  let ids = [];
+  let fallbackNotice = '';
+  try {
+    // 数据源 = 发布流水（多次发布并存，教师删周任务也不消失），按 published_at 倒序去重。
+    ids = uniqueByLatest(await fetchPublishedEpisodes(student.classCode));
+  } catch (err) {
+    // 流水表未建（用户尚未执行 SQL）/ 网络失败：回退旧逻辑（本周单条周任务），不白屏。
+    console.warn('发布流水加载失败，回退本周任务', err);
+    const task = await fetchWeeklyTask(student.classCode, mondayISO);
+    ids = (task && Array.isArray(task.episode_ids))
+      ? task.episode_ids.map((v) => String(v || '').trim()).filter(Boolean)
+      : [];
+    fallbackNotice = '<p class="small muted" style="margin:0 0 10px">任务列表加载失败，已显示本周任务</p>';
+  }
+  const checkins = await checkinsPromise;
+
   if (!ids.length) {
-    body.innerHTML = '<p class="empty">老师还没有发布本周任务</p>';
+    body.innerHTML = `${fallbackNotice}<p class="empty">老师还没有发布文章</p>`;
     return;
   }
 
@@ -280,7 +310,7 @@ async function loadTaskBlock(body, student, mondayISO, todayStr) {
     if (row.date >= mondayISO && row.date <= sundayISO) weekEpSet.add(epId);
   });
 
-  body.innerHTML = `<div style="display:flex;flex-direction:column;gap:10px">${ids.map((id) => {
+  body.innerHTML = `${fallbackNotice}<div style="display:flex;flex-direction:column;gap:10px">${ids.map((id) => {
     const todayMin = todaySecByEp.has(id) ? Math.round(todaySecByEp.get(id) / 60) : null;
     const done = localFlowDoneCount(id); // null = 本机无训练记录，不显示进度
     return `

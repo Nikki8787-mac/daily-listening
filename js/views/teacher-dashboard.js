@@ -632,7 +632,7 @@ function renderDashboard(container, identity) {
 
     body.querySelectorAll('.td-hist-del').forEach((btn) => {
       btn.addEventListener('click', async () => {
-        if (!confirm(`确定删除 ${btn.dataset.week} 起的发布记录？（学生打卡记录保留）`)) return;
+        if (!confirm(`确定删除 ${btn.dataset.week} 起的发布记录？删除只是撤下本周面板，学生端仍保留该文章可复习，打卡记录不受影响。`)) return;
         btn.disabled = true;
         try {
           await deleteWeeklyTask(teacherCode, classCode, btn.dataset.week);

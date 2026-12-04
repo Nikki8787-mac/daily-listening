@@ -257,10 +257,30 @@ export async function fetchWeeklyTask(classCode, weekStartISO) {
 }
 
 /**
+ * 拉班级全部已发布篇目流水（学生端任务块数据源）：按 published_at 降序。
+ * 返回 published_episodes 原始行数组（含 episode_id/week_start/published_at）；
+ * 班级码为空返回 []。学生可读，无需口令校验。
+ */
+export async function fetchPublishedEpisodes(classCode) {
+  const clean = String(classCode || '').trim();
+  if (!clean) return [];
+  const params = new URLSearchParams();
+  params.set('class_code', `eq.${clean}`);
+  params.set('select', 'episode_id,week_start,published_at');
+  params.set('order', 'published_at.desc');
+  const rows = await request('GET', 'published_episodes', params);
+  return Array.isArray(rows) ? rows : [];
+}
+
+/**
  * 教师发布周任务（同一周重复发布 = 覆盖）。
  * 先 GET class_settings 比对 teacher_code，不匹配抛 Error('教师口令不正确')；
- * 通过后 POST weekly_tasks on_conflict=class_code,week_start merge。
- * 返回保存后的行；episodeIds 非数组/空串元素会被清洗。
+ * 通过后 POST weekly_tasks on_conflict=class_code,week_start merge；
+ * 成功后再 upsert published_episodes（on_conflict=class_code,episode_id）——
+ * published_episodes 是 append-only 发布流水，学生端按它出「老师发布过的文章」列表，
+ * 多次发布并存，教师删除 weekly_tasks 行也不影响学生端文章列表。
+ * 返回 weekly_tasks 保存行 + {publishedOk}（流水写失败不回滚周任务，
+ * publishedOk=false 时带 publishedError 供调用方提示）；episodeIds 非数组/空串元素会被清洗。
  */
 export async function publishWeeklyTask(teacherCode, classCode, weekStartISO, episodeIds) {
   const cleanClass = String(classCode || '').trim();
@@ -287,7 +307,34 @@ export async function publishWeeklyTask(teacherCode, classCode, weekStartISO, ep
     week_start: weekStartISO,
     episode_ids: list,
   }, 'resolution=merge-duplicates,return=representation');
-  return Array.isArray(saved) && saved.length ? saved[0] : null;
+  const row = Array.isArray(saved) && saved.length ? saved[0] : null;
+
+  // 发布流水：逐篇 upsert（append-only，学生端文章列表的数据源）。
+  // 显式带 published_at：merge-duplicates 更新时数据库 default 不生效，
+  // 由前端写入当前时间，保证重复发布后该篇排到学生端列表最前。
+  // 流水失败不回滚 weekly_tasks，只在返回值带 publishedOk:false + publishedError。
+  let publishedOk = true;
+  let publishedError = '';
+  if (list.length) {
+    try {
+      const flowParams = new URLSearchParams();
+      flowParams.set('on_conflict', 'class_code,episode_id');
+      const publishedAt = new Date().toISOString();
+      await request('POST', 'published_episodes', flowParams,
+        list.map((id) => ({
+          class_code: cleanClass,
+          episode_id: id,
+          week_start: weekStartISO,
+          published_at: publishedAt,
+        })), 'resolution=merge-duplicates,return=minimal');
+    } catch (err) {
+      publishedOk = false;
+      publishedError = err?.message || String(err);
+      console.warn('发布流水写入失败（weekly_tasks 已保存，学生端回退本周任务）', err);
+    }
+  }
+  if (!row) return null;
+  return publishedOk ? { ...row, publishedOk } : { ...row, publishedOk, publishedError };
 }
 
 /**
@@ -307,6 +354,8 @@ export async function fetchWeeklyTasks(classCode) {
 
 /**
  * 教师删除周任务发布记录（只删 weekly_tasks 行，不动 checkins）。
+ * 语义：仅「撤下周任务面板」的展示记录；published_episodes 发布流水保留——
+ * 学生端「老师发布过的文章」仍能看到并复习该文章，打卡记录也不受影响。
  * 先 GET class_settings 比对 teacher_code，不匹配抛 Error('教师口令不正确')
  * （与 publishWeeklyTask 同款口令校验）；通过后按 (class_code, week_start) DELETE。
  * 成功返回 {ok:true}。
