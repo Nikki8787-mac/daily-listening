@@ -222,6 +222,28 @@ body {
   box-shadow: 2px 2px 0 var(--ink);
 }
 
+/* 导航专属彩底胶囊图标（教师端顶栏）：实底彩块 + 白线 SVG（stroke=currentColor）。
+   颜色固定在 .ni-* 上而非继承 a 的文字色，因此选中态（.nav a.active 把 a 文字改深紫）
+   不会影响图标描边——白底胶囊上彩块依旧清晰。 */
+.nav .nav-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  margin-right: 5px;
+}
+.ni-today   { background: #f59e0b; color: #fff; }
+.ni-library { background: #10b981; color: #fff; }
+.ni-training{ background: #6c5ce7; color: #fff; }
+.ni-review  { background: #ef476f; color: #fff; }
+.ni-vocab   { background: #0ea5e9; color: #fff; }
+.ni-recite  { background: #f97316; color: #fff; }
+.ni-stats   { background: #22c55e; color: #fff; }
+.ni-teacher { background: #8b5cf6; color: #fff; }
+.ni-manage  { background: #64748b; color: #fff; }
+
 /* ---------------- 顶栏右侧：全局音色 + 字号/主题控件（js/global-ui.js 渲染） ----------------
    样式沿用题组控件原款（白底 + 深描边 + 硬投影），落在深紫顶栏上形成贴纸观感；
    .ui-top-controls 统一绝对定位右上角（不扰动品牌/导航流），窄屏转静态行避免与品牌重叠。 */
@@ -758,6 +780,8 @@ fieldset.disabled-zone legend {
   .ctrl-main { width: 50px; height: 50px; font-size: 21px; }
   /* 精听页：单列堆叠，控件换行不留横向溢出 */
   .study-layout, .study-main { gap: 12px; }
+  /* 手机断点：导航只留文字，彩底胶囊图标隐藏防挤爆 */
+  .nav .nav-ico { display: none; }
   .detail { padding: 11px 12px; }
   .detail .row, .loopbar, .gradebar { row-gap: 6px; }
   .btn { white-space: nowrap; }
