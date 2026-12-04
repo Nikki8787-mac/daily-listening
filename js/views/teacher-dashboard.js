@@ -12,6 +12,7 @@
 import {
   fetchClassSettings, ensureClassSettings,
   fetchClassCheckins, fetchWeeklyTasks, deleteWeeklyTask, publishWeeklyTask,
+  fetchPublishedEpisodes, recallPublishedEpisode,
   computeLeaderboard, periodKey,
 } from '../class-cloud.js';
 import { SUPABASE_URL, SUPABASE_KEY } from '../cloud.js';
@@ -579,16 +580,22 @@ function renderDashboard(container, identity) {
     validateDate();
   }
 
-  // ---------- 历史任务区：全部周任务新→旧 + 删除发布记录 ----------
+  // ---------- 历史任务区：全部周任务新→旧 + 删除发布记录 + 已发布文章撤回 ----------
 
   async function loadHistory(body) {
     const tasks = await fetchWeeklyTasks(classCode); // 失败 → 整块错误条（runBlock 兜底）
     const rows = (Array.isArray(tasks) ? tasks : [])
       .filter((t) => t && t.week_start)
       .sort((a, b) => String(b.week_start).localeCompare(String(a.week_start)));
-    if (!rows.length) {
-      body.innerHTML = '<p class="empty">还没有发布过任务</p>';
-      return;
+
+    // 已发布流水（学生端「老师发布过的文章」数据源）：含已从历史任务删除的散落篇目。
+    // 读取失败不拖垮历史任务区，只在区块内提示。
+    let published = [];
+    let publishedErr = '';
+    try {
+      published = await fetchPublishedEpisodes(classCode);
+    } catch (err) {
+      publishedErr = err?.message || String(err);
     }
 
     // 篇目标题：优先读文库 episodes 接口（与文库列表同源、含全部篇目，没人打卡的
@@ -607,28 +614,61 @@ function renderDashboard(container, identity) {
       } catch { /* 标题兜底失败 → id 兜底 */ }
     }
 
-    body.innerHTML = `
-      <div style="display:flex;flex-direction:column;gap:8px">
-        ${rows.map((t) => {
-          const label = historyRowLabel(String(t.week_start))
-            || { dateLabel: String(t.week_start), weekNo: 0, weekday: '' };
-          const ids = (Array.isArray(t.episode_ids) ? t.episode_ids : [])
-            .map((v) => String(v || '').trim()).filter(Boolean);
-          return `
-            <div style="border:2px solid var(--border);border-radius:10px;padding:8px 10px;background:var(--surface-2)">
-              <div class="row-between">
-                <b>${esc(label.dateLabel)} · 第 ${label.weekNo} 周 · ${esc(label.weekday)}</b>
-                <button class="btn btn-sm td-hist-del" data-week="${esc(String(t.week_start))}" type="button">删除</button>
-              </div>
-              <div class="row" style="flex-wrap:wrap;gap:6px;margin-top:6px">
-                ${ids.length ? ids.map((id) => `
-                  <span class="small" style="border:1px solid var(--border);border-radius:999px;padding:2px 8px;background:var(--surface-2)">${esc(titleMap.get(id) || id)}</span>`).join('')
-                  : '<span class="small muted">（无篇目）</span>'}
-              </div>
-            </div>`;
-        }).join('')}
-      </div>
-      <p class="small muted" style="margin:8px 0 0">删除只移除发布记录，学生已练的打卡记录保留。</p>`;
+    const titleOf = (id) => titleMap.get(String(id)) || String(id || '');
+    // 篇目 chip + 撤回按钮（历史区与「已发布文章」区共用）。
+    const chipsHtml = (ids) => ids.map((id) => `
+      <span class="small" style="display:inline-flex;align-items:center;gap:4px;border:1px solid var(--border);border-radius:999px;padding:2px 4px 2px 8px;background:var(--surface-2)">${esc(titleOf(id))}<button class="btn btn-sm td-recall" data-ep="${esc(id)}" type="button" style="padding:0 6px;font-size:12px;line-height:1.5">撤回</button></span>`).join('');
+
+    const historyHtml = rows.length
+      ? `<div style="display:flex;flex-direction:column;gap:8px">
+          ${rows.map((t) => {
+            const label = historyRowLabel(String(t.week_start))
+              || { dateLabel: String(t.week_start), weekNo: 0, weekday: '' };
+            const ids = (Array.isArray(t.episode_ids) ? t.episode_ids : [])
+              .map((v) => String(v || '').trim()).filter(Boolean);
+            return `
+              <div style="border:2px solid var(--border);border-radius:10px;padding:8px 10px;background:var(--surface-2)">
+                <div class="row-between">
+                  <b>${esc(label.dateLabel)} · 第 ${label.weekNo} 周 · ${esc(label.weekday)}</b>
+                  <button class="btn btn-sm td-hist-del" data-week="${esc(String(t.week_start))}" type="button">删除</button>
+                </div>
+                <div class="row" style="flex-wrap:wrap;gap:6px;margin-top:6px">
+                  ${ids.length ? chipsHtml(ids) : '<span class="small muted">（无篇目）</span>'}
+                </div>
+              </div>`;
+          }).join('')}
+        </div>`
+      : '<p class="empty">还没有发布过任务</p>';
+
+    const publishedIds = published
+      .map((r) => String(r?.episode_id || '').trim()).filter(Boolean);
+    const publishedHtml = `
+      <details class="td-published" style="margin-top:10px">
+        <summary class="small" style="cursor:pointer">已发布文章（学生可见）${publishedIds.length ? ` · ${publishedIds.length} 篇` : ''}</summary>
+        <div class="row" style="flex-wrap:wrap;gap:6px;margin-top:6px">
+          ${publishedIds.length ? chipsHtml(publishedIds) : '<span class="small muted">（暂无）</span>'}
+        </div>
+        ${publishedErr ? `<p class="small muted" style="margin:6px 0 0">流水读取失败：${esc(publishedErr)}</p>` : ''}
+      </details>`;
+
+    body.innerHTML = `${historyHtml}${publishedHtml}
+      <p class="small muted" style="margin:8px 0 0">删除只移除发布记录，学生已练的打卡记录保留；撤回后学生端不再显示该文章，学生的训练记录与打卡同样不受影响。</p>`;
+
+    body.querySelectorAll('.td-recall').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const epId = btn.dataset.ep;
+        if (!confirm(`撤回后学生端不再显示《${titleOf(epId)}》；学生的训练记录与打卡不受影响。确定撤回？`)) return;
+        btn.disabled = true;
+        try {
+          await recallPublishedEpisode(teacherCode, classCode, epId);
+          toast('已撤回，学生端已同步移除');
+          runBlock(historyCard, loadHistory);
+        } catch (err) {
+          toastErr(err); // 含口令错误提示（教师码被改等）
+          btn.disabled = false;
+        }
+      });
+    });
 
     body.querySelectorAll('.td-hist-del').forEach((btn) => {
       btn.addEventListener('click', async () => {

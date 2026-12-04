@@ -381,6 +381,66 @@ export async function deleteWeeklyTask(teacherCode, classCode, weekStartISO) {
   return { ok: true };
 }
 
+/**
+ * 教师撤回已发布篇目（发错文章的纠错路径）。
+ * 语义：撤回 = 学生端「老师发布过的文章」不再显示；学生的训练记录、打卡
+ * （checkins）与本机五步进度完全不受影响（只动发布流水与周面板，不碰 checkins）。
+ * 口令校验与 deleteWeeklyTask 同款（GET class_settings 比对 teacher_code）。
+ * 校验通过后：
+ *   a. DELETE published_episodes?class_code=eq.X&episode_id=eq.Y（学生端列表数据源）；
+ *   b. GET weekly_tasks 全量，逐行把 episode_ids 中的该篇剔除：有剩余 → PATCH
+ *      episode_ids；剔除后为空数组 → 直接 DELETE 该周行。
+ * 返回 {ok:true, removed:n}，n 为受影响（PATCH/DELETE）的 weekly_tasks 行数。
+ */
+export async function recallPublishedEpisode(teacherCode, classCode, episodeId) {
+  const cleanClass = String(classCode || '').trim();
+  const cleanCode = String(teacherCode || '').trim();
+  const cleanEp = String(episodeId || '').trim();
+  if (!cleanClass || !cleanEp) throw httpError(400, '班级码与篇目 ID 不能为空');
+
+  // 教师口令校验：与 class_settings.teacher_code 明文比对（与 deleteWeeklyTask 同款）。
+  const settingParams = new URLSearchParams();
+  settingParams.set('class_code', `eq.${cleanClass}`);
+  settingParams.set('limit', '1');
+  const settingRows = await request('GET', 'class_settings', settingParams);
+  const setting = Array.isArray(settingRows) && settingRows.length ? settingRows[0] : null;
+  if (!setting || String(setting.teacher_code || '') !== cleanCode) {
+    throw httpError(403, '教师口令不正确');
+  }
+
+  // a. 删发布流水行（学生端列表随之不再显示该篇）。
+  const flowParams = new URLSearchParams();
+  flowParams.set('class_code', `eq.${cleanClass}`);
+  flowParams.set('episode_id', `eq.${cleanEp}`);
+  await request('DELETE', 'published_episodes', flowParams);
+
+  // b. 从各周 weekly_tasks.episode_ids 中剔除该篇（周面板保持一致）。
+  const taskParams = new URLSearchParams();
+  taskParams.set('class_code', `eq.${cleanClass}`);
+  taskParams.set('select', 'id,episode_ids');
+  const tasks = await request('GET', 'weekly_tasks', taskParams);
+
+  let removed = 0;
+  for (const task of (Array.isArray(tasks) ? tasks : [])) {
+    if (!task || task.id == null) continue;
+    const ids = Array.isArray(task.episode_ids)
+      ? task.episode_ids.map((v) => String(v || '').trim()).filter(Boolean)
+      : [];
+    if (!ids.includes(cleanEp)) continue;
+
+    const rowParams = new URLSearchParams();
+    rowParams.set('id', `eq.${task.id}`);
+    const next = ids.filter((id) => id !== cleanEp);
+    if (!next.length) {
+      await request('DELETE', 'weekly_tasks', rowParams); // 空周行无展示意义，直接删
+    } else {
+      await request('PATCH', 'weekly_tasks', rowParams, { episode_ids: next }, 'return=minimal');
+    }
+    removed += 1;
+  }
+  return { ok: true, removed };
+}
+
 // ---------- 班级设置（教师口令门） ----------
 
 /**
