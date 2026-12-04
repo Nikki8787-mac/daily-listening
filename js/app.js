@@ -3,6 +3,7 @@
 
 import { initUiControls } from './global-ui.js';
 import { initCheckinReporter } from './checkin-reporter.js';
+import { initVirtualKeyboard } from './virtual-keyboard.js';
 import { runDestroy, lastEpisode } from './state.js';
 import { esc } from './util.js';
 import { getCachedToken } from './class-cloud.js';
@@ -115,5 +116,6 @@ async function route() {
 
 initUiControls();   // 全站字号/主题：装载持久值并渲染顶栏控件（路由初始化前完成，避免首屏闪默认值）
 initCheckinReporter();   // 学生打卡打点：监听共享音频计时心跳上报（无学生身份时内部静默不启用）
+initVirtualKeyboard();   // 手机端英文内置键盘：训练/背词输入框聚焦时弹出，桌面端不初始化
 window.addEventListener('hashchange', route);
 route();
