@@ -8,6 +8,7 @@ import { api } from '../api.js';
 import { esc, toast, toastErr, originalBadge } from '../util.js';
 import { getCachedToken } from '../class-cloud.js';
 import { trashIconHtml } from '../icons.js';
+import { shortNameToFriendly } from '../tts.js';
 
 const LIMIT = 20;
 
@@ -19,6 +20,32 @@ function readGlobalTtsVoice() {
   let stored = '';
   try { stored = String(localStorage.getItem(TTS_VOICE_KEY) || '').trim(); } catch { /* ignore */ }
   return (!stored || stored === 'auto') ? TTS_AUTO_ID : stored;
+}
+
+/**
+ * 顶栏音色偏好 → 合成按钮显示名（纯函数，导出供测试）：
+ * 'auto'/空 → 'Jenny'（默认回落音色）；edge-tts ShortName → 剥前缀尾缀拆词并
+ * 首字母大写（en-US-EmmaMultilingualNeural → 'Emma Multilingual'）；其余杂值 → '所选音色'。
+ */
+export function voiceLabel(stored) {
+  const raw = String(stored ?? '').trim();
+  if (!raw || raw === 'auto') return 'Jenny';
+  const friendly = shortNameToFriendly(raw);
+  if (!friendly) return '所选音色';
+  return friendly.split(/\s+/).map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
+}
+
+/** 音频来源徽标（audio_kind 来自 GET /api/episodes 列表）：'tts'=已合成 /
+ *  'external'=外部原声 / null=无音频。badge 类现成色只有 yellow/teal/pink/red/purple，
+ *  绿与蓝项目里没有，用内联 style 保证三色可辨；统一挂 audio-kind-badge 便于合成后原地刷新。 */
+function audioKindBadge(item) {
+  if (item.audio_kind === 'tts') {
+    return '<span class="badge audio-kind-badge" style="background:var(--ok);color:#fff">🔊 已合成</span>';
+  }
+  if (item.audio_kind === 'external') {
+    return '<span class="badge audio-kind-badge" style="background:#e4f2ff">🎙 BBC 原声</span>';
+  }
+  return '<span class="badge badge-yellow audio-kind-badge">⚠ 无音频</span>';
 }
 
 // ---------- 待发布暂存（纯函数导出供测试 / 教师端复用） ----------
@@ -101,6 +128,11 @@ export async function render(container) {
   async function synthEpisode(row) {
     const episodeId = row.dataset.ep;
     const btn = row.querySelector('.tts-synth');
+    // BBC 教材原声篇：合成将整篇覆盖原声且不可恢复，先确认；tts/无音频篇保持一键直合。
+    if (row.dataset.kind === 'external'
+      && !window.confirm('这篇用的是 BBC 教材原声。点「确定」将用顶栏所选音色重新合成整篇 mp3，并覆盖替换原声（原声不可恢复）。继续吗？')) {
+      return;
+    }
     const voice = readGlobalTtsVoice();
     const label = btn.textContent;
     btn.disabled = true;
@@ -118,6 +150,9 @@ export async function render(container) {
       }
       const seconds = data?.duration_ms ? (data.duration_ms / 1000).toFixed(1) : '?';
       toast(`合成完成：${seconds}s，已更新该篇音频（可导出静态包）`);
+      // 徽标原地刷新：合成后该篇 audio 资产必为本次 /media/tts- mp3，external/null 都变「已合成」
+      const badge = btn.closest('.ep-card')?.querySelector('.audio-kind-badge');
+      if (badge) badge.outerHTML = audioKindBadge({ audio_kind: 'tts' });
     } catch (err) {
       toastErr(err);
     } finally {
@@ -129,8 +164,8 @@ export async function render(container) {
   function ttsControlsHtml(item) {
     if (!localOnly) return '';
     return `
-      <div class="row tts-controls" data-ep="${esc(item.id)}" style="margin-top:8px">
-        <button class="btn btn-sm tts-synth" type="button" title="用顶栏所选音色合成整篇 mp3，供学生端静态包播放">✨ 合成并打包</button>
+      <div class="row tts-controls" data-ep="${esc(item.id)}" data-kind="${esc(item.audio_kind ?? '')}" style="margin-top:8px">
+        <button class="btn btn-sm tts-synth" type="button" title="用顶栏所选音色重新合成整篇 mp3 并替换当前音频">✨ 用 ${esc(voiceLabel(readGlobalTtsVoice()))} 合成并打包</button>
       </div>`;
   }
 
@@ -157,7 +192,7 @@ export async function render(container) {
         <p class="ep-desc">${esc((item.description_zh || item.description || '').slice(0, 90))}</p>
         ${ttsControlsHtml(item)}
         <div class="row-between">
-          <span class="small muted">${item.sentence_count} 句 · ${item.push_date || item.published_at.slice(0, 10)}</span>
+          <span class="small muted">${item.sentence_count} 句 · ${item.push_date || item.published_at.slice(0, 10)} ${audioKindBadge(item)}</span>
           <div class="row">
             ${publishBtnHtml(item, pendingIds)}
             ${deleteBtnHtml(item)}
