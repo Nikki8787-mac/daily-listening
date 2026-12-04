@@ -191,6 +191,9 @@
    桌面（>640px）隐藏，各步自带 .tr-transport 保持现状。 */
 .dl-mp { display: none; }
 
+/* 听写步自带底部工具栏：隐藏全局播放器，底部留白交给 practice.css 的工具栏规则 */
+body.training-cloze .dl-mp { display: none; }
+
 @media (max-width: 640px) {
   /* 各步自带传输条在手机隐藏，统一用底部播放器 */
   .tr-transport { display: none; }

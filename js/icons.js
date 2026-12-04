@@ -31,6 +31,29 @@ export function navIconHtml(name, size = 16) {
   return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths}</svg>`;
 }
 
+// 训练页听写底部工具栏图标（Lucide 细线风格，24 viewBox，currentColor）。
+// 仅听写步使用；播放/暂停、上一句/下一句、灯泡（查看答案）、星标（收藏）。
+const TRAINING_ICON_PATHS = {
+  // lucide: skip-back —— 竖线 + 双三角（上一句）
+  prev: '<path d="M19 18V6l-7 6 7 6z"/><path d="M12 18V6l-7 6 7 6z"/><path d="M3 5v14"/>',
+  // lucide: skip-forward —— 双三角 + 竖线（下一句）
+  next: '<path d="M5 6v12l7-6-7-6z"/><path d="M12 6v12l7-6-7-6z"/><path d="M21 5v14"/>',
+  // lucide: play / pause
+  play: '<path d="m6 3 14 9-14 9V3z"/>',
+  pause: '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
+  // lucide: lightbulb —— 查看答案
+  bulb: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .5 2.2 1.5 3.5.8.8 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+  // lucide: star —— 收藏（难句）
+  star: '<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/>',
+};
+
+/** 听写步工具栏图标（细线 SVG，currentColor 继承按钮色）。未知 name 返回空串。 */
+export function trainingIconHtml(name, size = 24) {
+  const paths = TRAINING_ICON_PATHS[name];
+  if (!paths) return '';
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths}</svg>`;
+}
+
 /** 删除按钮细线垃圾桶图标（Lucide trash-2 风格，currentColor 跟随按钮文字色）。 */
 export function trashIconHtml(size = 16) {
   return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>`;

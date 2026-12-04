@@ -109,6 +109,126 @@
 
 .tr-tok { white-space: pre-wrap; }
 
+/* 行内挖空输入（参考 App 听写界面）：透明底、实线下划线、按答案词长定宽。
+   选择器带 .tr-cloze-text 前缀，压过 app.css 的 input[type="text"] 通用表单样式。 */
+.tr-cloze-text input.tr-blank-input {
+  display: inline-block;
+  width: auto;
+  min-width: 2ch;
+  max-width: 100%;
+  margin: 0 2px;
+  padding: 0 4px;
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  font-size: inherit;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--ink);
+}
+
+.tr-cloze-text input.tr-blank-input:focus {
+  outline: none;
+  border-bottom-color: var(--purple);
+}
+
+/* 判分后：正确空绿字，错误/漏写保持默认黑字；整句只读 */
+.tr-cloze-text input.tr-blank-input.ok {
+  color: var(--ok);
+  border-bottom-color: var(--ok);
+}
+
+.tr-cloze-text input.tr-blank-input[readonly] { cursor: default; }
+
+/* 听写卡去外层大边框/阴影，行距紧凑 */
+.tr-cloze-card {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 2px 0 0;
+}
+
+.tr-cloze-head {
+  gap: 6px;
+  margin-bottom: 2px;
+  min-height: 20px;
+}
+
+.tr-cloze-text { line-height: 1.9; }
+
+/* 底部固定工具栏（听写步专用，不可折叠；贴纸风：纸色底 + 上边框） */
+.tr-cloze-toolbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 880;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 4px;
+  padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px));
+  background: var(--paper);
+  border-top: 2px solid var(--ink);
+}
+
+.tr-cloze-tool {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tr-cloze-tool:active { background: rgba(108, 92, 231, .12); }
+
+.tr-cloze-tool:disabled { opacity: .4; cursor: default; }
+
+.tr-cloze-tool.on { color: var(--purple-deep); }
+
+/* 收藏态：星标实心 */
+.tr-cloze-tool.on svg { fill: currentColor; }
+
+/* 内容区给固定工具栏留高（safe-area 已含在工具栏 padding） */
+body.training-cloze {
+  padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+}
+
+/* 播放器在听写步隐藏（body 仍带 training-has-mp），留白只按工具栏 */
+body.training-cloze.training-has-mp {
+  padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+}
+
+/* 键盘弹起：工具栏上移到键盘上方，body 同时预留键盘 + 工具栏高度 */
+body.kb-open .tr-cloze-toolbar { bottom: var(--vk-height, 0px); }
+
+body.kb-open.training-cloze {
+  padding-bottom: calc(var(--vk-height, 280px) + 64px);
+}
+
+body.kb-open.training-cloze.training-has-mp {
+  padding-bottom: calc(var(--vk-height, 280px) + 64px);
+}
+
+body.kb-open .tr-cloze-text .tr-blank-input {
+  scroll-margin-bottom: calc(var(--vk-height, 240px) + 80px);
+}
+
+
 /* 挖空位：下划线 + 最小宽度，判分后按状态着色 */
 .tr-blank {
   display: inline-block;

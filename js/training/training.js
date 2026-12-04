@@ -215,6 +215,8 @@ export async function render(container, episodeId) {
     }
     range.stop();
     currentStep = step;
+    // 听写步自带底部固定工具栏，与全局 player-bar 二选一（其余步骤不变）
+    document.body.classList.toggle('training-cloze', step === 'cloze');
     if (keysEl) keysEl.hidden = step === 'recall';
     host.innerHTML = '<p class="muted small tr-loading">加载中…</p>';
     renderStepper();
@@ -407,6 +409,7 @@ export async function render(container, episodeId) {
       stepCleanup = null;
     }
     playerBar.destroy();
+    document.body.classList.remove('training-cloze');
     subscribers.clear();
     shortcuts.destroy();
     range.destroy();
