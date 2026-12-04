@@ -1,0 +1,225 @@
+/* ============================================================
+   训练页长按查词 UI（仅精听步启用）：
+   - .dl-lp-card：从屏幕顶部下拉的词典卡（摘要 +「查看详情」折叠）
+   - .dl-lp-menu：长按位置上方的小气泡（复制 / 标记）
+   用户定案（2026-12-04）：现有浮窗内容不增不减、配色/字体/边框/按钮样式全部沿用
+   dict.css 的贴纸风（米色纸卡 / 黑描边 / 硬投影）；唯一变化是位置改为顶部下拉 +
+   摘要与「查看详情」折叠。旧查词浮窗（study/dictation）不受影响。
+   ============================================================ */
+
+.dl-lp-card {
+  --lp-ink: #171426;
+  --lp-ink-2: #3b3852;
+  --lp-paper: #fffdf4;
+  --lp-paper-2: #f7f3e6;
+  --lp-purple: #4a1fb8;
+  --lp-muted: #4a4560;
+
+  position: fixed;
+  z-index: 2000;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+  background: var(--lp-paper);
+  border: 3px solid var(--lp-ink);
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+  box-shadow: 0 6px 0 rgba(23, 20, 38, .9), 0 10px 28px rgba(23, 20, 38, .22);
+  color: var(--lp-ink);
+  font-size: 16px;
+  line-height: 1.5;
+  transform: translateY(calc(-100% - 24px));
+  transition: transform .26s cubic-bezier(.22, .9, .32, 1);
+  pointer-events: none;
+  will-change: transform;
+  max-height: 70vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.dl-lp-card.show {
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.dl-lp-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.dl-lp-wordbox { flex: 1 1 auto; min-width: 0; }
+
+.dl-lp-word {
+  margin: 4px 0 0;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--lp-purple);
+  overflow-wrap: anywhere;
+}
+
+.dl-lp-lemma {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--lp-muted);
+}
+
+.dl-lp-phon {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+  font-family: "Times New Roman", "PingFang SC", serif;
+  font-size: 15px;
+  color: var(--lp-ink-2);
+}
+
+.dl-lp-phon-item b {
+  margin-right: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b5ea8;
+}
+
+/* 关闭钮沿用旧浮窗 .dict-close 的透明圆形样式 */
+.dl-lp-close {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  margin-top: 2px;
+  padding: 0;
+  font-size: 22px;
+  line-height: 1;
+  color: #5f5a4c;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.dl-lp-close:hover { color: var(--lp-purple); background: rgba(23, 20, 38, .1); }
+
+.dl-lp-speak {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0 2px;
+}
+
+/* 发音/收藏/详情按钮：统一沿用旧浮窗贴纸按钮（白底 + 黑描边 + 硬投影） */
+.dl-lp-speak button,
+.dl-lp-save,
+.dl-lp-detail-btn {
+  padding: 5px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--lp-ink);
+  background: #fff;
+  border: 2px solid var(--lp-ink);
+  border-radius: 8px;
+  box-shadow: 2px 2px 0 var(--lp-ink);
+  cursor: pointer;
+}
+
+.dl-lp-speak button:active,
+.dl-lp-save:active:not(:disabled),
+.dl-lp-detail-btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--lp-ink); }
+
+/* 摘要首行释义：一行截断，完整内容在「查看详情」里（与现有浮窗一致）。 */
+.dl-lp-summary {
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--lp-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dl-lp-summary[data-state="muted"] {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--lp-muted);
+}
+
+.dl-lp-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* 收藏按钮沿用旧浮窗 star 的配色：默认白底，已收藏浅黄底 */
+.dl-lp-save { color: var(--lp-purple); }
+.dl-lp-save.on { color: #7a5200; background: #fff2c2; }
+.dl-lp-save:disabled { opacity: .5; cursor: default; }
+
+.dl-lp-detail-btn { margin-left: auto; color: var(--lp-purple); }
+
+/* ---------------- 「查看详情」：复用现有浮窗的全部内容与样式 ----------------
+   dict.js 把 renderBody 的原始 HTML 放进 .dict-content，并给外层加 .dict-popover
+   以继承 dict.css 的字段样式；这里只把浮窗容器本身（fixed/描边/投影/动画）还原为内联块。 */
+.dl-lp-details.dict-popover {
+  position: static;
+  z-index: auto;
+  width: auto;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+  margin: 10px 0 0;
+  padding: 10px 0 0;
+  background: transparent;
+  border: 0;
+  border-top: 2px dashed rgba(23, 20, 38, .3);
+  border-radius: 0;
+  box-shadow: none;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition: none;
+}
+
+.dl-lp-details.dict-popover[hidden] { display: none; }
+.dl-lp-details.dict-popover::before { display: none; }
+
+.dl-lp-details .dict-content {
+  max-height: none;
+  overflow: visible;
+}
+
+.dl-lp-details .cd-word { cursor: default; }
+
+/* ---------------- 词旁小菜单（复制 / 标记）：同一套贴纸风 ---------------- */
+.dl-lp-menu {
+  position: fixed;
+  z-index: 2100;
+  display: none;
+  gap: 6px;
+  padding: 6px;
+  background: var(--dict-paper, #fffdf4);
+  border: 2.5px solid #171426;
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 #171426;
+}
+
+.dl-lp-menu.show { display: flex; }
+
+.dl-lp-menu button {
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  color: #171426;
+  background: #fff;
+  border: 2px solid #171426;
+  border-radius: 9px;
+  box-shadow: 1px 1px 0 #171426;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dl-lp-menu button:active { transform: translate(1px, 1px); box-shadow: 0 0 0 #171426; }
+
+.dl-lp-menu button.on { color: #7a5200; background: #fff2c2; }

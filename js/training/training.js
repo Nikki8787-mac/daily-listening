@@ -13,6 +13,7 @@ import { deriveLineWindows, padLineWindows } from './timing.js';
 import { createFlow, TRAIN_STEPS } from './flow.js';
 import { createRange } from './range.js';
 import { createShortcuts } from './shortcuts.js';
+import { createPlayerBar } from './player-bar.js';
 
 const STEP_LABELS = {
   listening: '听力理解',
@@ -217,10 +218,13 @@ export async function render(container, episodeId) {
       host.innerHTML = '';
       const cleanup = mod.mount(ctx, host);
       stepCleanup = typeof cleanup === 'function' ? cleanup : null;
+      // 底部播放器「中英显隐」只在有该功能的步骤显示（当前仅精听步有 tlEn/tlZh）
+      playerBar.setLangAvailable(Boolean(host.querySelector('#tlEn, #tlZh')));
       renderStepper();
     } catch (err) {
       console.error(`步骤 ${step} 加载失败`, err);
       host.innerHTML = `<div class="banner banner-warn">「${esc(STEP_LABELS[step])}」步骤暂不可用：${esc(err.message)}</div>`;
+      playerBar.setLangAvailable(false);
       stepCleanup = null;
     }
   }
@@ -358,6 +362,10 @@ export async function render(container, episodeId) {
     },
   };
 
+  // ---- 手机底部播放器（≤640px 显示；桌面由 CSS 隐藏，保留各步自带传输条）----
+  // 挂在 body 上随步切换不重建，播放/进度/倍速/循环状态跨步骤保持。
+  const playerBar = createPlayerBar(ctx);
+
   // ---- 引擎回调 ----
   // 整篇播放时句级跟随：把当前句带到该句首行；区间点读中（range.active）不抢高亮。
   player.onSentenceChange = (idx) => {
@@ -382,6 +390,7 @@ export async function render(container, episodeId) {
       try { stepCleanup(); } catch (err) { console.error('步骤清理失败', err); }
       stepCleanup = null;
     }
+    playerBar.destroy();
     subscribers.clear();
     shortcuts.destroy();
     range.destroy();

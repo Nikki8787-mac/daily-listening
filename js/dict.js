@@ -4,6 +4,11 @@
 // 下载完成前同步查询（lookup/lookupPhrase）返回 null，点词/划选路径会等待就绪。
 // 浮窗支持：点词/划选短语、音标、词性、中英释义、例句、收藏、点外部关闭；
 // 再点同词收起、拖动词头移动并粘滞、双击词头恢复自动定位。
+// 训练页（精听）另用 bindLongPressLookup：长按 500ms 弹顶部下拉词典卡 + 词旁复制/标记气泡，
+// 短点放行给行点读；旧 bindDictLookup 保持原样，study/dictation 零影响。
+
+import { longPressCardHtml, longPressMenuHtml } from './dict-card.js';
+import { toast } from './util.js';
 
 const POS_LINE_RE = /^(adjective|adverb|noun|verb|preposition|conjunction|pronoun|determiner|exclamation|phrase|idiom|prefix|suffix|abbreviation|auxiliary|numeral|article)\b/i;
 const CJK_RE = /[\u3400-\u9fff]/;
@@ -901,6 +906,457 @@ export function bindDictLookup(root, options = {}) {
     root.removeEventListener('mouseup', mouseupHandler);
     hidePopover();
   };
+}
+
+// ==================== 训练页长按查词（顶部下拉卡 + 复制/标记气泡） ====================
+// 与旧 bindDictLookup 完全隔离：旧浮窗与旧页绑定不改；本段只服务训练页精听步。
+// 短点（<500ms / 位移>10px）一律放行给行点读；长按弹出顶部下拉卡与词旁小菜单，
+// 并把随后浏览器补发的 click 标记为抑制（listen.js 的行点读委托读一次即清）。
+
+const LONG_PRESS_MS = 500;
+const LONG_PRESS_MOVE_TOL = 10;
+const LP_WORD_RE = /[A-Za-z]+(?:['’-][A-Za-z]+)*/g;
+
+let lpCard = null;
+let lpMenu = null;
+let lpCurrent = null;        // { word, target, result, norm, saved }
+let lpMenuState = null;      // { word, uid, wi } 或 { copyText }
+let lpOpts = null;           // 当前生效的 bindLongPressLookup options
+let lpToken = 0;             // 异步查词代次：切换/关闭后丢弃过期结果
+let lpSuppressUntil = 0;
+let lpCssLinked = false;
+let lpDocBound = false;
+
+function ensureLongPressCss() {
+  if (lpCssLinked) return;
+  lpCssLinked = true;
+  if (document.querySelector('link[data-dict-longpress-css]')) return;
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = new URL('../css/dict-longpress.css', import.meta.url).href;
+  link.dataset.dictLongpressCss = '1';
+  document.head.appendChild(link);
+}
+
+function lpSavedSet(opts = lpOpts) {
+  return asSavedSet(opts?.getSavedWords?.());
+}
+
+/** 已收藏判定：原词/小写/词条 lemma 任一命中（与旧浮窗 star 判定一致）。 */
+function lpSavedHas(word, norm = null) {
+  const set = lpSavedSet();
+  const w = String(word || '');
+  const lemma = String(norm?.lemma || '');
+  return set.has(w)
+    || set.has(w.toLowerCase())
+    || Boolean(lemma && (set.has(lemma) || set.has(lemma.toLowerCase())));
+}
+
+/** 朗读单词（与 views/vocab.js、recite.js 同逻辑）：uk→en-GB，其余 en-US。 */
+function lpSpeak(word, accent) {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)
+    || typeof SpeechSynthesisUtterance !== 'function') {
+    toast('当前浏览器不支持语音合成');
+    return;
+  }
+  const u = new SpeechSynthesisUtterance(String(word || ''));
+  u.lang = accent === 'uk' ? 'en-GB' : 'en-US';
+  u.rate = 0.9;
+  const voices = window.speechSynthesis.getVoices();
+  const voice = voices.find((v) => v.lang === u.lang) || voices.find((v) => /^en/i.test(v.lang));
+  if (voice) u.voice = voice;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+}
+
+function lpSelectionText() {
+  try {
+    const sel = window.getSelection?.();
+    return String(sel && !sel.isCollapsed ? sel.toString() : '').replace(/\s+/g, ' ').trim();
+  } catch { return ''; }
+}
+
+async function lpCopy(text) {
+  const value = String(text || '').trim();
+  if (!value) return false;
+  try {
+    await navigator.clipboard.writeText(value);
+    toast(`已复制：${value}`);
+    return true;
+  } catch { /* 回退 execCommand */ }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = value;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    if (ok) toast(`已复制：${value}`);
+    else toast('复制失败');
+    return ok;
+  } catch {
+    toast('复制失败');
+    return false;
+  }
+}
+
+/** 「查看详情」里的 .dict-star 初显与收藏态同步（与旧 showPopover 同规则）。 */
+function lpSyncStar() {
+  const star = lpCard?.querySelector('.dl-lp-details .dict-star');
+  if (!star) return;
+  const w = star.dataset.word || lpCurrent?.word || '';
+  const saved = lpSavedHas(w);
+  star.textContent = saved ? '★' : '☆';
+  star.classList.toggle('on', saved);
+}
+
+function lpUpdateSavedUi() {
+  if (!lpCurrent) return;
+  const saved = lpSavedHas(lpCurrent.word, lpCurrent.norm);
+  lpCurrent.saved = saved;
+  const btn = lpCard?.querySelector('[data-role="save"]');
+  if (btn) {
+    btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+    btn.classList.toggle('on', saved);
+  }
+  lpSyncStar();
+}
+
+function lpToggleDetails(btn) {
+  const details = lpCard?.querySelector('.dl-lp-details');
+  if (!details) return;
+  const open = details.hidden;
+  details.hidden = !open;
+  btn.textContent = open ? '收起详情 ▴' : '查看详情 ▾';
+  btn.setAttribute('aria-expanded', String(open));
+  if (open) lpSyncStar();   // star 状态以当前收藏集为准
+}
+
+async function lpToggleSave(btn) {
+  if (!lpCurrent || typeof lpOpts?.onToggleSave !== 'function') return;
+  const word = lpCurrent.word;
+  const result = lpCurrent.result;
+  btn.disabled = true;
+  try {
+    await lpOpts.onToggleSave(word, result);
+  } catch (err) {
+    console.error('收藏生词失败', err);
+    toast(`收藏失败：${err.message || err}`);
+  }
+  btn.disabled = false;
+  lpUpdateSavedUi();
+}
+
+function lpOnCardClick(event) {
+  // 旧浮窗 star 由 listen.js 的 document 委托处理；点后稍候回同步摘要收藏态。
+  if (event.target instanceof Element && event.target.closest('.dict-star')) {
+    setTimeout(() => { if (lpCurrent) lpUpdateSavedUi(); }, 0);
+    return;
+  }
+  const btn = event.target instanceof Element ? event.target.closest('[data-role]') : null;
+  if (!btn || !lpCard || !lpCard.contains(btn)) return;
+  const role = btn.dataset.role;
+  if (role === 'close') { hideLongPressUi(); return; }
+  if (role === 'speak') { lpSpeak(lpCurrent?.word || '', btn.dataset.accent); return; }
+  if (role === 'save') { lpToggleSave(btn); return; }
+  if (role === 'details') { lpToggleDetails(btn); return; }
+  // 旧浮窗 star 由 listen.js 的 document 委托处理；点后稍候回同步摘要收藏态。
+  if (btn.closest('.dict-star')) {
+    setTimeout(() => { if (lpCurrent) lpUpdateSavedUi(); }, 0);
+  }
+}
+
+function lpOnMenuClick(event) {
+  const btn = event.target instanceof Element ? event.target.closest('[data-act]') : null;
+  if (!btn || !lpMenuState) return;
+  const act = btn.dataset.act;
+  if (act === 'copy') {
+    lpCopy(lpMenuState.copyText || lpMenuState.word);
+    hideLongPressMenu();
+    return;
+  }
+  if (act === 'mark') {
+    const { uid, wi, word } = lpMenuState;
+    if (typeof lpOpts?.toggleMark !== 'function') return;
+    const next = lpOpts.toggleMark({ uid, wi, word });
+    toast(next ? '已标记（黄色高亮）' : '已取消标记');
+    hideLongPressMenu();
+  }
+}
+
+function lpOnDocClick(event) {
+  if (!lpCard) return;
+  if (Date.now() < lpSuppressUntil) return;   // 长按自身补发的 click：不当作点外关闭
+  if (lpCard.contains(event.target) || lpMenu?.contains(event.target)) return;
+  hideLongPressUi();
+}
+
+function lpOnDocKey(event) {
+  if (event.key === 'Escape') hideLongPressUi();
+}
+
+function lpOnScroll() {
+  if (lpMenu?.classList.contains('show')) hideLongPressMenu();
+}
+
+function ensureLongPressUi() {
+  if (lpCard) return;
+  ensureLongPressCss();
+  lpCard = document.createElement('div');
+  lpCard.className = 'dl-lp-card';
+  lpCard.setAttribute('role', 'dialog');
+  lpCard.setAttribute('aria-label', '长按查词');
+  lpMenu = document.createElement('div');
+  lpMenu.className = 'dl-lp-menu';
+  lpMenu.setAttribute('role', 'menu');
+  document.body.append(lpCard, lpMenu);
+  lpCard.addEventListener('click', lpOnCardClick);
+  lpMenu.addEventListener('click', lpOnMenuClick);
+  if (!lpDocBound) {
+    lpDocBound = true;
+    document.addEventListener('click', lpOnDocClick, true);
+    document.addEventListener('keydown', lpOnDocKey);
+    window.addEventListener('scroll', lpOnScroll, true);
+  }
+}
+
+export function hideLongPressMenu() {
+  if (lpMenu) lpMenu.classList.remove('show');
+  lpMenuState = null;
+}
+
+/** 只收卡片（取不到词但仍有选区复制菜单时用），不动菜单。 */
+function hideLongPressCardOnly() {
+  lpToken += 1;
+  lpCard?.classList.remove('show');
+  lpCurrent = null;
+}
+
+export function hideLongPressUi() {
+  hideLongPressCardOnly();
+  hideLongPressMenu();
+}
+
+/** 显示词旁小菜单（复制 / 标记）。无词且无选区时自动隐藏。 */
+function showLongPressMenu(x, y, state) {
+  if (!lpMenu) return;
+  const html = longPressMenuHtml(state);
+  lpMenu.innerHTML = html;
+  if (!html.trim()) { lpMenu.classList.remove('show'); return; }
+  lpMenu.classList.add('show');
+  const w = lpMenu.offsetWidth || 0;
+  const h = lpMenu.offsetHeight || 0;
+  const margin = 8;
+  let left = x - w / 2;
+  left = Math.max(margin, Math.min(window.innerWidth - w - margin, left));
+  let top = y - h - 10;
+  if (top < margin) top = Math.min(window.innerHeight - h - margin, y + 18);
+  lpMenu.style.left = `${Math.round(left)}px`;
+  lpMenu.style.top = `${Math.round(top)}px`;
+}
+
+/** 词序号回退：无 follow-word 时按行内文本节点顺序数词。 */
+function lpWordIndexInRow(rowEl, node, offset) {
+  if (!rowEl || !node) return -1;
+  const parent = node.nodeType === 1 ? node : node.parentElement;
+  const wf = parent?.closest?.('.follow-word');
+  if (wf && wf.dataset.wi != null) return Number(wf.dataset.wi);
+  const walker = document.createTreeWalker(rowEl, NodeFilter.SHOW_TEXT);
+  let wi = 0;
+  let n = walker.nextNode();
+  while (n) {
+    if (n === node) {
+      const pre = String(n.nodeValue || '').slice(0, Math.max(0, Number(offset) || 0));
+      LP_WORD_RE.lastIndex = 0;
+      while (LP_WORD_RE.exec(pre)) wi += 1;
+      return wi;
+    }
+    const text = String(n.nodeValue || '');
+    LP_WORD_RE.lastIndex = 0;
+    while (LP_WORD_RE.exec(text)) wi += 1;
+    n = walker.nextNode();
+  }
+  return -1;
+}
+
+/** 长按点取词：优先 follow-word / vocab-mark 命中的词，再退回旧 caret 严格命中。 */
+function lpWordInfoAt(x, y, root) {
+  let el = null;
+  try {
+    const hit = document.elementFromPoint?.(x, y);
+    if (hit instanceof Element) {
+      const wordEl = hit.closest('.follow-word, .vocab-mark');
+      if (wordEl && root.contains(wordEl)) el = wordEl;
+    }
+  } catch { /* ignore */ }
+  if (el) {
+    const word = String(el.textContent || '').trim();
+    if (word) {
+      const row = el.closest('.tr-row');
+      let wi = el.dataset.wi != null ? Number(el.dataset.wi) : -1;
+      if (!Number.isInteger(wi) || wi < 0) {
+        const node = el.firstChild && el.firstChild.nodeType === 3 ? el.firstChild : null;
+        wi = node ? lpWordIndexInRow(row, node, 0) : -1;
+      }
+      return { word, el, row, wi };
+    }
+  }
+  const caret = getWordAtPoint({ clientX: x, clientY: y });
+  if (!caret) return null;
+  const node = caret.node;
+  const parent = node?.nodeType === 1 ? node : node?.parentElement;
+  const row = parent?.closest?.('.tr-row') || null;
+  return { word: caret.word, el: parent, row, wi: lpWordIndexInRow(row, node, caret.start) };
+}
+
+/** 顶部下拉卡：先出摘要 +「查看详情」折叠（内容与旧浮窗一致），词库就绪后补全。 */
+async function openLongPressCard(word, target, opts) {
+  ensureLongPressUi();
+  const token = ++lpToken;
+  lpOpts = opts;
+  lpCurrent = {
+    word,
+    target,
+    result: null,
+    norm: { lemma: cleanWord(word) || word },
+    saved: lpSavedHas(word),
+  };
+  lpCard.innerHTML = longPressCardHtml({
+    word,
+    norm: lpCurrent.norm,
+    saved: lpCurrent.saved,
+    loading: true,
+    detailsHtml: renderLoading(word),
+    footText: '词典数据下载中',
+  });
+  lpCard.classList.add('show');
+  lpSyncStar();
+
+  let result = null;
+  let error = null;
+  try {
+    await loadDictData();
+    result = lookup(word);
+  } catch (err) {
+    console.error('查词失败', err);
+    error = err;
+  }
+  if (token !== lpToken) return;   // 已关闭/已切换目标词
+  const norm = normalizeEntry(result);
+  if (!norm.lemma) norm.lemma = cleanWord(word) || word;
+  lpCurrent = { word, target, result, norm, saved: lpSavedHas(word, norm) };
+  const head = { word, norm, saved: lpCurrent.saved };
+  if (error) {
+    lpCard.innerHTML = longPressCardHtml({
+      ...head,
+      error: error.message || String(error),
+      detailsHtml: renderLoadError(word, error),
+      footText: '离线词库未就绪',
+    });
+  } else if (result) {
+    lpCard.innerHTML = longPressCardHtml({
+      ...head,
+      detailsHtml: renderBody(norm, { word, phrase: result.src === 'phrase' }),
+      footText: sourceLabel(result.src),
+    });
+  } else {
+    lpCard.innerHTML = longPressCardHtml({
+      ...head,
+      notFound: true,
+      detailsHtml: renderNotFound(word),
+      footText: '离线词库 · 未收录',
+    });
+  }
+  lpCard.classList.add('show');
+  lpSyncStar();
+  opts.onLookup?.({ word, result, target });
+}
+
+/**
+ * 训练页长按查词绑定。短点放行；长按 500ms（位移 <10px）弹顶部下拉卡 + 复制/标记气泡。
+ * options:
+ *   getSavedWords()           → Set，收藏按钮/star 初显
+ *   onToggleSave(word, result) → Promise（复用 listen.js 现有收藏/取消逻辑）
+ *   isMarked({uid, wi, word})  → boolean
+ *   toggleMark({uid, wi, word})→ boolean（新标记态）
+ *   onLookup({word, result, target}) 查词结果回调（listen.js 记录原句上下文）
+ * 返回 cleanup；旧 bindDictLookup 不受影响。
+ */
+export function bindLongPressLookup(root, options = {}) {
+  if (!root) return () => {};
+  let press = null;
+
+  const onDown = (event) => {
+    if (event.button !== undefined && event.button !== 0) return;
+    const target = event.target instanceof Element ? event.target : null;
+    if (target?.closest('button,a,input,textarea,select,label,summary')) {
+      press = null;
+      return;
+    }
+    press = { x: event.clientX, y: event.clientY, t: Date.now() };
+  };
+
+  const onMove = (event) => {
+    if (!press) return;
+    if (Math.hypot(event.clientX - press.x, event.clientY - press.y) > LONG_PRESS_MOVE_TOL) press = null;
+  };
+
+  const onUp = (event) => {
+    const p = press;
+    press = null;
+    if (!p) return;
+    if (Date.now() - p.t < LONG_PRESS_MS) return;   // 短点：放行行点读
+    if (Math.hypot(event.clientX - p.x, event.clientY - p.y) > LONG_PRESS_MOVE_TOL) return;
+
+    lpSuppressUntil = Date.now() + 500;   // 随后补发的 click 不触发行点读
+    ensureLongPressUi();
+    const info = lpWordInfoAt(p.x, p.y, root);
+    const word = info?.word ? String(info.word).trim() : '';
+    const uid = info?.row?.dataset.uid || '';
+    const wi = Number.isInteger(info?.wi) ? info.wi : -1;
+    const hasWord = Boolean(word);
+    const marked = hasWord && Boolean(uid) && wi >= 0
+      && Boolean(options.isMarked?.({ uid, wi, word }));
+    const selection = hasWord ? '' : lpSelectionText();
+    lpMenuState = hasWord
+      ? { word, uid, wi }
+      : (selection ? { copyText: selection } : null);
+    showLongPressMenu(p.x, p.y, { hasWord, marked, hasSelection: Boolean(selection) });
+    if (hasWord) openLongPressCard(word, info.el, options);
+    else hideLongPressCardOnly();
+    options.onLongPress?.({ word, uid, wi, x: p.x, y: p.y });
+  };
+
+  const onCancel = () => { press = null; };
+  const preventContext = (event) => event.preventDefault();
+
+  root.addEventListener('pointerdown', onDown);
+  root.addEventListener('pointermove', onMove);
+  root.addEventListener('pointerup', onUp);
+  root.addEventListener('pointercancel', onCancel);
+  root.addEventListener('contextmenu', preventContext);
+  return () => {
+    press = null;
+    root.removeEventListener('pointerdown', onDown);
+    root.removeEventListener('pointermove', onMove);
+    root.removeEventListener('pointerup', onUp);
+    root.removeEventListener('pointercancel', onCancel);
+    root.removeEventListener('contextmenu', preventContext);
+    if (lpOpts === options) {
+      lpOpts = null;
+      hideLongPressUi();
+    }
+  };
+}
+
+/** 读一次「长按刚触发」标志：true 表示本次 click 应被吞掉（行点读委托检查）。 */
+export function consumeLongPressClick() {
+  if (Date.now() >= lpSuppressUntil) return false;
+  lpSuppressUntil = 0;
+  return true;
 }
 
 export function hideDictPopover() {

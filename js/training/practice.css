@@ -337,8 +337,9 @@
   font-size: calc(var(--size) - 4px);
   line-height: 1.7;
   color: var(--purple-deep);
-  background: #efe9ff;
-  border: 2px dashed var(--purple-deep);
+  background: #f6f2ff;
+  border: 0;
+  border-left: 3px solid #cfc6ea;
   border-radius: 8px;
   padding: 6px 10px;
 }

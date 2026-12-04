@@ -187,31 +187,172 @@
   border-top: 2px dashed var(--paper-dot);
 }
 
-/* ============================================================
-   手机断点（≤640px）：仅手机生效，桌面（>640px）样式值不变
-   传输条两行布局：按钮均分第一行，进度条独占第二行全宽
-   ============================================================ */
+/* ---------------- 手机底部固定可折叠播放器（player-bar.js） ----------------
+   桌面（>640px）隐藏，各步自带 .tr-transport 保持现状。 */
+.dl-mp { display: none; }
+
 @media (max-width: 640px) {
-  .tr-transport { flex-wrap: wrap; row-gap: 8px; }
-  .tr-transport > .btn.ctrl {
-    flex: 1 1 0;
-    min-width: 0;
-    padding-left: 4px;
-    padding-right: 4px;
-  }
-  .tr-transport > .btn.ctrl.ctrl-main { flex-grow: 1.4; }
-  .tr-transport > .rate-sel { flex: 1 1 0; min-width: 0; max-width: 84px; }
-  .tr-transport-main {
-    order: 10;
-    flex: 1 1 100%;
-  }
-  .tr-transport-main .row-between { flex-wrap: wrap; row-gap: 2px; }
-  .tr-transport-main .timecode { white-space: nowrap; }
-  .tr-transport-main .small.muted { flex: 1 1 100%; }
+  /* 各步自带传输条在手机隐藏，统一用底部播放器 */
+  .tr-transport { display: none; }
 
   /* 手机无物理键盘：隐藏快捷键提示行 */
   .tr-keys { display: none; }
 
   /* 375px 下步骤按钮收紧内边距，防横向溢出 */
   .tr-step { padding: 5px 7px; gap: 4px; }
+
+  .dl-mp {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 900;
+    display: flex;
+    flex-direction: column;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: #f1e9ff;
+    border-top: var(--line);
+    box-shadow: 0 -4px 14px rgba(23, 20, 38, .16);
+  }
+
+  /* 内容区给固定播放器留出高度（--dl-mp-h 由 player-bar 实测，已含 safe-area） */
+  body.training-has-mp {
+    padding-bottom: var(--dl-mp-h, 112px);
+  }
+
+  /* 键盘弹起时隐藏播放器，padding 交给 --vk-height（virtual-keyboard.js） */
+  body.kb-open .dl-mp { display: none; }
+  body.kb-open.training-has-mp {
+    padding-bottom: var(--vk-height, 280px);
+  }
+
+  .dl-mp[data-state="collapsed"] .dl-mp-expanded { display: none; }
+  .dl-mp[data-state="expanded"] .dl-mp-mini { display: none; }
+
+  .dl-mp-expanded,
+  .dl-mp-mini { animation: dl-mp-in .16s ease; }
+
+  @keyframes dl-mp-in {
+    from { opacity: .3; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .dl-mp-funcs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+
+  .dl-mp-func,
+  .dl-mp-rate {
+    min-height: 30px;
+    padding: 3px 9px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink);
+    background: var(--surface);
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    box-shadow: 1px 1px 0 var(--ink);
+    cursor: pointer;
+  }
+
+  .dl-mp-func.on {
+    color: #fff;
+    background: var(--teal);
+  }
+
+  .dl-mp-rate { padding: 2px 4px; }
+  .dl-mp-func[data-role="collapse"] { margin-left: auto; }
+
+  .dl-mp-seek {
+    width: 100%;
+    margin: 2px 0;
+    accent-color: var(--brand);
+  }
+
+  .dl-mp-time {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .dl-mp-ctrls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  .dl-mp-ctrls button {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 38px;
+    padding: 4px 2px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+    background: var(--surface);
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    box-shadow: 2px 2px 0 var(--ink);
+    cursor: pointer;
+  }
+
+  .dl-mp-ctrls .dl-mp-play {
+    flex-grow: 1.5;
+    color: #fff;
+    background: var(--brand);
+  }
+
+  .dl-mp-ctrls button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 var(--ink);
+  }
+
+  .dl-mp-mini {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dl-mp-mini .dl-mp-play,
+  .dl-mp-expand {
+    flex: none;
+    width: 40px;
+    height: 36px;
+    padding: 0;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+    background: var(--brand);
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    box-shadow: 2px 2px 0 var(--ink);
+    cursor: pointer;
+  }
+
+  .dl-mp-expand {
+    color: var(--ink);
+    background: var(--surface);
+  }
+
+  .dl-mp-mini .dl-mp-seek {
+    flex: 1 1 auto;
+    width: auto;
+    margin: 0;
+  }
+
+  .dl-mp-mini-time {
+    flex: none;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    white-space: nowrap;
+  }
 }

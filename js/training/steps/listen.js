@@ -5,17 +5,20 @@
 // 无词轴时走 follow 内置词长估算）；点卡非词区 = range.play 段 start→end 播到段尾停；
 // player.onTick 喂当前段 reader 逐词变蓝，整篇播放时跨段推进；段落卡不放难句/意群。
 // 单句模式：保留既有实现（逐句卡、点行 playRow、查词）；
+// 查词统一改为长按 500ms（bindLongPressLookup）：短点任意处=播放，长按=顶部下拉词典卡
+// （摘要 +「查看详情」折叠，内容与旧浮窗完全一致）+ 词旁复制/标记气泡；标记持久化黄底。
 // 头部 英文(E)/中文(Z) 独立显隐（en-off 类作用域在 .tr-listen 内）；
-// 循环⟳/难句按钮收进英文句首右侧紧凑工具区（.tr-line-head > .tr-row-tools）。
+// 循环「⟳ 循环」/难句按钮收进英文句首右侧紧凑工具区（.tr-line-head > .tr-row-tools）。
 // 模式切换统一走 modeCleanup 收口（range.stop、readers destroy、onTick=null、摘本视图 audio 监听、
 // 退订订阅、查词 unbind）；本视图不绑 keydown（空格/Z/H/R 等由核心 shortcuts.js 统一处理）。
 
 import { createFollowReader } from '../../follow.js';
-import { bindDictLookup, lookup } from '../../dict.js';
+import { bindLongPressLookup, consumeLongPressClick, lookup } from '../../dict.js';
 import { saveVocab, deleteVocab, savedWordsFor, syncSavedWords } from '../../vocab.js';
 import { listVocab, listAllVocab } from '../../cloud.js';
 import { esc, fmtMs, toast, toastErr, PLAYBACK_RATES, snapToNearest } from '../../util.js';
 import { buildVocabMatcher, markVocabHtml, ensureVocabMarkCss } from '../../vocab-mark.js';
+import { isMarked as isWordMarked, readMarks, toggleMark, writeMarks } from '../marks.js';
 
 const RATE_KEY = 'dl:training:rate';
 // 会话内记忆精听模式（模块级：同一次页面会话内切步/刷新内容后保留；页面刷新回到默认段落精听）
@@ -44,6 +47,8 @@ export function mount(ctx, host) {
   let vocabRows = [];           // 全量生词行，收藏/删除后本地更新重建 matcher
   let activeListEl = null;      // 当前模式正文容器（标记刷新目标）
   let lastLookupCtx = null;     // 最近一次查词所在行/段的原句上下文 {t0,t1,en}
+  const store = typeof localStorage !== 'undefined' ? localStorage : null;
+  let marks = readMarks(store, episode.id);   // { uid: [词序号...] } 黄色标记
 
   const num = (v) => Number(v);
 
@@ -71,25 +76,82 @@ export function mount(ctx, host) {
     return rowContext(ctx.getRow(el.closest('.tr-row')?.dataset.uid));
   }
 
-  // bindDictLookup 的 click 处理器先注册先执行：只有它标记了 __dictLookup（点词）
-  // 才更新上下文，普通点击不覆盖；划选短语用 mouseup 的选区锚点定位。
-  const trackLookupClick = (event) => {
-    if (!event.__dictLookup) return;
-    lastLookupCtx = lookupContextFrom(event.target);
-  };
-  const trackLookupSelect = () => {
-    const sel = window.getSelection();
-    if (!sel || sel.isCollapsed || !sel.anchorNode) return;
-    const node = sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement;
-    lastLookupCtx = lookupContextFrom(node);
-  };
+  // ---- 黄色标记：按行 uid + 词序号渲染 ----
+  // follow-word 自带 data-wi（follow.js 的词序号），直接加 class；
+  // 无 follow-word 的降级文本按 WORD 顺序包 <span class="dl-marked">。
+  const WORD_SPLIT_RE = /[A-Za-z]+(?:['’-][A-Za-z]+)*/g;
 
-  function bindLookupTracking(listEl) {
-    listEl.addEventListener('click', trackLookupClick);
-    listEl.addEventListener('mouseup', trackLookupSelect);
-    return () => {
-      listEl.removeEventListener('click', trackLookupClick);
-      listEl.removeEventListener('mouseup', trackLookupSelect);
+  function wrapMarkedTextNodes(rowEl, indices) {
+    const walker = document.createTreeWalker(rowEl, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    let wi = 0;
+    let node = walker.nextNode();
+    while (node) {
+      const text = String(node.nodeValue || '');
+      const start = wi;
+      WORD_SPLIT_RE.lastIndex = 0;
+      while (WORD_SPLIT_RE.exec(text)) wi += 1;
+      nodes.push({ node, text, start });
+      node = walker.nextNode();
+    }
+    nodes.forEach(({ node: textNode, text, start }) => {
+      if (!text) return;
+      let out = '';
+      let last = 0;
+      let index = start;
+      WORD_SPLIT_RE.lastIndex = 0;
+      let m = WORD_SPLIT_RE.exec(text);
+      while (m) {
+        if (m.index > last) out += esc(text.slice(last, m.index));
+        const token = m[0];
+        out += indices.has(index)
+          ? `<span class="dl-marked">${esc(token)}</span>`
+          : esc(token);
+        last = m.index + token.length;
+        index += 1;
+        m = WORD_SPLIT_RE.exec(text);
+      }
+      if (last < text.length) out += esc(text.slice(last));
+      const tpl = document.createElement('template');
+      tpl.innerHTML = out;
+      textNode.replaceWith(tpl.content);
+    });
+  }
+
+  function applyMarks(listEl) {
+    if (!listEl) return;
+    listEl.querySelectorAll('.tr-row[data-uid]').forEach((rowEl) => {
+      const indices = new Set(Array.isArray(marks[rowEl.dataset.uid]) ? marks[rowEl.dataset.uid] : []);
+      const followWords = rowEl.querySelectorAll('.follow-word');
+      // 先清旧态：follow-word 只摘 class，包裹 span 拆回文本
+      rowEl.querySelectorAll('.dl-marked').forEach((el) => {
+        if (el.classList.contains('follow-word')) el.classList.remove('dl-marked');
+        else el.replaceWith(document.createTextNode(el.textContent || ''));
+      });
+      if (followWords.length) {
+        followWords.forEach((el) => {
+          const wi = Number(el.dataset.wi);
+          el.classList.toggle('dl-marked', Number.isInteger(wi) && indices.has(wi));
+        });
+        return;
+      }
+      if (indices.size) wrapMarkedTextNodes(rowEl, indices);
+    });
+  }
+
+  /** 长按查词绑定参数：收藏复用现有 saveVocab/deleteVocab 逻辑；标记读写本集 marks。 */
+  function lookupBindings() {
+    return {
+      getSavedWords: () => savedWordsFor(episode.id),
+      onToggleSave: (word, result) => toggleSavedWord(word, result),
+      isMarked: ({ uid, wi }) => isWordMarked(marks, uid, wi),
+      toggleMark: ({ uid, wi }) => {
+        marks = toggleMark(marks, uid, wi);
+        writeMarks(store, episode.id, marks);
+        applyMarks(activeListEl);
+        return isWordMarked(marks, uid, wi);
+      },
+      onLookup: ({ target }) => { lastLookupCtx = lookupContextFrom(target); },
     };
   }
 
@@ -130,31 +192,65 @@ export function mount(ctx, host) {
     vocabMatcher = buildVocabMatcher(vocabRows);
   }
 
+  /** 已收藏词解析：原词/大小写/词条 lemma 任一命中，返回存储里实际使用的词形。 */
+  function resolveSavedWord(word, result = null) {
+    const set = savedWordsFor(episode.id);
+    const lower = String(word || '').toLowerCase();
+    if (!lower) return '';
+    if (set.has(word)) return word;
+    for (const saved of set) {
+      if (String(saved).toLowerCase() === lower) return saved;
+    }
+    const lemma = String(result?.lemma || lookup(word)?.lemma || '').toLowerCase();
+    if (!lemma) return '';
+    if (set.has(lemma)) return lemma;
+    for (const saved of set) {
+      if (String(saved).toLowerCase() === lemma) return saved;
+    }
+    return '';
+  }
+
+  /** 收藏/取消收藏（旧浮窗 star 与长按下拉卡摘要共用）；返回操作后是否已收藏。 */
+  async function toggleSavedWord(word, result = null) {
+    if (!word) return false;
+    const existing = resolveSavedWord(word, result);
+    if (existing) {
+      await deleteVocab(episode.id, existing);
+      vocabRows = vocabRows.filter(
+        (r) => !(String(r.episode_id) === String(episode.id) && r.word === existing),
+      );
+      toast(`已从生词本移除：${word}`);
+      rebuildVocabMatcher();
+      refreshVocabMarks();
+      applyMarks(activeListEl);
+      return false;
+    }
+    const savedRow = await saveVocab({
+      episode,
+      word,
+      result: result || lookup(word),
+      context: lastLookupCtx,
+    });
+    const lower = word.toLowerCase();
+    const dupRow = (r) => String(r.episode_id) === String(episode.id)
+      && (r.word === word || String(r.word || '').toLowerCase() === lower);
+    vocabRows = [savedRow, ...vocabRows.filter((r) => !dupRow(r))];
+    toast(`已收藏生词：${word}`);
+    rebuildVocabMatcher();
+    refreshVocabMarks();
+    applyMarks(activeListEl);
+    return true;
+  }
+
   const onStarClick = async (event) => {
-    const star = event.target.closest('.dict-star');
+    const star = event.target instanceof Element ? event.target.closest('.dict-star') : null;
     if (!star) return;
     const word = star.dataset.word;
     if (!word) return;
     try {
-      if (savedWordsFor(episode.id).has(word)) {
-        await deleteVocab(episode.id, word);
-        vocabRows = vocabRows.filter(
-          (r) => !(String(r.episode_id) === String(episode.id) && r.word === word),
-        );
-        star.textContent = '☆';
-        star.classList.remove('on');
-        toast(`已从生词本移除：${word}`);
-      } else {
-        const result = lookup(word);
-        const savedRow = await saveVocab({ episode, word, result, context: lastLookupCtx });
-        const dupRow = (r) => String(r.episode_id) === String(episode.id) && r.word === word;
-        vocabRows = [savedRow, ...vocabRows.filter((r) => !dupRow(r))];
-        star.textContent = '★';
-        star.classList.add('on');
-        toast(`已收藏生词：${word}`);
-      }
-      rebuildVocabMatcher();
-      refreshVocabMarks();
+      const saved = await toggleSavedWord(word);
+      star.textContent = saved ? '★' : '☆';
+      star.classList.toggle('on', saved);
     } catch (err) {
       toastErr(err);
     }
@@ -176,6 +272,25 @@ export function mount(ctx, host) {
         .tr-listen .follow-word { transition: color .15s; }
         .tr-listen .follow-word.follow-past,
         .tr-listen .follow-word.follow-cur { color: #376ad5; }
+        /* 长按查词：正文禁用原生长按选词菜单，保证自定义长按可靠；短点播放不受影响 */
+        .tr-listen .tr-en,
+        .tr-listen .tr-para-en,
+        .tr-listen .tr-zh { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+        /* 长按「标记」：黄色高亮（持久化，渲染时按行 uid + 词序号恢复） */
+        .tr-listen .dl-marked,
+        .tr-listen .follow-word.dl-marked,
+        .tr-listen .vocab-mark.dl-marked {
+          background: #ffe28a;
+          border-radius: 2px;
+          padding: 0 1px;
+        }
+        /* 精听卡英文：淡紫底 + 左侧细线（与 practice.css .tr-para-en 同步；本步不加载 practice.css） */
+        .tr-listen .tr-para-en {
+          background: #f6f2ff;
+          border-left: 3px solid #cfc6ea;
+          border-radius: 8px;
+          padding: 6px 10px;
+        }
         .tr-listen.zh-off .dl-line-zh { display: none; }
         .tr-listen.en-off .tr-en,
         .tr-listen.en-off .dl-line-en { display: none; }
@@ -406,13 +521,11 @@ export function mount(ctx, host) {
       paraReaders.set(si, createFollowReader({ container: enEl, sentence: s }));
     });
 
-    const unbindDict = bindDictLookup(listEl, {
-      getSavedWords: () => savedWordsFor(episode.id),
-    });
-    // 必须在 bindDictLookup 之后注册：其 click 处理器先执行并标记 __dictLookup
-    const unbindTrack = bindLookupTracking(listEl);
+    // 短点=播段（下方 onListClick）；长按 500ms=查词（顶部下拉卡）+ 复制/标记气泡
+    const unbindDict = bindLongPressLookup(listEl, lookupBindings());
     activeListEl = listEl;
     applyParaMarks(listEl);
+    applyMarks(listEl);
 
     function highlightPara(si) {
       paraEls.forEach((el, key) => el.classList.toggle('on', key === si));
@@ -472,9 +585,10 @@ export function mount(ctx, host) {
     }
 
     const onListClick = (event) => {
-      if (event.__dictLookup) return;                       // 点词查义不触发播段
+      if (consumeLongPressClick()) return;                  // 长按刚查词：吞掉补发的 click
+      if (event.__dictLookup) return;                       // 旧点词路径（保留兼容）
       const target = event.target instanceof Element ? event.target : null;
-      if (target && target.closest('.follow-word')) return; // 非词区才播段
+      // 短点任意处（含英文单词）= 播段；查词改由长按触发，不再拦截词点击。
       const el = target ? target.closest('.tr-para') : null;
       if (!el) return;
       const selection = window.getSelection();
@@ -522,7 +636,6 @@ export function mount(ctx, host) {
     return function cleanupPara() {
       unsub();
       unbindDict();
-      unbindTrack();
       listEl.removeEventListener('click', onListClick);
       paraReaders.forEach((reader) => reader.destroy());
       paraReaders.clear();
@@ -548,7 +661,7 @@ export function mount(ctx, host) {
               <div class="tr-line-head">
                 <div class="tr-en">${markVocabHtml(row.en, vocabMatcher)}</div>
                 <span class="tr-row-tools">
-                  <button class="tr-loop" type="button" title="单句循环">⟳</button>
+                  <button class="tr-loop" type="button" title="单句循环">⟳ 循环</button>
                   <button class="tr-hard${row.difficult ? ' on' : ''}" type="button"
                           title="收藏 (H)">${row.difficult ? '★' : '☆'}</button>
                 </span>
@@ -564,12 +677,8 @@ export function mount(ctx, host) {
     const rowEls = new Map();
     listEl.querySelectorAll('.tr-row').forEach((el) => rowEls.set(el.dataset.uid, el));
 
-    // ---- 查词：英文区直接可点词 ----
-    const unbindDict = bindDictLookup(listEl, {
-      getSavedWords: () => savedWordsFor(episode.id),
-    });
-    // 必须在 bindDictLookup 之后注册：其 click 处理器先执行并标记 __dictLookup
-    const unbindTrack = bindLookupTracking(listEl);
+    // ---- 短点=播句；长按 500ms=查词（顶部下拉卡）+ 复制/标记气泡 ----
+    const unbindDict = bindLongPressLookup(listEl, lookupBindings());
     activeListEl = listEl;
 
     function highlight(uid) {
@@ -614,7 +723,8 @@ export function mount(ctx, host) {
     }
 
     const onListClick = (event) => {
-      if (event.__dictLookup) return;   // 点词查义不触发行点读
+      if (consumeLongPressClick()) return;   // 长按刚查词：吞掉补发的 click
+      if (event.__dictLookup) return;        // 旧点词路径（保留兼容）
       const target = event.target instanceof Element ? event.target : null;
       const el = target ? target.closest('.tr-row') : null;
       if (!el) return;
@@ -669,6 +779,7 @@ export function mount(ctx, host) {
       } catch (err) { console.warn('单句逐词渲染失败', err); }
     });
     applySingleMarks(listEl);   // reader 覆盖后重刷收藏标记
+    applyMarks(listEl);         // 再恢复长按黄色标记（不被收藏标记重绘覆盖）
 
     const tickFollow = (t) => {
       let activeUid = '';
@@ -689,7 +800,6 @@ export function mount(ctx, host) {
     return function cleanupSingle() {
       unsub();
       unbindDict();
-      unbindTrack();
       listEl.removeEventListener('click', onListClick);
       singleReaders.forEach((reader) => { try { reader.destroy(); } catch { /* ignore */ } });
       singleReaders.clear();
@@ -699,8 +809,8 @@ export function mount(ctx, host) {
 
   // ---- 模式切换：先收口当前视图，再渲染另一模式 ----
   const HINTS = {
-    para: '点段落卡播放（播到段尾停）· 点英文单词查词 · 空格整篇播放',
-    single: '点句子播放 · 点英文单词查词 · H 收藏',
+    para: '点段落卡播放（播到段尾停）· 长按单词查词/复制/标记 · 空格整篇播放',
+    single: '点句子播放 · 长按单词查词/复制/标记 · H 收藏',
   };
 
   function syncSeg() {
