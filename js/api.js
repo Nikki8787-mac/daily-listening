@@ -131,6 +131,9 @@ const realApi = {
   /** 同步配置（开关/栏目/条数）：GET /api/ingestion/config。 */
   ingestionConfig: () => get('/api/ingestion/config'),
 
+  /** 开关 BBC 自动同步：PUT /api/ingestion/config，body {auto_fetch: boolean}。 */
+  updateIngestionConfig: (body) => put('/api/ingestion/config', body),
+
   /** 最近导入记录：GET /api/ingestion/runs → {items: [...]}。 */
   ingestionRuns: () => get('/api/ingestion/runs'),
 

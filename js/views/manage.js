@@ -1,7 +1,8 @@
 // 内容管理页：文章展示 + 句首/句尾时间校正（可编辑保存）。时间轴编辑器默认折叠，点开才加载/编辑。
 // BBC 栏目同步：POST /api/ingestion/sync（服务端抓栏目页批量导入，返回真实统计；
 //   栏目级失败为 HTTP 502，detail 为 {message, stats}，原样展示不掩盖）。
-//   配置显示：GET /api/ingestion/config（auto_fetch / collection_url / fetch_limit）。
+//   配置显示：GET /api/ingestion/config（auto_fetch / collection_url / fetch_limit）；
+//   自动同步开关：PUT /api/ingestion/config（{auto_fetch}），点击切换后重渲染。
 // 音频/PDF 上传：POST /api/episodes/{id}/assets?kind=audio|pdf（multipart 字段 file），
 // 成功后重新拉取 lesson 刷新附件；上传的文件由后端放在 /uploads 静态挂载下。
 // 最近导入记录：GET /api/ingestion/runs（前端只保留当天记录再渲染，仅显示最近 10 条）。
@@ -417,18 +418,45 @@ export async function render(container) {
 
   // ---------- BBC 栏目同步 ----------
   const syncResult = container.querySelector('#syncResult');
+  const syncConfigEl = container.querySelector('#syncConfig');
+  let syncCfg = null;
+
+  function renderSyncConfig(cfg) {
+    syncCfg = cfg;
+    const on = !!cfg.auto_fetch;
+    const desc = on
+      ? `每小时检查栏目最新 ${esc(String(cfg.fetch_limit))} 篇，有新文章才自动导入`
+      : '不会自动导入 BBC 文章；「立即同步BBC栏目」仍可手动使用';
+    syncConfigEl.innerHTML = `自动同步：<span class="badge ${on ? 'badge-teal' : 'badge-yellow'}">${on ? '已开启' : '已关闭'}</span>`
+      + ` <button type="button" class="btn btn-sm" id="btnAutoFetch">${on ? '关闭自动同步' : '开启自动同步'}</button><br>`
+      + `<span class="muted">${desc}</span><br>`
+      + `<span class="muted">栏目：${esc(cfg.collection_url || '')}</span>`;
+    syncConfigEl.querySelector('#btnAutoFetch').addEventListener('click', toggleAutoFetch);
+  }
+
+  async function toggleAutoFetch() {
+    const btn = syncConfigEl.querySelector('#btnAutoFetch');
+    if (!syncCfg || !btn || btn.disabled) return;
+    const next = !syncCfg.auto_fetch;
+    btn.disabled = true;
+    btn.textContent = '处理中…';
+    try {
+      const updated = await api.updateIngestionConfig({ auto_fetch: next });
+      renderSyncConfig(updated);
+      toast(next ? '已开启自动同步' : '已关闭自动同步，不再自动导入 BBC 文章');
+    } catch (err) {
+      toastErr(err);
+      // 失败保持原状态：仅恢复按钮可用与原文案
+      btn.disabled = false;
+      btn.textContent = next ? '开启自动同步' : '关闭自动同步';
+    }
+  }
 
   async function loadSyncConfig() {
-    const el = container.querySelector('#syncConfig');
     try {
-      const cfg = await api.ingestionConfig();
-      el.innerHTML = `自动同步：${cfg.auto_fetch
-        ? '<span class="badge badge-teal">已开启</span>（随每日任务周期执行）'
-        : '<span class="badge badge-yellow">关闭</span>（BBC_AUTO_FETCH=0，仅手动触发）'}`
-        + ` · 每次只检查栏目最新 ${esc(String(cfg.fetch_limit))} 篇（有新文章才导入）<br>`
-        + `<span class="muted">栏目：${esc(cfg.collection_url || '')}</span>`;
+      renderSyncConfig(await api.ingestionConfig());
     } catch (err) {
-      el.innerHTML = `<span class="small" style="color:var(--red)">配置加载失败：${esc(err.message)}</span>`;
+      syncConfigEl.innerHTML = `<span class="small" style="color:var(--red)">配置加载失败：${esc(err.message)}</span>`;
     }
   }
 
